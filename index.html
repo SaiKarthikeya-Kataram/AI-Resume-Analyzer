@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI-Powered Resume Analyzer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <aside class="sidebar">
+
+    <div class="brand">
+        <span class="logo">R</span>
+        <h2>ResumeAI</h2>
+    </div>
+
+    <p class="menu-title">WORKSPACE</p>
+
+    <nav class="navigation">
+        <a href="#">Overview</a>
+        <a href="#analyze" class="active">Analyze Resume</a>
+        <a href="#">Skill Gaps</a>
+        <a href="#">Career Roadmap</a>
+        <a href="#">Interview Prep</a>
+        <a href="#">Analysis History</a>
+        <a href="#">Settings</a>
+    </nav>
+
+</aside>
+   <main class="main-content">
+
+    <header class="page-header">
+        <p class="breadcrumb">Workspace / Resume Analyzer</p>
+        <h1>Analyze your resume</h1>
+        <p>Unlock your potential with AI-powered insights.</p>
+    </header>
+
+    <div class="dashboard-grid">
+
+        <section class="analysis-card" id="analyze">
+
+            <h2>New Analysis</h2>
+            <p>Upload your resume and enter your target job role.</p>
+
+            <form>
+
+                <label for="role">Target Job Role</label>
+                <input type="text" id="role" name="role"
+                       placeholder="Example: AI Engineer" required>
+
+                <label for="resume">Upload Resume</label>
+
+                <div class="upload-box">
+                    <input type="file" id="resume" name="resume"
+                           accept=".pdf,.docx">
+                    <p>Supported formats: PDF and DOCX</p>
+                </div>
+
+                <p class="separator">OR</p>
+
+                <label for="resume_text">Paste Your Resume</label>
+
+                <textarea id="resume_text" name="resume_text"
+                          rows="6"
+                          placeholder="Paste your resume here..."></textarea>
+
+                <label class="consent">
+                    <input type="checkbox" name="consent" required>
+                    I agree to AI processing of my resume.
+                </label>
+
+                <button type="button" class="analyze-btn">
+                    Analyze Resume
+                </button>
+
+            </form>
+
+        </section>
+
+        <section class="insights-card">
+
+            <h2>Your Insights</h2>
+            <p>Your analysis results will appear here.</p>
+
+            <div class="score-circle">
+                <span>--</span>
+            </div>
+
+            <p class="analysis-status">Awaiting analysis</p>
+
+            <div class="insight-item">
+                <h3>Skill Match</h3>
+                <p>Not analyzed yet</p>
+            </div>
+
+            <div class="insight-item">
+                <h3>Missing Skills</h3>
+                <p>Not analyzed yet</p>
+            </div>
+
+            <div class="insight-item">
+                <h3>Career Roadmap</h3>
+                <p>Not generated yet</p>
+            </div>
+
+        </section>
+
+    </div>
+
+</main>
+</body>
+</html>
