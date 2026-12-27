@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>AI-Powered Resume Analyzer</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
 <body>
     <aside class="sidebar">
@@ -42,8 +42,7 @@
             <h2>New Analysis</h2>
             <p>Upload your resume and enter your target job role.</p>
 
-            <form>
-
+            <form action="{{ url_for('analyze') }}" method="POST" enctype="multipart/form-data">
                 <label for="role">Target Job Role</label>
                 <input type="text" id="role" name="role"
                        placeholder="Example: AI Engineer" required>
@@ -69,9 +68,9 @@
                     I agree to AI processing of my resume.
                 </label>
 
-                <button type="button" class="analyze-btn">
-                    Analyze Resume
-                </button>
+               <button type="submit" class="analyze-btn">
+                  Analyze Resume
+               </button>
 
             </form>
 
