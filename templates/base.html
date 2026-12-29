@@ -1,0 +1,45 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="ResumeAI helps you understand your skills and plan your career.">
+
+    <title>{% block title %}ResumeAI{% endblock %}</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+    {% set app_name = dashboard.app_name if dashboard is defined else "ResumeAI" %}
+
+    {% include "components/sidebar.html" %}
+
+    <main class="main-content" id="main-content">
+
+        {% block content %}
+        {% endblock %}
+
+        <footer class="main-footer">
+
+            <p>ResumeAI &copy; 2026</p>
+
+            <p>AI-Powered Career Guidance</p>
+
+        </footer>
+
+    </main>
+
+</body>
+
+</html>

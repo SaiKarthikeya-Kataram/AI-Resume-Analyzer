@@ -3803,3 +3803,2630 @@ Status: COMPLETED
 Day 2 is officially completed.
 
 Next: Day 3 - Professional UI and Flask Integration.
+
+
+---
+
+# DAY 3 — Advanced Frontend Development, Jinja2 and Integration Testing
+
+## 1. Day 3 Overview
+
+- Date: 29 December 2026
+- Start Time: 8:35 AM IST
+- Developer: Sai Karthikeya Kataram
+- Project Name: AI-Powered Resume Analyzer and Career Guidance
+- Application Name: ResumeAI
+- Development Environment: Visual Studio Code
+- Programming Language: Python 3.13
+- Backend Framework: Flask
+- Template Engine: Jinja2
+- Frontend Technologies: HTML, CSS and JavaScript
+- Version Control: Git and GitHub
+- Status: Development and testing completed; documentation and GitHub backup pending
+
+### GitHub Repository
+
+https://github.com/SaiKarthikeya-Kataram/AI-Resume-Analyzer
+
+---
+
+## 2. Day 3 Objectives
+
+The main objective of Day 3 was to transform the existing Flask-based resume analyzer prototype into a professional, dynamic, responsive and reusable web application.
+
+Objectives:
+
+- Understand Jinja2 template engine.
+- Learn variables, expressions and filters.
+- Implement conditional statements and loops.
+- Understand template inheritance.
+- Create reusable HTML components.
+- Improve dashboard design.
+- Implement working page navigation.
+- Display backend validation errors in the frontend.
+- Preserve form data after validation errors.
+- Design login and registration pages.
+- Create a structured resume analysis results page.
+- Understand JavaScript fundamentals.
+- Implement responsive mobile navigation.
+- Perform frontend and backend integration testing.
+- Document development progress.
+- Commit and push project changes to GitHub.
+
+---
+
+## 3. Day 3 Topic Completion Tracker
+
+| No. | Topic | Status |
+|---|---|---|
+| 1 | Introduction to Jinja2 | Completed |
+| 2 | Jinja2 Variables and Expressions | Completed |
+| 3 | Jinja2 Conditions and Loops | Completed |
+| 4 | Template Inheritance | Completed |
+| 5 | Reusable HTML Components | Completed |
+| 6 | Professional Dashboard Improvements | Completed |
+| 7 | Navigation and Page Routing | Completed |
+| 8 | Displaying Backend Validation Errors | Completed |
+| 9 | Login and Registration Page Design | Completed |
+| 10 | Resume Analysis Results Page | Completed |
+| 11 | Responsive Design Improvements | Completed |
+| 12 | Frontend and Backend Integration Testing | Completed |
+| 13 | Final Revision and Assessment | Revision completed; final examination skipped |
+| 14 | Update PROJECT_LOG.md | Documentation prepared |
+| 15 | Commit and Push to GitHub | Pending |
+
+---
+
+# TOPIC 1 — INTRODUCTION TO JINJA2
+
+## 4. Introduction to Jinja2
+
+Jinja2 is a Python template engine used to generate dynamic HTML pages.
+
+It allows Flask applications to pass backend data into frontend HTML templates.
+
+### Technologies involved
+
+- Python
+- Flask
+- Jinja2
+- HTML
+- CSS
+
+### Application Flow
+
+User Request
+    |
+    v
+Flask Route
+    |
+    v
+Python Data
+    |
+    v
+Jinja2 Template
+    |
+    v
+Generated HTML
+    |
+    v
+Web Browser
+
+### Static HTML
+
+Static HTML displays fixed content.
+
+Example:
+
+```html
+<h1>Welcome to ResumeAI</h1>
+```
+
+### Dynamic HTML
+
+Dynamic HTML can display values received from the backend.
+
+Example:
+
+```python
+@app.route("/")
+def home():
+    return render_template(
+        "index.html",
+        name="Karthikeya"
+    )
+```
+
+```html
+<h1>Welcome, {{ name }}</h1>
+```
+
+### Jinja2 Syntax
+
+| Syntax | Purpose |
+|---|---|
+| {{ variable }} | Display variables and expressions |
+| {% statement %} | Execute template statements |
+| {# comment #} | Write template comments |
+
+### Important Learning
+
+Jinja2 executes on the server.
+
+The browser receives the generated HTML rather than the original Jinja2 template instructions.
+
+### Practical Implementation
+
+- Passed Python variables into HTML.
+- Displayed dynamic names and sample values.
+- Understood communication between Flask and Jinja2.
+- Verified dynamic template rendering.
+
+### Assessment
+
+- Questions: 7
+- Correct Answers: 7
+- Score: 7/7
+- Percentage: 100%
+
+Status: Completed
+
+---
+
+# TOPIC 2 — JINJA2 VARIABLES AND EXPRESSIONS
+
+## 5. Variables and Expressions
+
+Learned how to pass different Python data types into HTML templates.
+
+### Supported Data Types
+
+- Strings
+- Integers
+- Floating-point numbers
+- Boolean values
+- Lists
+- Dictionaries
+
+### Dictionary Example
+
+```python
+dashboard = {
+    "app_name": "ResumeAI",
+    "page_title": "Analyze your resume",
+    "description": "Discover your strengths.",
+    "status": "Awaiting analysis"
+}
+```
+
+### Passing Data to HTML
+
+```python
+return render_template(
+    "index.html",
+    dashboard=dashboard
+)
+```
+
+### Accessing Dictionary Values
+
+```html
+<h1>{{ dashboard.page_title }}</h1>
+
+<p>{{ dashboard.description }}</p>
+```
+
+### Jinja2 Expressions
+
+```html
+{{ 10 + 20 }}
+
+{{ 100 / 2 }}
+
+{{ 10 > 5 }}
+```
+
+### Jinja2 Filters
+
+| Filter | Purpose |
+|---|---|
+| upper | Converts text to uppercase |
+| lower | Converts text to lowercase |
+| capitalize | Capitalizes the first character |
+| title | Capitalizes words |
+| length | Returns number of items or characters |
+| round | Rounds numeric values |
+| default | Provides a fallback for undefined values |
+
+Example:
+
+```html
+{{ "python" | upper }}
+```
+
+Output:
+
+PYTHON
+
+### List Indexing
+
+```python
+skills = ["Python", "Git", "Flask"]
+```
+
+| Index | Value |
+|---|---|
+| 0 | Python |
+| 1 | Git |
+| 2 | Flask |
+
+List length: 3
+
+### Practical Implementation
+
+Replaced hardcoded dashboard content with dynamic Python values.
+
+Dynamic elements included:
+
+- Application name
+- Page title
+- Page description
+- Analysis status
+
+### Problem Encountered
+
+Changing the page title in app.py did not initially update the browser.
+
+### Reason
+
+The HTML template still contained hardcoded text instead of Jinja2 variables.
+
+### Solution
+
+Replaced hardcoded HTML with:
+
+```html
+{{ dashboard.page_title }}
+```
+
+### Result
+
+The dashboard successfully displayed backend-controlled values.
+
+### Assessment
+
+- Questions: 10
+- Correct Answers: 8
+- Score: 8/10
+- Percentage: 80%
+
+### Retest Record
+
+Initial targeted retest:
+
+- Score: 0/2
+
+Final understanding check:
+
+- Score: 3/3
+
+### Concepts Corrected
+
+- List indexing starts from zero.
+- List length represents the total number of elements.
+- The length of a list is not the combined length of its strings.
+
+Status: Completed
+
+---
+
+# TOPIC 3 — JINJA2 CONDITIONS AND LOOPS
+
+## 6. Conditional Statements
+
+Learned how to display different frontend content depending on backend values.
+
+### If Statement
+
+```html
+{% if dashboard.analyzed %}
+    <p>Analysis completed</p>
+{% else %}
+    <p>Awaiting analysis</p>
+{% endif %}
+```
+
+### If-Elif-Else
+
+```html
+{% if score >= 80 %}
+    <p>Excellent</p>
+{% elif score >= 60 %}
+    <p>Good</p>
+{% else %}
+    <p>Needs improvement</p>
+{% endif %}
+```
+
+The score thresholds above were learning examples, not validated resume assessment criteria.
+
+### For Loops
+
+```html
+{% for skill in skills %}
+    <p>{{ skill }}</p>
+{% endfor %}
+```
+
+### Loop Variables
+
+| Variable | Purpose |
+|---|---|
+| loop.index | Iteration number starting from 1 |
+| loop.index0 | Iteration number starting from 0 |
+| loop.first | Identifies the first iteration |
+| loop.last | Identifies the last iteration |
+| loop.length | Returns total number of items |
+
+### Empty List Handling
+
+```html
+{% for insight in insights %}
+    <p>{{ insight.title }}</p>
+{% else %}
+    <p>No insights available yet.</p>
+{% endfor %}
+```
+
+### Practical Implementation
+
+Added conditional dashboard states:
+
+- Awaiting analysis
+- Analysis completed
+- Sample match score
+- Dynamic insight cards
+- Empty insights state
+
+### Problem Encountered
+
+Python SyntaxError involving mismatched closing brackets.
+
+Error:
+
+```text
+SyntaxError: closing parenthesis ']' does not match opening parenthesis '{'
+```
+
+### Solution
+
+Replaced the affected dictionary with a correctly structured Python dictionary.
+
+Verified matching:
+
+- Curly braces
+- Square brackets
+- Parentheses
+- Commas
+
+### Result
+
+Successfully tested:
+
+- Sample score of 85%.
+- Analysis completed status.
+- Dynamic insights.
+- Empty insights message.
+
+Restored the default dashboard state after testing.
+
+### Assessment
+
+- Score: 10/10
+- Percentage: 100%
+
+Status: Completed
+
+---
+
+# TOPIC 4 — TEMPLATE INHERITANCE
+
+## 7. Template Inheritance
+
+Template inheritance allows multiple HTML pages to reuse a common parent layout.
+
+### DRY Principle
+
+DRY stands for Don't Repeat Yourself.
+
+Benefits:
+
+- Reduces duplicated code.
+- Improves maintainability.
+- Maintains consistent page layouts.
+- Simplifies future design changes.
+
+### Parent Template
+
+File:
+
+templates/base.html
+
+Example:
+
+```html
+<!DOCTYPE html>
+<html>
+<head>
+    <title>
+        {% block title %}
+        ResumeAI
+        {% endblock %}
+    </title>
+</head>
+<body>
+
+    {% block content %}
+    {% endblock %}
+
+</body>
+</html>
+```
+
+### Child Template
+
+File:
+
+templates/index.html
+
+Example:
+
+```html
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1>ResumeAI Dashboard</h1>
+
+{% endblock %}
+```
+
+### Important Jinja2 Keywords
+
+- extends
+- block
+- endblock
+- super
+
+### Practical Implementation
+
+Created a shared base template containing:
+
+- HTML document structure
+- Metadata
+- CSS stylesheet reference
+- Sidebar layout
+- Main content area
+- Footer
+
+Updated index.html to inherit the base template.
+
+### Testing
+
+- Dashboard loaded successfully.
+- Existing design remained functional.
+- Form submission remained functional.
+- All 20 existing automated tests were reported as passing.
+
+### Assessment
+
+- Score: 10/10
+- Percentage: 100%
+
+Status: Completed
+
+---
+
+# TOPIC 5 — REUSABLE HTML COMPONENTS
+
+## 8. Reusable Components
+
+Reusable components allow common HTML structures to be maintained in separate files.
+
+### Component Directory
+
+```text
+templates/
+    components/
+        sidebar.html
+        macros.html
+```
+
+### Include Statement
+
+```html
+{% include "components/sidebar.html" %}
+```
+
+### Macros
+
+Macros are reusable template functions.
+
+Example:
+
+```html
+{% macro skill_card(skill) %}
+
+<div class="skill-card">
+    {{ skill }}
+</div>
+
+{% endmacro %}
+```
+
+### Importing Macros
+
+```html
+{% from "components/macros.html" import skill_card %}
+```
+
+### Calling Macros
+
+```html
+{{ skill_card("Python") }}
+```
+
+### Difference Between Template Features
+
+| Feature | Purpose |
+|---|---|
+| extends | Inherits a parent template |
+| include | Inserts another template |
+| macro | Defines reusable template content |
+| import | Imports template macros |
+
+### Practical Implementation
+
+Created reusable components for:
+
+- Sidebar navigation
+- Insight cards
+
+Later expanded macros to support:
+
+- SVG icons
+- Statistics cards
+- Insight cards
+
+### Problem Encountered
+
+Jinja2 UndefinedError.
+
+```text
+The template 'components/macros.html'
+does not export the requested name 'insight_card'
+```
+
+### Explanation
+
+Jinja2 found the template but could not import the requested macro.
+
+The exact original cause was not independently established.
+
+Possible causes included:
+
+- Unsaved template.
+- Incorrect macro name.
+- Missing macro definition.
+- Incorrect macro placement.
+
+### Solution
+
+Replaced macros.html with a correctly defined top-level macro.
+
+Saved the file and restarted Flask.
+
+### Result
+
+- Dashboard rendered successfully.
+- Reusable insight cards displayed correctly.
+- Sidebar component worked correctly.
+- Existing automated tests were reported as passing.
+
+### Assessment
+
+- Score: 10/10
+- Percentage: 100%
+
+Status: Completed
+
+---
+
+# TOPIC 6 — PROFESSIONAL DASHBOARD IMPROVEMENTS
+
+## 9. UI and UX Fundamentals
+
+### UI
+
+User Interface refers to the visual appearance and interactive controls of an application.
+
+### UX
+
+User Experience refers to how users interact with and experience an application.
+
+### Design Principles Learned
+
+- Visual hierarchy
+- Consistency
+- Whitespace
+- Typography
+- Color contrast
+- Accessibility
+- Responsiveness
+- User feedback
+
+### Selected Design Style
+
+Professional SaaS dashboard with a light theme.
+
+### Application Branding
+
+- Application Name: ResumeAI
+- Tagline: Career Intelligence
+- Primary Color: Blue
+- Background: Light slate
+- Cards: White
+- Navigation: Sidebar-based layout
+
+### CSS Design System
+
+```css
+:root {
+    --primary: #2563eb;
+    --primary-dark: #1d4ed8;
+    --primary-light: #eff6ff;
+    --background: #f1f5f9;
+    --surface: #ffffff;
+    --text-primary: #0f172a;
+    --text-secondary: #64748b;
+    --border: #e2e8f0;
+}
+```
+
+### Dashboard Improvements
+
+- Professional sidebar navigation.
+- SVG icons.
+- Application branding.
+- Dashboard statistics cards.
+- Improved resume upload section.
+- Target job role input.
+- Resume text input.
+- Privacy information.
+- Consent checkbox.
+- Improved analysis button.
+- Resume match score preview.
+- Insight cards.
+- Footer.
+- Responsive layout.
+
+### Dashboard Statistics
+
+- Total Analyses
+- Latest Match
+- Skills Identified
+
+These statistics currently contain default preview values rather than database-backed information.
+
+### Reusable Macros
+
+Implemented:
+
+- icon()
+- stat_card()
+- insight_card()
+
+### Accessibility Improvements
+
+- Form labels.
+- Keyboard focus indicators.
+- Semantic HTML.
+- Navigation labels.
+- Decorative SVG icons marked appropriately.
+- Reduced-motion support.
+
+### Practical Verification
+
+The redesigned dashboard was visually verified through a browser screenshot.
+
+All 13 practical checklist items were reported as completed.
+
+### Assessment
+
+- Score: 10/10
+- Percentage: 100%
+
+Status: Completed
+
+---
+
+# TOPIC 7 — NAVIGATION AND PAGE ROUTING
+
+## 10. Flask Navigation
+
+Learned how Flask routes connect URLs to Python view functions.
+
+Example:
+
+```python
+@app.route("/overview")
+def overview():
+    return render_template("overview.html")
+```
+
+### Dynamic URL Generation
+
+```html
+<a href="{{ url_for('overview') }}">
+    Overview
+</a>
+```
+
+### Benefits of url_for()
+
+- Avoids hardcoded URLs.
+- Generates URLs from Flask endpoint names.
+- Simplifies route maintenance.
+- Improves application organization.
+
+### Workspace Navigation Routes
+
+| Page | URL | Endpoint |
+|---|---|---|
+| Overview | /overview | overview |
+| Analyze Resume | / | home |
+| Skill Gaps | /skill-gaps | skill_gaps |
+| Career Roadmap | /career-roadmap | career_roadmap |
+| Interview Prep | /interview-prep | interview_prep |
+| Analysis History | /history | history |
+| Settings | /settings | settings |
+
+### Active Navigation
+
+Used request.endpoint to identify the current page.
+
+The Analyze Resume navigation link is also highlighted when the analyze endpoint is active.
+
+### Templates Created
+
+- overview.html
+- feature_page.html
+
+### Reusable Feature Page
+
+The feature page accepts dynamic:
+
+- Page title
+- Description
+
+This allows multiple placeholder pages to reuse one HTML template.
+
+### Problem Encountered
+
+The dashboard displayed duplicate navigation and incorrect sidebar positioning.
+
+### Solution
+
+Replaced the complete sidebar component with a correctly structured template.
+
+### Result
+
+- Navigation links worked correctly.
+- Active page highlighting worked.
+- Shared layouts remained consistent.
+- Placeholder feature pages displayed correctly.
+
+The exact original markup error was not independently established.
+
+### Assessment
+
+- Score: 10/10
+- Percentage: 100%
+
+Status: Completed
+
+---
+
+# TOPIC 8 — DISPLAYING BACKEND VALIDATION ERRORS
+
+## 11. Frontend and Backend Validation
+
+### Frontend Validation
+
+Validation performed in the browser.
+
+Examples:
+
+- Required fields.
+- File selection restrictions.
+- HTML input types.
+
+### Backend Validation
+
+Validation performed by the Flask server.
+
+Backend validation is necessary because browser restrictions can be bypassed.
+
+### Validation Rules Implemented
+
+1. Target job role is required.
+2. User consent is required.
+3. Resume text or a resume file is required.
+4. Only one resume input method is allowed.
+5. Uploaded filenames must end with PDF or DOCX extensions.
+6. Total request size must not exceed 5 MiB.
+
+The interface describes the request limit as 5 MB.
+
+### Important Limitation
+
+Checking a file extension does not establish that a file contains a valid PDF or DOCX document.
+
+Actual document parsing and content validation are planned for Day 5.
+
+### Validation Error Helper
+
+```python
+def validation_error(
+    message,
+    role,
+    resume_text,
+    consent
+):
+    return render_template(
+        "index.html",
+        dashboard=get_dashboard(),
+        error=message,
+        role=role,
+        resume_text=resume_text,
+        consent=consent
+    ), 400
+```
+
+### Displaying Errors in Jinja2
+
+```html
+{% if error %}
+
+<div class="error-message" role="alert">
+    <h3>Unable to submit resume</h3>
+    <p>{{ error }}</p>
+</div>
+
+{% endif %}
+```
+
+### Form Data Preservation
+
+Preserved:
+
+- Target job role.
+- Pasted resume text.
+- Consent checkbox state.
+
+Example:
+
+```html
+<input
+    type="text"
+    name="role"
+    value="{{ role | default('') }}"
+>
+```
+
+### Uploaded File Limitation
+
+Browsers do not allow a server to automatically restore a previously selected local file.
+
+Users must select the file again after a validation error.
+
+### Oversized Request Limitation
+
+When Flask rejects an oversized request, submitted form values may not be available for preservation.
+
+### Error Styling
+
+Implemented:
+
+- Red error container.
+- Error icon.
+- Clear error heading.
+- Backend error message.
+- File reselection instructions.
+- Accessible alert role.
+
+### Result
+
+Backend validation errors are displayed inside the dashboard instead of an unstyled response page.
+
+All 11 practical checklist items were reported as completed.
+
+### Assessment
+
+- Score: 10/10
+- Percentage: 100%
+
+Status: Completed
+
+---
+
+# TOPIC 9 — LOGIN AND REGISTRATION PAGE DESIGN
+
+## 12. Authentication Fundamentals
+
+### Registration
+
+The process of creating a new user account.
+
+### Authentication
+
+The process of verifying a user's identity.
+
+### Authorization
+
+The process of determining which resources and actions a user is permitted to access.
+
+### Password Masking
+
+Hides password characters visually.
+
+Password masking does not encrypt or securely store passwords.
+
+### Password Hashing
+
+Transforms a password into a one-way representation used for secure password verification.
+
+Actual password hashing will be implemented during authentication development.
+
+### Templates Created
+
+```text
+templates/
+    auth_base.html
+    login.html
+    register.html
+```
+
+### Authentication Routes
+
+```python
+@app.route("/login")
+def login():
+    return render_template("login.html")
+```
+
+```python
+@app.route("/register")
+def register():
+    return render_template("register.html")
+```
+
+### Login Page Features
+
+- Email input.
+- Password input.
+- Sign-in button.
+- Registration link.
+- Back to Dashboard link.
+- Preview mode notice.
+- Responsive design.
+
+### Registration Page Features
+
+- Full name input.
+- Email input.
+- Password input.
+- Confirm password input.
+- Create Account button.
+- Login link.
+- Back to Dashboard link.
+- Preview mode notice.
+
+### Current Authentication Status
+
+Authentication is not enabled.
+
+The forms are interface previews only.
+
+Submission buttons are disabled.
+
+No user accounts are created.
+
+No passwords are stored.
+
+No database is connected.
+
+### Security Note
+
+Use dummy information only in the current authentication previews.
+
+The preview forms are not production-ready. Real authentication must use appropriate POST handling, password hashing, session protection, CSRF protection and backend validation.
+
+### Problem Encountered
+
+Authentication pages initially appeared without their intended styling.
+
+### Troubleshooting Performed
+
+- Checked authentication CSS classes.
+- Saved the stylesheet.
+- Restarted Flask.
+- Refreshed the browser.
+
+The exact original cause was not independently confirmed.
+
+### Result
+
+Corrected styling and functionality were reported as working.
+
+All 11 practical checklist items were reported as completed.
+
+### Assessment
+
+- Score: 10/10
+- Percentage: 100%
+
+Status: Completed — UI only
+
+---
+
+# TOPIC 10 — RESUME ANALYSIS RESULTS PAGE
+
+## 13. Structured Results Data
+
+Created a Python function that generates demonstration results.
+
+Function:
+
+```python
+get_sample_results(role, resume_text, filename)
+```
+
+### Data Structure
+
+The results dictionary contains:
+
+- role
+- score
+- resume_characters
+- filename
+- is_demo
+- skills
+- missing_skills
+- suggestions
+- roadmap
+- projects
+- interview_questions
+
+### Example
+
+```python
+results = {
+    "role": "AI Engineer",
+    "score": 85,
+    "skills": [
+        "Python",
+        "Git",
+        "Flask"
+    ],
+    "missing_skills": [
+        "Machine Learning",
+        "SQL"
+    ]
+}
+```
+
+### Passing Results to HTML
+
+```python
+return render_template(
+    "results.html",
+    results=results
+)
+```
+
+### Results Template Created
+
+templates/results.html
+
+### Results Page Sections
+
+1. Resume Analysis Results
+2. Resume Match Score
+3. Identified Skills
+4. Missing Skills
+5. Resume Improvement Suggestions
+6. Career Roadmap
+7. Recommended Projects
+8. Interview Preparation
+9. Submission Details
+
+### Sample Match Score
+
+85%
+
+This score is hardcoded demonstration data.
+
+It is not calculated from the submitted resume.
+
+### Sample Identified Skills
+
+- Python
+- Git
+- GitHub
+- Flask
+- HTML
+- CSS
+
+### Sample Missing Skills
+
+- Machine Learning
+- SQL
+- PyTorch
+- LLMs
+
+These skills are examples, not actual extracted skills or personalized skill gaps.
+
+### Sample Resume Suggestions
+
+- Add measurable achievements where supported by experience.
+- Highlight relevant technical skills.
+- Improve project descriptions.
+- Include relevant GitHub repository links.
+- Use clear and consistent formatting.
+
+### Sample Career Roadmap
+
+| Phase | Duration |
+|---|---|
+| Python and SQL | Weeks 1–2 |
+| Machine Learning | Weeks 3–5 |
+| Deep Learning | Weeks 6–8 |
+| LLMs and AI Applications | Weeks 9–12 |
+
+### Sample Recommended Projects
+
+| Project | Difficulty |
+|---|---|
+| AI Text Detector | Intermediate |
+| Customer Churn Prediction | Beginner |
+| Document Question Answering | Advanced |
+
+### Sample Interview Questions
+
+1. What is supervised learning?
+2. Explain overfitting and underfitting.
+3. What is the difference between training and testing data?
+4. How does a transformer model work?
+5. Explain one of your projects and the challenges you faced.
+
+### Submission Details
+
+Displayed actual received metadata:
+
+- Target job role.
+- Uploaded filename, if applicable.
+- Number of pasted resume characters.
+- AI analysis status.
+
+### Demo Transparency
+
+Added a prominent demonstration notice explaining:
+
+- Results are illustrative.
+- The resume has not been analyzed by AI.
+- Scores and recommendations are not actual findings.
+
+### Navigation Buttons
+
+- Analyze Another Resume
+- Back to Overview
+
+### Problem 1
+
+Results page initially appeared without the intended CSS styling.
+
+### Troubleshooting
+
+- Checked results template.
+- Checked stylesheet.
+- Saved project files.
+- Restarted Flask.
+- Refreshed the browser.
+
+### Result
+
+Styled results page was visually verified.
+
+The exact original styling problem was not independently established.
+
+### Problem 2
+
+VS Code displayed three CSS diagnostics caused by Jinja2 expressions inside an inline CSS declaration.
+
+Original approach:
+
+```html
+<div style="width: {{ results.score }}%;">
+</div>
+```
+
+### Solution
+
+Replaced the inline progress bar with a native HTML progress element.
+
+```html
+<progress
+    class="result-progress"
+    value="{{ results.score }}"
+    max="100">
+</progress>
+```
+
+Added browser-compatible progress styling in style.css.
+
+### Result
+
+- Progress bar rendered successfully.
+- VS Code diagnostics were reported as resolved.
+- Results page displayed the sample score.
+- Existing tests were updated to verify results page content.
+
+### Future Accessibility Improvement
+
+Add an accessible name to the progress element.
+
+Example:
+
+```html
+aria-label="Sample resume match score"
+```
+
+### Practical Verification
+
+All 13 practical checklist items were reported as completed.
+
+All 20 automated tests were reported as passing.
+
+### Assessment
+
+- Score: 10/10
+- Percentage: 100%
+
+Status: Completed — demonstration results only
+
+---
+
+# TOPIC 11 — RESPONSIVE DESIGN AND JAVASCRIPT
+
+## 14. Responsive Web Design
+
+Responsive web design allows an application to adapt to different screen sizes.
+
+### Screen Widths Discussed
+
+- Desktop: 1440px
+- Laptop: 1024px
+- Tablet: 768px
+- Mobile: 390px
+- Small mobile: 320px
+
+### CSS Media Queries
+
+```css
+@media (max-width: 768px) {
+
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+
+}
+```
+
+### Responsive Improvements
+
+- Collapsible mobile sidebar.
+- Single-column mobile dashboard.
+- Responsive statistics cards.
+- Responsive results cards.
+- Responsive authentication pages.
+- Improved spacing.
+- Larger touch targets.
+- Horizontal overflow prevention.
+- Responsive form elements.
+- Flexible navigation.
+
+### JavaScript Fundamentals
+
+JavaScript adds interactive behavior to web pages.
+
+### Concepts Learned
+
+| Concept | Purpose |
+|---|---|
+| const | Declares a binding that cannot be reassigned |
+| getElementById() | Finds an HTML element |
+| addEventListener() | Listens for events |
+| classList.toggle() | Adds or removes CSS classes |
+| classList.add() | Adds a CSS class |
+| classList.remove() | Removes a CSS class |
+| setAttribute() | Updates an HTML attribute |
+| function | Defines reusable behavior |
+
+### JavaScript File Created
+
+static/js/navigation.js
+
+### Mobile Navigation Implementation
+
+```javascript
+const menuButton =
+    document.getElementById("mobile-menu-toggle");
+
+const mobileNavigation =
+    document.getElementById("mobile-navigation");
+
+if (menuButton && mobileNavigation) {
+
+    document.documentElement.classList.add(
+        "js-enabled"
+    );
+
+    menuButton.addEventListener("click", function () {
+
+        const isOpen =
+            mobileNavigation.classList.toggle("open");
+
+        menuButton.classList.toggle("active", isOpen);
+
+        menuButton.setAttribute(
+            "aria-expanded",
+            String(isOpen)
+        );
+
+    });
+
+    document.addEventListener("keydown", function (event) {
+
+        if (
+            event.key === "Escape" &&
+            mobileNavigation.classList.contains("open")
+        ) {
+
+            mobileNavigation.classList.remove("open");
+
+            menuButton.classList.remove("active");
+
+            menuButton.setAttribute(
+                "aria-expanded",
+                "false"
+            );
+
+            menuButton.focus();
+
+        }
+
+    });
+
+}
+```
+
+### JavaScript Features Implemented
+
+- Hamburger menu.
+- Open and close mobile navigation.
+- Animated hamburger icon.
+- Escape key support.
+- Dynamic aria-expanded attribute.
+- Focus restoration.
+- Navigation fallback when JavaScript is unavailable.
+
+### Accessibility Attributes
+
+- aria-label
+- aria-expanded
+- aria-controls
+- aria-current
+
+### Mobile Testing
+
+Used Chrome Developer Tools and device emulation.
+
+Keyboard shortcuts:
+
+```text
+F12
+
+Ctrl + Shift + M
+```
+
+### Practical Verification
+
+The developer reported successful checks for:
+
+- Desktop dashboard.
+- Mobile navigation.
+- Opening and closing the menu.
+- Escape key behavior.
+- Mobile page navigation.
+- Login page responsiveness.
+- Registration page responsiveness.
+- Results page responsiveness.
+- No horizontal overflow at 320px.
+- No unexpected browser console errors.
+
+All 14 practical checklist items were reported as completed.
+
+### Additional Automated Tests
+
+Added four tests:
+
+1. test_mobile_menu_button
+2. test_mobile_navigation
+3. test_navigation_javascript
+4. test_mobile_menu_accessibility
+
+### Automated Test Count
+
+Previous tests: 20
+
+New tests: 4
+
+Total tests: 24
+
+All 24 tests were reported as passing.
+
+### Testing Limitation
+
+Flask's test client verifies HTML responses and JavaScript file delivery.
+
+It does not execute JavaScript or verify actual browser rendering.
+
+Mobile behavior was checked manually.
+
+### Assessment
+
+- Score: 10/10
+- Percentage: 100%
+
+Status: Completed
+
+---
+
+# TOPIC 12 — FRONTEND AND BACKEND INTEGRATION TESTING
+
+## 15. Software Testing Fundamentals
+
+Integration testing verifies that different application components communicate and work together correctly.
+
+### Testing Types
+
+| Testing Type | Purpose |
+|---|---|
+| Unit Testing | Tests individual functions |
+| Integration Testing | Tests connected components |
+| System Testing | Tests the complete system |
+| End-to-End Testing | Tests complete user journeys |
+| Regression Testing | Detects failures in previously working features |
+
+### Positive Testing
+
+Tests valid inputs and expected successful behavior.
+
+Example:
+
+- Valid target job role.
+- Valid pasted resume text.
+- Consent provided.
+- Expected response: HTTP 200.
+
+### Negative Testing
+
+Tests invalid inputs and expected error handling.
+
+Example:
+
+- Missing target job role.
+- Expected response: HTTP 400.
+
+### Regression Testing
+
+Ensures new features do not break previously working functionality.
+
+### HTTP Status Codes
+
+| Code | Meaning |
+|---|---|
+| 200 | OK |
+| 400 | Bad Request |
+| 404 | Not Found |
+| 405 | Method Not Allowed |
+| 413 | Content Too Large |
+| 500 | Internal Server Error |
+
+### Testing Framework
+
+Python unittest.
+
+### Flask Test Client
+
+Allows simulated HTTP requests without manually opening a browser.
+
+Example:
+
+```python
+def test_homepage(self):
+
+    response = self.client.get("/")
+
+    self.assertEqual(
+        response.status_code,
+        200
+    )
+```
+
+### Assertions Learned
+
+- assertEqual()
+- assertIn()
+- assertNotIn()
+- subTest()
+
+### Test File Updated
+
+tests/test_app.py
+
+### New Integration Tests
+
+Added 16 tests:
+
+1. test_overview_page
+2. test_skill_gaps_page
+3. test_career_roadmap_page
+4. test_interview_prep_page
+5. test_settings_page
+6. test_registration_page
+7. test_login_page_content
+8. test_shared_template
+9. test_css_file
+10. test_validation_error_display
+11. test_preserve_target_role
+12. test_preserve_resume_text
+13. test_complete_results_page
+14. test_demo_results_notice
+15. test_results_html_escaping
+16. test_empty_analysis_history
+
+### Example Integration Test
+
+```python
+def test_preserve_target_role(self):
+
+    response = self.client.post(
+        "/analyze",
+        data={
+            "role": "AI Engineer",
+            "resume_text": "Python and Git"
+        }
+    )
+
+    self.assertEqual(
+        response.status_code,
+        400
+    )
+
+    self.assertIn(
+        b'value="AI Engineer"',
+        response.data
+    )
+```
+
+### HTML Escaping Test
+
+Verified that user-provided script markup is escaped in the results page.
+
+This is a targeted HTML escaping check, not a complete security audit.
+
+### Automated Test Distribution
+
+| Development Stage | Tests |
+|---|---|
+| Day 2 | 20 |
+| Day 3 Topic 11 | 4 |
+| Day 3 Topic 12 | 16 |
+| Total | 40 |
+
+### Automated Testing Command
+
+```powershell
+python -m unittest discover -s tests -v
+```
+
+### Reported Result
+
+- Total Tests: 40
+- Passed: 40
+- Failed: 0
+- Success Rate: 100%
+
+The developer confirmed that all tests passed.
+
+The complete final terminal output was not independently inspected.
+
+### Dependency Verification
+
+Command:
+
+```powershell
+python -m pip check
+```
+
+The developer reported no broken package requirements.
+
+### Manual Integration Testing
+
+Verified the following through the developer's checklist:
+
+- Dashboard loads.
+- All seven navigation links work.
+- Login and registration previews load.
+- Valid resume submission displays demo results.
+- All results sections appear.
+- Validation errors display correctly.
+- Form data is preserved after ordinary validation errors.
+- Mobile navigation works.
+- Analyze Another Resume button works.
+- Back to Overview button works.
+- No unexpected browser console errors.
+- No unexpected Flask server errors.
+
+All 15 practical checklist items were reported as completed.
+
+### Assessment
+
+- Score: 10/10
+- Percentage: 100%
+
+Status: Completed
+
+---
+
+# TOPIC 13 — FINAL REVISION AND ASSESSMENT
+
+## 16. Final Revision
+
+Completed revision of all 12 technical topics.
+
+### Concepts Revised
+
+- Jinja2 template engine.
+- Variables and expressions.
+- Filters.
+- List indexing.
+- Conditional statements.
+- Loops.
+- Template inheritance.
+- Reusable components.
+- UI and UX fundamentals.
+- Flask navigation.
+- Backend validation.
+- Authentication fundamentals.
+- Dynamic results rendering.
+- Responsive design.
+- JavaScript.
+- Integration testing.
+- Regression testing.
+- HTTP status codes.
+
+### Final Examination
+
+Planned Examination:
+
+- Questions: 30
+- Maximum Marks: 30
+
+Status: Skipped at the developer's request due to other commitments and limited time.
+
+No examination score was assigned.
+
+The skipped examination is excluded from assessment totals.
+
+Topic 13 Status: Revision completed; final examination skipped.
+
+---
+
+## 17. Day 3 Assessment Results
+
+| Topic | Score | Percentage |
+|---|---|---|
+| Introduction to Jinja2 | 7/7 | 100% |
+| Variables and Expressions | 8/10 | 80% |
+| Conditions and Loops | 10/10 | 100% |
+| Template Inheritance | 10/10 | 100% |
+| Reusable Components | 10/10 | 100% |
+| Dashboard Improvements | 10/10 | 100% |
+| Navigation and Routing | 10/10 | 100% |
+| Backend Validation | 10/10 | 100% |
+| Authentication UI | 10/10 | 100% |
+| Results Page | 10/10 | 100% |
+| Responsive Design | 10/10 | 100% |
+| Integration Testing | 10/10 | 100% |
+| Final Examination | Skipped | N/A |
+| Total | 115/117 | 98.29% |
+
+### Assessment Summary
+
+- Total Questions Attempted: 117
+- Correct Answers: 115
+- Incorrect Answers: 2
+- Overall Accuracy: 98.29%
+- Targeted retests excluded from total.
+- Final examination excluded from total.
+
+### Areas Initially Requiring Improvement
+
+- List indexing.
+- List length calculation.
+
+Both concepts were subsequently revised and successfully answered during the final targeted understanding check.
+
+---
+
+## 18. Cumulative Learning Performance
+
+| Day | Score | Percentage |
+|---|---|---|
+| Day 1 | 69/75 | 92.00% |
+| Day 2 | 78/86 | 90.70% |
+| Day 3 | 115/117 | 98.29% |
+| Overall | 262/278 | 94.24% |
+
+### Performance Summary
+
+- Total Assessed Questions: 278
+- Total Correct Answers: 262
+- Total Incorrect Answers: 16
+- Overall Accuracy: 94.24%
+
+Retests are excluded.
+
+The skipped Day 3 final examination is excluded.
+
+---
+
+## 19. Current Project Folder Structure
+
+```text
+AI-Resume-Analyzer/
+|
+|-- .venv/
+|
+|-- static/
+|   |-- css/
+|   |   |-- style.css
+|   |
+|   |-- js/
+|       |-- navigation.js
+|
+|-- templates/
+|   |-- components/
+|   |   |-- sidebar.html
+|   |   |-- macros.html
+|   |
+|   |-- base.html
+|   |-- index.html
+|   |-- overview.html
+|   |-- feature_page.html
+|   |-- auth_base.html
+|   |-- login.html
+|   |-- register.html
+|   |-- results.html
+|
+|-- tests/
+|   |-- test_app.py
+|
+|-- app.py
+|-- requirements.txt
+|-- PROJECT_LOG.md
+|-- README.md
+|-- LICENSE
+|-- .gitignore
+```
+
+Generated cache directories and other ignored local files are omitted from this structure.
+
+---
+
+## 20. Files Created During Day 3
+
+| File | Purpose |
+|---|---|
+| templates/base.html | Shared workspace layout |
+| templates/components/sidebar.html | Reusable sidebar navigation |
+| templates/components/macros.html | Reusable SVG icons and cards |
+| templates/overview.html | Workspace overview |
+| templates/feature_page.html | Reusable placeholder feature page |
+| templates/auth_base.html | Shared authentication layout |
+| templates/login.html | Login interface |
+| templates/register.html | Registration interface |
+| templates/results.html | Demonstration analysis results |
+| static/js/navigation.js | Mobile navigation behavior |
+
+Total new application files: 10
+
+---
+
+## 21. Existing Files Modified During Day 3
+
+| File | Changes |
+|---|---|
+| app.py | Routes, dashboard data, validation and demo results |
+| templates/index.html | Dynamic dashboard and validation feedback |
+| static/css/style.css | Dashboard, authentication, results and responsive styling |
+| tests/test_app.py | Expanded automated testing |
+| PROJECT_LOG.md | Day 3 development documentation |
+
+---
+
+## 22. Current Backend Routes
+
+| URL | Method | Purpose |
+|---|---|---|
+| / | GET | Resume analysis dashboard |
+| /overview | GET | Workspace overview |
+| /analyze | GET, POST | Resume submission and demo results |
+| /skill-gaps | GET | Skill gaps placeholder |
+| /career-roadmap | GET | Career roadmap placeholder |
+| /interview-prep | GET | Interview preparation placeholder |
+| /history | GET | Analysis history placeholder |
+| /history/<int:analysis_id> | GET | Learning demonstration for dynamic routes |
+| /settings | GET | Settings placeholder |
+| /login | GET | Login interface |
+| /register | GET | Registration interface |
+| /user/<name> | GET | Learning demonstration for dynamic routes |
+
+### Custom Error Handlers
+
+- HTTP 404
+- HTTP 405
+- HTTP 413
+- HTTP 500
+
+The GET version of /analyze currently returns a simple learning response.
+
+Actual analysis history retrieval is not implemented.
+
+---
+
+## 23. Current Application Functions
+
+| Function | Purpose |
+|---|---|
+| get_dashboard() | Returns dashboard display data |
+| get_sample_results() | Generates illustrative analysis results |
+| home() | Renders dashboard |
+| login() | Renders login interface |
+| register() | Renders registration interface |
+| validation_error() | Displays validation feedback |
+| analyze() | Validates resume submissions and displays demo results |
+| user() | Demonstrates dynamic route and escaping |
+| view_analysis() | Demonstrates integer route parameters |
+| overview() | Renders workspace overview |
+| skill_gaps() | Renders skill gaps placeholder |
+| career_roadmap() | Renders roadmap placeholder |
+| interview_prep() | Renders interview placeholder |
+| history() | Renders empty history placeholder |
+| settings() | Renders settings placeholder |
+| page_not_found() | Handles HTTP 404 |
+| method_not_allowed() | Handles HTTP 405 |
+| request_too_large() | Handles HTTP 413 |
+| internal_server_error() | Handles HTTP 500 |
+
+---
+
+## 24. Current Application Architecture
+
+```text
+USER
+  |
+  v
+WEB BROWSER
+  |
+  | HTML, CSS, JavaScript
+  v
+FLASK APPLICATION
+  |
+  | Routing and request handling
+  v
+BACKEND VALIDATION
+  |
+  | Validated submission
+  v
+SAMPLE RESULTS GENERATOR
+  |
+  | Python dictionary
+  v
+JINJA2 TEMPLATE ENGINE
+  |
+  | Generated HTML
+  v
+RESULTS PAGE
+```
+
+### Current Architecture Limitations
+
+The following components are not connected yet:
+
+- Database.
+- Authentication system.
+- Resume document parser.
+- LLM API.
+- Persistent analysis history.
+
+---
+
+## 25. Current Resume Submission Workflow
+
+1. User opens the dashboard.
+2. User enters a target job role.
+3. User uploads a PDF or DOCX file, or pastes resume text.
+4. User provides consent.
+5. Browser sends a POST request to /analyze.
+6. Flask receives the form data.
+7. Backend validation checks the submission.
+8. Invalid submissions return validation feedback.
+9. Valid submissions generate sample results.
+10. Flask passes the results dictionary to Jinja2.
+11. Jinja2 renders the results page.
+12. User views the illustrative score and recommendations.
+
+No external AI service is called during this workflow.
+
+Uploaded documents are not parsed for text yet.
+
+---
+
+## 26. Dependencies and Environment
+
+No new Python packages were installed during Day 3.
+
+Jinja2 was already installed as a Flask dependency during Day 2.
+
+### Existing Dependencies
+
+```text
+blinker==1.9.0
+click==8.5.1
+Flask==3.1.3
+itsdangerous==2.2.0
+Jinja2==3.1.6
+MarkupSafe==3.0.4
+Werkzeug==3.1.9
+```
+
+These versions were recorded during Day 2.
+
+### Python Environment
+
+- Python 3.13.17
+- Virtual environment: .venv
+- Operating system: Windows
+- Editor: Visual Studio Code
+- Shell: PowerShell
+
+### JavaScript Dependencies
+
+None.
+
+The mobile navigation uses plain JavaScript.
+
+### Testing Dependencies
+
+No additional packages.
+
+Python's built-in unittest framework is used.
+
+---
+
+## 27. Important Commands Used
+
+### Activate Virtual Environment
+
+```powershell
+.\.venv\Scripts\Activate.ps1
+```
+
+### Temporary PowerShell Policy Adjustment
+
+Use only if virtual environment activation is blocked.
+
+```powershell
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy RemoteSigned
+```
+
+### Start Flask
+
+```powershell
+python app.py
+```
+
+### Stop Flask
+
+```text
+Ctrl + C
+```
+
+### Run Automated Tests
+
+```powershell
+python -m unittest discover -s tests -v
+```
+
+### Verify Dependencies
+
+```powershell
+python -m pip check
+```
+
+### Check Git Status
+
+```powershell
+git status
+```
+
+### Check Recent Commits
+
+```powershell
+git log --oneline -5
+```
+
+### Hard Refresh Browser
+
+```text
+Ctrl + Shift + R
+```
+
+### Open Browser Developer Tools
+
+```text
+F12
+```
+
+### Toggle Device Emulation
+
+```text
+Ctrl + Shift + M
+```
+
+---
+
+## 28. Errors Encountered and Solutions
+
+| Problem | Solution | Status |
+|---|---|---|
+| Dynamic page title did not update | Replaced hardcoded HTML with Jinja2 variables | Resolved |
+| Python mismatched bracket SyntaxError | Corrected dictionary and list structure | Resolved |
+| Jinja2 macro import UndefinedError | Replaced macro with valid top-level definition | Resolved |
+| Duplicate sidebar and incorrect layout | Replaced complete sidebar template | Resolved |
+| Authentication pages appeared unstyled | Checked CSS, saved files and refreshed browser | Reported resolved |
+| Results page appeared unstyled | Checked stylesheet and refreshed application | Resolved |
+| Three CSS editor diagnostics | Replaced inline Jinja2 CSS with native progress element | Reported resolved |
+
+### Debugging Lessons
+
+- Read error messages carefully.
+- Identify the affected file and line number.
+- Check template variable names.
+- Check matching brackets.
+- Verify files are saved.
+- Verify imported macros exist.
+- Inspect HTML nesting.
+- Verify stylesheet paths.
+- Restart Flask when necessary.
+- Refresh browser resources.
+- Run regression tests after fixes.
+
+Some exact root causes were not independently established.
+
+---
+
+## 29. Security and Privacy Progress
+
+### Implemented
+
+- Backend form validation.
+- Consent requirement.
+- Filename extension restrictions.
+- Total request size limit.
+- Jinja2 HTML autoescaping.
+- Explicit escaping for dynamic route input.
+- Targeted HTML escaping test.
+- Generic internal server error response.
+- Privacy information on dashboard.
+- Demo results transparency.
+- Disabled authentication submission buttons.
+- Existing Git ignore rules for private files and secrets.
+
+### Not Yet Implemented
+
+- Secure user authentication.
+- Password hashing.
+- Secure session management.
+- CSRF protection.
+- Database access control.
+- Actual file content validation.
+- Malware scanning.
+- Rate limiting.
+- Production deployment security.
+- Secure API key integration.
+- Data retention and deletion controls.
+- Complete security audit.
+
+### Security Rules
+
+- Never commit API keys to GitHub.
+- Never commit real user resumes.
+- Never commit passwords.
+- Never expose Flask debugger PINs.
+- Never use Flask debug mode in production.
+- Never present demonstration results as real AI analysis.
+- Never invent qualifications or experience for users.
+- Use dummy credentials until secure authentication is implemented.
+
+---
+
+## 30. Current Feature Status
+
+| Feature | Status |
+|---|---|
+| Professional dashboard | Completed |
+| Flask application | Completed for current scope |
+| Jinja2 dynamic templates | Completed |
+| Template inheritance | Completed |
+| Reusable HTML components | Completed |
+| Workspace navigation | Completed |
+| Resume upload interface | Completed |
+| Resume text input | Completed |
+| Target role input | Completed |
+| Backend validation | Completed for current scope |
+| Validation error display | Completed |
+| Form data preservation | Completed for ordinary errors |
+| Consent checkbox | Completed |
+| Login interface | Completed |
+| Registration interface | Completed |
+| Demo analysis results | Completed |
+| Demo match score | Completed |
+| Demo skill gaps | Completed |
+| Demo career roadmap | Completed |
+| Demo project recommendations | Completed |
+| Demo interview questions | Completed |
+| Responsive design | Completed for tested layouts |
+| Mobile navigation | Completed |
+| Automated integration tests | 40 reported passing |
+| Database integration | Pending |
+| Real user registration | Pending |
+| Real user authentication | Pending |
+| Password hashing | Pending |
+| User logout | Pending |
+| PDF text extraction | Pending |
+| DOCX text extraction | Pending |
+| AI API integration | Pending |
+| Real skill extraction | Pending |
+| Real resume analysis | Pending |
+| Persistent analysis history | Pending |
+| Production deployment | Pending |
+
+---
+
+## 31. Known Limitations and Technical Debt
+
+1. Resume match score is hardcoded demonstration data.
+
+2. Identified skills and missing skills are sample values.
+
+3. Career roadmap and project recommendations are not personalized.
+
+4. Uploaded files are checked by filename extension only.
+
+5. Actual PDF and DOCX text extraction is not implemented.
+
+6. Login and registration are interface previews.
+
+7. No user database exists.
+
+8. No authentication sessions exist.
+
+9. No persistent analysis history exists.
+
+10. The results page is returned directly after a POST request. Refreshing the page may trigger a browser resubmission prompt.
+
+11. Dashboard statistics are not connected to persistent data.
+
+12. The native progress element should receive an accessible name.
+
+13. The custom HTTP 405 handler should preserve the Allow response header.
+
+14. Authentication preview forms must be replaced with secure POST-based forms before enabling submission.
+
+15. The Flask test client does not execute browser JavaScript.
+
+16. Existing automated tests do not constitute complete security or accessibility testing.
+
+17. Flask debug mode is enabled for local development only.
+
+18. Full production error handling and deployment configuration remain pending.
+
+19. Mobile navigation behavior during viewport resizing requires further edge-case testing.
+
+20. The tutorial reference has not been independently reviewed and is not being claimed as the basis of the completed implementation.
+
+---
+
+## 32. Interview Preparation
+
+### Question 1: What is Jinja2?
+
+Jinja2 is a Python template engine used to generate dynamic HTML pages using data passed from a backend application.
+
+### Question 2: Why did you use Jinja2?
+
+I used Jinja2 to connect Flask backend data with frontend HTML, render dynamic content and create reusable templates.
+
+### Question 3: What is template inheritance?
+
+Template inheritance allows multiple HTML pages to reuse a common parent template, reducing duplicate code and maintaining a consistent layout.
+
+### Question 4: What is the DRY principle?
+
+DRY stands for Don't Repeat Yourself. It encourages reusable code instead of repeating the same implementation in multiple places.
+
+### Question 5: What is the difference between include and extends?
+
+Include inserts another template into the current page, while extends allows a child template to inherit a parent template.
+
+### Question 6: What is a Jinja2 macro?
+
+A macro is a reusable template function that generates HTML content using parameters.
+
+### Question 7: What is url_for()?
+
+url_for() is a Flask function that generates URLs using endpoint names.
+
+### Question 8: Why is backend validation important?
+
+Frontend validation can be bypassed. Backend validation ensures incoming data satisfies application requirements before processing.
+
+### Question 9: How do you preserve form data?
+
+I pass previously submitted values back to the Jinja2 template when a validation error occurs.
+
+### Question 10: What is responsive design?
+
+Responsive design allows a website to adapt to different screen sizes using flexible layouts and CSS media queries.
+
+### Question 11: Why did you use JavaScript?
+
+I used JavaScript to implement interactive mobile navigation, handle click and keyboard events, and update accessibility attributes.
+
+### Question 12: What is integration testing?
+
+Integration testing verifies that different application components communicate and work together correctly.
+
+### Question 13: What is regression testing?
+
+Regression testing checks that newly implemented features do not break previously working functionality.
+
+### Question 14: How did you test ResumeAI?
+
+I used Python's unittest framework and Flask's test client to test routes, form validation, template rendering, static resources and results pages. I also performed manual browser testing.
+
+### Question 15: How many automated tests have you implemented?
+
+The current project contains 40 automated tests covering existing backend and frontend integration behavior.
+
+### Question 16: How do you prevent HTML injection?
+
+I use Jinja2's automatic HTML escaping and explicit escaping where necessary. I also added automated tests to verify that user-provided HTML markup is escaped.
+
+### Question 17: Is the resume analysis currently powered by AI?
+
+Not yet. The current version displays clearly labeled demonstration results. Actual AI integration is planned for a later development phase.
+
+### Question 18: What is the difference between authentication and authorization?
+
+Authentication verifies who a user is, while authorization determines what that user is permitted to access.
+
+### Question 19: Why should passwords be hashed?
+
+Password hashing allows applications to verify passwords without storing their original plaintext values.
+
+### Question 20: What challenges did you face during development?
+
+I encountered template variable issues, macro import errors, incorrect HTML nesting and CSS editor diagnostics. I resolved these problems by debugging templates, correcting component structure and running regression tests.
+
+---
+
+## 33. Skills Acquired During Day 3
+
+### Frontend Skills
+
+- Dynamic HTML rendering.
+- Reusable HTML components.
+- Template inheritance.
+- CSS design systems.
+- CSS variables.
+- Responsive layouts.
+- CSS media queries.
+- Dashboard design.
+- Authentication page design.
+- Results page design.
+- JavaScript fundamentals.
+- Event handling.
+- DOM element selection.
+- Mobile navigation.
+
+### Backend Skills
+
+- Flask route organization.
+- Dynamic template data.
+- Structured Python dictionaries.
+- Form validation.
+- Error rendering.
+- Form data preservation.
+- Reusable backend helper functions.
+
+### Software Engineering Skills
+
+- Component-based development.
+- DRY principle.
+- Separation of concerns.
+- Code maintainability.
+- Debugging.
+- Integration testing.
+- Regression testing.
+- Manual browser testing.
+- Accessibility fundamentals.
+- Technical documentation.
+
+---
+
+## 34. Day 3 Achievements
+
+- Converted the existing dashboard into a dynamic Jinja2 application.
+- Created reusable parent templates.
+- Created reusable navigation and card components.
+- Improved the professional SaaS dashboard design.
+- Implemented seven workspace navigation pages.
+- Added styled backend validation feedback.
+- Preserved form inputs after ordinary validation errors.
+- Designed login and registration interfaces.
+- Created a structured demonstration results page.
+- Implemented responsive mobile navigation using JavaScript.
+- Expanded automated tests from 20 to 40.
+- Reported successful execution of all 40 automated tests.
+- Completed all 12 technical learning topics.
+- Completed final revision.
+- Achieved 98.29% in completed Day 3 assessments.
+- Increased cumulative assessment accuracy to 94.24%.
+
+The optional final examination was skipped due to time constraints.
+
+---
+
+## 35. Git and GitHub Backup
+
+### Current Day 3 Commit Status
+
+Pending at the time this documentation was prepared.
+
+### Planned Commit Message
+
+```text
+Complete Day 3 Jinja2 frontend, responsive UI and integration tests
+```
+
+### Git Commands
+
+```powershell
+git status
+```
+
+```powershell
+git add -A
+```
+
+```powershell
+git diff --cached --stat
+```
+
+```powershell
+git commit -m "Complete Day 3 Jinja2 frontend, responsive UI and integration tests"
+```
+
+```powershell
+git push origin main
+```
+
+```powershell
+git status
+```
+
+### Expected Final Git Status
+
+```text
+On branch main
+Your branch is up to date with 'origin/main'.
+
+nothing to commit, working tree clean
+```
+
+### Commit Record
+
+- Commit ID: Pending
+- Push Status: Pending
+- GitHub Verification: Pending
+- Final Working Tree Status: Pending
+
+Do not mark these as completed until the actual commands succeed.
+
+---
+
+## 36. Day 3 Closing Checklist
+
+- [x] Learn Jinja2 fundamentals.
+- [x] Learn variables and expressions.
+- [x] Learn conditions and loops.
+- [x] Implement template inheritance.
+- [x] Create reusable HTML components.
+- [x] Improve dashboard design.
+- [x] Implement page navigation.
+- [x] Display backend validation errors.
+- [x] Preserve form data.
+- [x] Create login interface.
+- [x] Create registration interface.
+- [x] Create demonstration results page.
+- [x] Implement responsive design.
+- [x] Implement mobile navigation.
+- [x] Add JavaScript functionality.
+- [x] Expand automated test suite.
+- [x] Report successful execution of all 40 tests.
+- [x] Complete manual integration testing.
+- [x] Complete final revision.
+- [x] Record final examination as skipped.
+- [x] Prepare Day 3 documentation.
+- [ ] Save PROJECT_LOG.md.
+- [ ] Review staged Git changes.
+- [ ] Commit Day 3 changes.
+- [ ] Push changes to GitHub.
+- [ ] Verify GitHub repository.
+- [ ] Verify clean working tree.
+- [ ] Officially close Day 3.
+
+---
+
+## 37. Overall Project Development Roadmap
+
+| Day | Development Phase | Status |
+|---|---|---|
+| Day 1 | Web Fundamentals, HTML and CSS | Completed |
+| Day 2 | Flask Backend Development | Completed |
+| Day 3 | Jinja2, Professional UI and Integration Testing | Technical work completed; backup pending |
+| Day 4 | Database Integration and User Authentication | Pending |
+| Day 5 | PDF and DOCX Resume Text Extraction | Pending |
+| Day 6 | LLM API Integration | Pending |
+| Day 7 | AI Resume Analysis and Career Recommendations | Pending |
+| Day 8 | User Dashboard and Analysis History | Pending |
+| Day 9 | Security, Testing and Optimization | Pending |
+| Day 10 | Documentation, Portfolio and Interview Preparation | Pending |
+| Day 11 | Buffer and Improvements | Pending |
+| Day 12 | Final Verification and Buffer | Pending |
+
+This roadmap is a planned learning schedule, not a guarantee of completion within a fixed number of days.
+
+---
+
+# DAY 4 PREVIEW
+
+## 38. Next Development Phase
+
+Day 4 — Database Integration and User Authentication
+
+### Planned Learning Topics
+
+1. Introduction to databases.
+2. Understanding relational databases.
+3. SQL fundamentals.
+4. Tables, rows and columns.
+5. Primary keys and foreign keys.
+6. CRUD operations.
+7. Introduction to ORM.
+8. SQLAlchemy fundamentals.
+9. Database configuration.
+10. TiDB and MySQL-compatible connectivity.
+11. User database model.
+12. Secure password hashing.
+13. User registration.
+14. User login.
+15. Session management.
+16. User logout.
+17. Authentication-protected routes.
+18. Authentication validation.
+19. Database and authentication testing.
+20. Documentation and GitHub backup.
+
+The exact topic count and implementation sequence may be adjusted based on learning progress.
+
+### Expected Day 4 Outcome
+
+Transform the current login and registration interface previews into a functioning authentication system connected to a database.
+
+### Security Requirements
+
+- Hash passwords securely.
+- Do not store plaintext passwords.
+- Use environment variables for secrets.
+- Validate user inputs.
+- Protect authentication sessions.
+- Implement appropriate CSRF protection.
+- Prevent duplicate accounts.
+- Avoid committing database credentials.
+- Use dummy accounts during development.
+
+---
+
+## 39. Day 3 Final Summary
+
+Day 3 focused on advanced frontend development and frontend-backend integration.
+
+The application progressed from a basic Flask dashboard into a professional, responsive, multi-page web application with dynamic Jinja2 templates, reusable components, improved validation feedback, authentication interface previews and structured demonstration results.
+
+JavaScript was introduced to implement interactive mobile navigation.
+
+The automated test suite was expanded from 20 to 40 tests, with all tests reported as passing.
+
+### Final Learning Statistics
+
+- Technical Topics Completed: 12
+- Final Revision: Completed
+- Final Examination: Skipped
+- Day 3 Assessment Score: 115/117
+- Day 3 Assessment Accuracy: 98.29%
+- Cumulative Assessment Score: 262/278
+- Cumulative Assessment Accuracy: 94.24%
+- Automated Tests: 40/40 reported passing
+- New Application Files: 10
+- New Python Packages: 0
+
+### Current Application Stage
+
+Functional frontend and Flask backend prototype with clearly labeled demonstration results.
+
+Real database integration, authentication, document extraction and AI analysis remain pending.
+
+### Day 3 Status
+
+Technical implementation and learning completed.
+
+Documentation saving and GitHub backup remain to be verified.
+
+### Next Step
+
+Complete the Day 3 Git commit and GitHub push.
+
+Then begin Day 4: Database Integration and User Authentication.
+
+---
+
+# END OF DAY 3 DOCUMENTATION
+
+---

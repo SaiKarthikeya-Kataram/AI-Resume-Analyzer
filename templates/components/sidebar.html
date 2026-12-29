@@ -1,0 +1,102 @@
+
+{% from "components/macros.html" import icon %}
+
+<aside class="sidebar">
+
+    <div class="sidebar-header">
+
+        <a class="brand" href="{{ url_for('overview') }}">
+
+            <span class="logo">R</span>
+
+            <div>
+                <h2>ResumeAI</h2>
+                <p>Career Intelligence</p>
+            </div>
+
+        </a>
+
+        <button type="button"
+                class="mobile-menu-toggle"
+                id="mobile-menu-toggle"
+                aria-label="Toggle navigation"
+                aria-expanded="false"
+                aria-controls="mobile-navigation">
+
+            <span></span>
+            <span></span>
+            <span></span>
+
+        </button>
+
+    </div>
+
+    <div class="sidebar-content" id="mobile-navigation">
+
+        <p class="menu-title">WORKSPACE</p>
+
+        {% set navigation_items = [
+            ("Overview", "overview", "dashboard"),
+            ("Analyze Resume", "home", "file"),
+            ("Skill Gaps", "skill_gaps", "chart"),
+            ("Career Roadmap", "career_roadmap", "roadmap"),
+            ("Interview Prep", "interview_prep", "message"),
+            ("Analysis History", "history", "history"),
+            ("Settings", "settings", "settings")
+        ] %}
+
+        <nav class="navigation" aria-label="Main navigation">
+
+            {% for name, endpoint, icon_name in navigation_items %}
+
+                {% set is_active = request.endpoint == endpoint
+                    or (endpoint == 'home' and request.endpoint == 'analyze') %}
+
+                <a href="{{ url_for(endpoint) }}"
+                   class="{{ 'active' if is_active else '' }}"
+                   {% if is_active %}
+                   aria-current="page"
+                   {% endif %}>
+
+                    {{ icon(icon_name) }}
+
+                    <span>{{ name }}</span>
+
+                </a>
+
+            {% endfor %}
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <div class="profile-card">
+
+                <div class="profile-avatar">
+                    {{ icon("user") }}
+                </div>
+
+                <div class="profile-details">
+
+                    <h3>Guest User</h3>
+
+                    <a href="{{ url_for('login') }}">
+                        Sign in
+                    </a>
+
+                </div>
+
+            </div>
+
+            <p class="sidebar-version">
+                ResumeAI · Version 0.1
+            </p>
+
+        </div>
+
+    </div>
+
+</aside>
+
+<script src="{{ url_for('static', filename='js/navigation.js') }}"
+        defer></script>

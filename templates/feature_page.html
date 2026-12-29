@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block title %}{{ title }} | ResumeAI{% endblock %}
+
+{% block content %}
+
+<header class="page-header">
+    <p class="breadcrumb">Workspace / {{ title }}</p>
+    <h1>{{ title }}</h1>
+</header>
+
+<section class="workspace-card">
+    <h2>{{ title }}</h2>
+
+    <p>{{ description }}</p>
+
+    <a href="{{ url_for('home') }}" class="workspace-btn">
+        Analyze Resume
+    </a>
+</section>
+
+{% endblock %}

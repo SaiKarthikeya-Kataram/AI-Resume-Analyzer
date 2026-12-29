@@ -1,111 +1,297 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AI-Powered Resume Analyzer</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
-</head>
-<body>
-    <aside class="sidebar">
 
-    <div class="brand">
-        <span class="logo">R</span>
-        <h2>ResumeAI</h2>
+{% extends "base.html" %}
+
+{% from "components/macros.html" import icon, stat_card, insight_card %}
+
+{% block title %}AI-Powered Resume Analyzer{% endblock %}
+
+{% block content %}
+
+<header class="page-header">
+
+    <div>
+        <p class="breadcrumb">Workspace / Resume Analyzer</p>
+
+        <h1>{{ dashboard.page_title }}</h1>
+
+        <p class="page-description">
+            {{ dashboard.description }}
+        </p>
     </div>
 
-    <p class="menu-title">WORKSPACE</p>
+    <span class="status-badge">
+        <span class="status-dot"></span>
+        Preview Mode
+    </span>
 
-    <nav class="navigation">
-        <a href="#">Overview</a>
-        <a href="#analyze" class="active">Analyze Resume</a>
-        <a href="#">Skill Gaps</a>
-        <a href="#">Career Roadmap</a>
-        <a href="#">Interview Prep</a>
-        <a href="#">Analysis History</a>
-        <a href="#">Settings</a>
-    </nav>
+</header>
 
-</aside>
-   <main class="main-content">
 
-    <header class="page-header">
-        <p class="breadcrumb">Workspace / Resume Analyzer</p>
-        <h1>Analyze your resume</h1>
-        <p>Unlock your potential with AI-powered insights.</p>
-    </header>
+<section class="stats-grid" aria-label="Dashboard statistics">
 
-    <div class="dashboard-grid">
+    {% for stat in dashboard.statistics %}
 
-        <section class="analysis-card" id="analyze">
+        {{ stat_card(
+            stat.title,
+            stat.value,
+            stat.description,
+            stat.icon
+        ) }}
 
-            <h2>New Analysis</h2>
-            <p>Upload your resume and enter your target job role.</p>
+    {% endfor %}
 
-            <form action="{{ url_for('analyze') }}" method="POST" enctype="multipart/form-data">
+</section>
+
+
+<div class="dashboard-grid">
+
+    <section class="analysis-card" id="analyze">
+
+        <div class="card-heading">
+
+            <span class="heading-icon">
+                {{ icon("file") }}
+            </span>
+
+            <div>
+                <h2>New Analysis</h2>
+
+                <p>
+                    Upload your resume and enter your target job role.
+                </p>
+            </div>
+
+        </div>
+
+
+        {% if error %}
+
+            <div class="error-message" role="alert">
+
+                <span class="error-icon">!</span>
+
+                <div>
+                    <h3>Unable to submit resume</h3>
+
+                    <p>{{ error }}</p>
+
+                    <small>
+                        If you selected a file, please select it again.
+                    </small>
+                </div>
+
+            </div>
+
+        {% endif %}
+
+
+        <form action="{{ url_for('analyze') }}"
+              method="POST"
+              enctype="multipart/form-data">
+
+            <div class="form-group">
+
                 <label for="role">Target Job Role</label>
-                <input type="text" id="role" name="role"
-                       placeholder="Example: AI Engineer" required>
+
+                <input
+                    type="text"
+                    id="role"
+                    name="role"
+                    placeholder="Example: AI Engineer"
+                    value="{{ role | default('') }}"
+                    required
+                >
+
+                <small class="field-help">
+                    Enter the position you want to apply for.
+                </small>
+
+            </div>
+
+
+            <div class="form-group">
 
                 <label for="resume">Upload Resume</label>
 
                 <div class="upload-box">
-                    <input type="file" id="resume" name="resume"
-                           accept=".pdf,.docx">
-                    <p>Supported formats: PDF and DOCX</p>
+
+                    <span class="upload-icon">
+                        {{ icon("upload") }}
+                    </span>
+
+                    <h3>Choose your resume</h3>
+
+                    <p>Upload a PDF or DOCX document.</p>
+
+                    <input
+                        type="file"
+                        id="resume"
+                        name="resume"
+                        accept=".pdf,.docx"
+                        aria-describedby="file-help"
+                    >
+
+                    <small id="file-help">
+                        Total submission limit: 5 MB
+                    </small>
+
                 </div>
 
-                <p class="separator">OR</p>
+            </div>
 
-                <label for="resume_text">Paste Your Resume</label>
 
-                <textarea id="resume_text" name="resume_text"
-                          rows="6"
-                          placeholder="Paste your resume here..."></textarea>
+            <p class="separator">OR</p>
 
-                <label class="consent">
-                    <input type="checkbox" name="consent" required>
-                    I agree to AI processing of my resume.
+
+            <div class="form-group">
+
+                <label for="resume_text">
+                    Paste Resume Content
                 </label>
 
-               <button type="submit" class="analyze-btn">
-                  Analyze Resume
-               </button>
+                <textarea
+                    id="resume_text"
+                    name="resume_text"
+                    rows="6"
+                    placeholder="Paste your resume content here..."
+                >{{ resume_text | default('') }}</textarea>
 
-            </form>
+                <small class="field-help">
+                    Choose only one resume input method.
+                </small>
 
-        </section>
+            </div>
 
-        <section class="insights-card">
 
-            <h2>Your Insights</h2>
-            <p>Your analysis results will appear here.</p>
+            <div class="privacy-notice">
+
+                <span class="privacy-icon">
+                    {{ icon("shield") }}
+                </span>
+
+                <div>
+
+                    <h3>Your Resume Privacy</h3>
+
+                    <p>
+                        AI processing will require your consent.
+                        AI analysis is not yet enabled.
+                        Use sample resume data while testing.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <label class="consent">
+
+                <input
+                    type="checkbox"
+                    name="consent"
+                    {% if consent %}checked{% endif %}
+                    required
+                >
+
+                <span>
+                    I agree to AI processing of my resume.
+                </span>
+
+            </label>
+
+
+            <button type="submit" class="analyze-btn">
+
+                <span>Analyze Resume</span>
+
+                {{ icon("arrow") }}
+
+            </button>
+
+        </form>
+
+    </section>
+
+
+    <section class="insights-card">
+
+        <div class="card-heading">
+
+            <span class="heading-icon">
+                {{ icon("target") }}
+            </span>
+
+            <div>
+                <h2>Your Insights</h2>
+
+                <p>Your analysis results will appear here.</p>
+            </div>
+
+        </div>
+
+
+        <div class="score-container">
 
             <div class="score-circle">
-                <span>--</span>
+
+                <span>
+
+                    {% if dashboard.analyzed %}
+                        {{ dashboard.score }}%
+                    {% else %}
+                        --
+                    {% endif %}
+
+                </span>
+
             </div>
 
-            <p class="analysis-status">Awaiting analysis</p>
+            <h3>Resume Match Score</h3>
 
-            <div class="insight-item">
-                <h3>Skill Match</h3>
-                <p>Not analyzed yet</p>
-            </div>
+            <p class="analysis-status">
 
-            <div class="insight-item">
-                <h3>Missing Skills</h3>
-                <p>Not analyzed yet</p>
-            </div>
+                {% if dashboard.analyzed %}
+                    Analysis completed
+                {% else %}
+                    {{ dashboard.status }}
+                {% endif %}
 
-            <div class="insight-item">
-                <h3>Career Roadmap</h3>
-                <p>Not generated yet</p>
-            </div>
+            </p>
 
-        </section>
+        </div>
 
-    </div>
 
-</main>
-</body>
-</html>
+        <div class="insight-list">
+
+            {% for insight in dashboard.insights %}
+
+                {{ insight_card(
+                    insight.title,
+                    insight.description,
+                    insight.icon
+                ) }}
+
+            {% else %}
+
+                <p>No insights available yet.</p>
+
+            {% endfor %}
+
+        </div>
+
+
+        <div class="insights-note">
+
+            <p>
+                Upload your resume to begin.
+                AI-generated recommendations will be available
+                after the AI integration is completed.
+            </p>
+
+        </div>
+
+    </section>
+
+</div>
+
+{% endblock %}

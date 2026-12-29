@@ -66,7 +66,10 @@ class TestResumeAI(unittest.TestCase):
         })
 
         self.assertEqual(response.status_code, 200)
-        self.assertIn(b"Validation successful", response.data)
+        self.assertIn(b"Resume Analysis Results", response.data)
+        self.assertIn(b"Demo Results", response.data)
+        self.assertIn(b"85%", response.data)
+        self.assertIn(b"AI Engineer", response.data)
 
     # 9. Test missing job role
     def test_missing_role(self):
@@ -189,6 +192,164 @@ class TestResumeAI(unittest.TestCase):
         self.assertIn(b"&lt;b&gt;Test", response.data)
         self.assertNotIn(b"<b>Test", response.data)
 
+    
+    def test_mobile_menu_button(self):
+        response = self.client.get("/")
+        self.assertEqual(response.status_code, 200)
+        self.assertIn(b'id="mobile-menu-toggle"', response.data)
+
+    def test_mobile_navigation(self):
+        response = self.client.get("/")
+        self.assertEqual(response.status_code, 200)
+        self.assertIn(b'id="mobile-navigation"', response.data)
+
+    def test_navigation_javascript(self):
+        response = self.client.get("/static/js/navigation.js")
+        self.assertEqual(response.status_code, 200)
+        self.assertIn(b"addEventListener", response.data)
+        response.close()
+
+    def test_mobile_menu_accessibility(self):
+        response = self.client.get("/")
+        self.assertEqual(response.status_code, 200)
+        self.assertIn(b'aria-expanded="false"', response.data)
+        self.assertIn(b'aria-controls="mobile-navigation"', response.data)
+    
+    # ========================================
+    # TOPIC 12 - INTEGRATION TESTING
+    # ========================================
+
+    def test_overview_page(self):
+        response = self.client.get("/overview")
+        self.assertEqual(response.status_code, 200)
+        self.assertIn(b"Welcome to ResumeAI", response.data)
+
+    def test_skill_gaps_page(self):
+        response = self.client.get("/skill-gaps")
+        self.assertEqual(response.status_code, 200)
+        self.assertIn(b"Skill Gaps", response.data)
+
+    def test_career_roadmap_page(self):
+        response = self.client.get("/career-roadmap")
+        self.assertEqual(response.status_code, 200)
+        self.assertIn(b"Career Roadmap", response.data)
+
+    def test_interview_prep_page(self):
+        response = self.client.get("/interview-prep")
+        self.assertEqual(response.status_code, 200)
+        self.assertIn(b"Interview Prep", response.data)
+
+    def test_settings_page(self):
+        response = self.client.get("/settings")
+        self.assertEqual(response.status_code, 200)
+        self.assertIn(b"Settings", response.data)
+
+    def test_registration_page(self):
+        response = self.client.get("/register")
+        self.assertEqual(response.status_code, 200)
+        self.assertIn(b"Create your account", response.data)
+
+    def test_login_page_content(self):
+        response = self.client.get("/login")
+        self.assertEqual(response.status_code, 200)
+        self.assertIn(b"Welcome back", response.data)
+        self.assertIn(b"Preview Mode", response.data)
+
+    def test_shared_template(self):
+        response = self.client.get("/overview")
+        self.assertIn(b'class="sidebar"', response.data)
+        self.assertIn(b'class="main-footer"', response.data)
+
+    def test_css_file(self):
+        response = self.client.get("/static/css/style.css")
+        self.assertEqual(response.status_code, 200)
+        self.assertIn(b".mobile-menu-toggle", response.data)
+        response.close()
+
+    def test_validation_error_display(self):
+        response = self.client.post("/analyze", data={
+            "role": "",
+            "resume_text": "Python and Git",
+            "consent": "on"
+        })
+
+        self.assertEqual(response.status_code, 400)
+        self.assertIn(b"Unable to submit resume", response.data)
+        self.assertIn(b"Please enter your target job role", response.data)
+
+    def test_preserve_target_role(self):
+        response = self.client.post("/analyze", data={
+            "role": "AI Engineer",
+            "resume_text": "Python and Git"
+        })
+
+        self.assertEqual(response.status_code, 400)
+        self.assertIn(b'value="AI Engineer"', response.data)
+
+    def test_preserve_resume_text(self):
+        response = self.client.post("/analyze", data={
+            "role": "",
+            "resume_text": "Python Flask and SQL",
+            "consent": "on"
+        })
+
+        self.assertEqual(response.status_code, 400)
+        self.assertIn(b"Python Flask and SQL", response.data)
+
+    def test_complete_results_page(self):
+        response = self.client.post("/analyze", data={
+            "role": "AI Engineer",
+            "resume_text": "Python and Git",
+            "consent": "on"
+        })
+
+        self.assertEqual(response.status_code, 200)
+
+        sections = [
+            b"Resume Analysis Results",
+            b"Resume Match Score",
+            b"Identified Skills",
+            b"Missing Skills",
+            b"Resume Improvement Suggestions",
+            b"Career Roadmap",
+            b"Recommended Projects",
+            b"Interview Preparation",
+            b"Submission Details"
+        ]
+
+        for section in sections:
+            with self.subTest(section=section):
+                self.assertIn(section, response.data)
+
+    def test_demo_results_notice(self):
+        response = self.client.post("/analyze", data={
+            "role": "AI Engineer",
+            "resume_text": "Python and Git",
+            "consent": "on"
+        })
+
+        self.assertEqual(response.status_code, 200)
+        self.assertIn(b"Demo Results", response.data)
+        self.assertIn(b"Your resume has not been analyzed by AI",
+                      response.data)
+
+    def test_results_html_escaping(self):
+        response = self.client.post("/analyze", data={
+            "role": "<script>alert(1)</script>",
+            "resume_text": "Python and Git",
+            "consent": "on"
+        })
+
+        self.assertEqual(response.status_code, 200)
+        self.assertNotIn(b"<script>alert(1)</script>",
+                         response.data)
+        self.assertIn(b"&lt;script&gt;", response.data)
+
+    def test_empty_analysis_history(self):
+        response = self.client.get("/history")
+        self.assertEqual(response.status_code, 200)
+        self.assertIn(b"No previous analyses available",
+                      response.data)
 
 if __name__ == "__main__":
     unittest.main()

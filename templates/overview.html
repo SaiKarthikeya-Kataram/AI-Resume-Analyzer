@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block title %}Overview | ResumeAI{% endblock %}
+
+{% block content %}
+
+<header class="page-header">
+    <p class="breadcrumb">Workspace / Overview</p>
+    <h1>Welcome to ResumeAI</h1>
+    <p>Your workspace for AI-powered career guidance.</p>
+</header>
+
+<section class="workspace-card">
+    <h2>Take the next step in your career</h2>
+
+    <p>
+        Analyze your resume, discover missing skills
+        and prepare for your target job role.
+    </p>
+
+    <a href="{{ url_for('home') }}" class="workspace-btn">
+        Analyze Your Resume
+    </a>
+</section>
+
+{% endblock %}

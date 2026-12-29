@@ -1,0 +1,48 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}ResumeAI{% endblock %}</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="auth-body">
+
+    <main class="auth-container">
+
+        <a class="auth-brand" href="{{ url_for('home') }}">
+            <span class="logo">R</span>
+
+            <h2>ResumeAI</h2>
+
+            <p>Career Intelligence</p>
+        </a>
+
+        <section class="auth-card">
+
+            {% block content %}
+            {% endblock %}
+
+        </section>
+
+        <a class="back-link" href="{{ url_for('home') }}">
+            &larr; Back to Dashboard
+        </a>
+
+        <footer class="auth-footer">
+            ResumeAI &copy; 2026
+        </footer>
+
+    </main>
+
+</body>
+
+</html>

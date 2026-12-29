@@ -1,0 +1,405 @@
+
+{% extends "base.html" %}
+
+{% from "components/macros.html" import icon %}
+
+{% block title %}
+Analysis Results | ResumeAI
+{% endblock %}
+
+
+{% block content %}
+
+<header class="page-header">
+
+    <div>
+
+        <p class="breadcrumb">
+            Workspace / Analysis Results
+        </p>
+
+        <h1>Resume Analysis Results</h1>
+
+        <p class="page-description">
+            Target Role: {{ results.role }}
+        </p>
+
+    </div>
+
+    <span class="status-badge">
+        Demo Results
+    </span>
+
+</header>
+
+
+<!-- Demo Notice -->
+
+<div class="results-demo-notice">
+
+    <span>{{ icon("shield") }}</span>
+
+    <div>
+
+        <h3>Sample Analysis Preview</h3>
+
+        <p>
+            Validation successful! These results contain
+            illustrative data only. Your resume has not
+            been analyzed by AI. The score, skills and
+            recommendations are not actual findings.
+        </p>
+
+    </div>
+
+</div>
+
+
+<!-- Resume Match Score -->
+
+<section class="result-card score-summary">
+
+    <div class="result-score-circle">
+
+        <span>{{ results.score }}%</span>
+
+        <small>Sample Score</small>
+
+    </div>
+
+    <div class="score-details">
+
+        <h2>Resume Match Score</h2>
+
+        <p>
+            Preview of how your resume match score
+            will be displayed after AI integration.
+        </p>
+
+        <progress class="result-progress"
+          value="{{ results.score }}"
+          max="100">
+</progress>
+        <p class="sample-score-label">
+            Illustrative score — not a real assessment.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- Skills -->
+
+<div class="results-grid">
+
+    <section class="result-card">
+
+        <div class="result-heading">
+
+            <span class="heading-icon">
+                {{ icon("target") }}
+            </span>
+
+            <div>
+
+                <h2>Identified Skills</h2>
+
+                <p>Example technical skills</p>
+
+            </div>
+
+        </div>
+
+        <div class="skill-list">
+
+            {% for skill in results.skills %}
+
+                <span class="skill-tag matched-skill">
+                    {{ skill }}
+                </span>
+
+            {% else %}
+
+                <p>No skills available.</p>
+
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+
+    <section class="result-card">
+
+        <div class="result-heading">
+
+            <span class="heading-icon">
+                {{ icon("chart") }}
+            </span>
+
+            <div>
+
+                <h2>Missing Skills</h2>
+
+                <p>Example areas for improvement</p>
+
+            </div>
+
+        </div>
+
+        <div class="skill-list">
+
+            {% for skill in results.missing_skills %}
+
+                <span class="skill-tag missing-skill">
+                    {{ skill }}
+                </span>
+
+            {% else %}
+
+                <p>No missing skills available.</p>
+
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+</div>
+
+
+<!-- Resume Suggestions -->
+
+<section class="result-card">
+
+    <div class="result-heading">
+
+        <span class="heading-icon">
+            {{ icon("file") }}
+        </span>
+
+        <div>
+
+            <h2>Resume Improvement Suggestions</h2>
+
+            <p>Example ways to strengthen a resume</p>
+
+        </div>
+
+    </div>
+
+    <ul class="suggestion-list">
+
+        {% for suggestion in results.suggestions %}
+
+            <li>{{ suggestion }}</li>
+
+        {% endfor %}
+
+    </ul>
+
+</section>
+
+
+<!-- Career Roadmap -->
+
+<section class="result-card">
+
+    <div class="result-heading">
+
+        <span class="heading-icon">
+            {{ icon("roadmap") }}
+        </span>
+
+        <div>
+
+            <h2>Career Roadmap</h2>
+
+            <p>Example 12-week AI learning plan</p>
+
+        </div>
+
+    </div>
+
+    <div class="roadmap-list">
+
+        {% for step in results.roadmap %}
+
+            <article class="roadmap-item">
+
+                <span class="roadmap-number">
+                    {{ loop.index }}
+                </span>
+
+                <div class="roadmap-content">
+
+                    <span class="roadmap-duration">
+                        {{ step.duration }}
+                    </span>
+
+                    <h3>{{ step.title }}</h3>
+
+                    <p>{{ step.description }}</p>
+
+                </div>
+
+            </article>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+
+<!-- Recommended Projects -->
+
+<section class="result-card">
+
+    <div class="result-heading">
+
+        <span class="heading-icon">
+            {{ icon("file") }}
+        </span>
+
+        <div>
+
+            <h2>Recommended Projects</h2>
+
+            <p>Example portfolio projects</p>
+
+        </div>
+
+    </div>
+
+    <div class="project-grid">
+
+        {% for project in results.projects %}
+
+            <article class="project-card">
+
+                <span class="project-level">
+                    {{ project.level }}
+                </span>
+
+                <h3>{{ project.title }}</h3>
+
+                <p>{{ project.description }}</p>
+
+            </article>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+
+<!-- Interview Preparation -->
+
+<section class="result-card">
+
+    <div class="result-heading">
+
+        <span class="heading-icon">
+            {{ icon("message") }}
+        </span>
+
+        <div>
+
+            <h2>Interview Preparation</h2>
+
+            <p>Example technical interview questions</p>
+
+        </div>
+
+    </div>
+
+    <div class="question-list">
+
+        {% for question in results.interview_questions %}
+
+            <div class="question-item">
+
+                <span>Q{{ loop.index }}</span>
+
+                <p>{{ question }}</p>
+
+            </div>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+
+<!-- Submission Details -->
+
+<section class="result-card">
+
+    <div class="result-heading">
+
+        <span class="heading-icon">
+            {{ icon("file") }}
+        </span>
+
+        <div>
+
+            <h2>Submission Details</h2>
+
+            <p>Information received by the backend</p>
+
+        </div>
+
+    </div>
+
+    <div class="submission-details">
+
+        <p>
+            <strong>Target Role:</strong>
+            {{ results.role }}
+        </p>
+
+        <p>
+            <strong>Uploaded File:</strong>
+            {{ results.filename }}
+        </p>
+
+        <p>
+            <strong>Pasted Text Characters:</strong>
+            {{ results.resume_characters }}
+        </p>
+
+        <p>
+            <strong>AI Analysis:</strong>
+            Not performed
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- Bottom Actions -->
+
+<div class="results-actions">
+
+    <a href="{{ url_for('home') }}"
+       class="workspace-btn">
+
+        Analyze Another Resume
+
+    </a>
+
+    <a href="{{ url_for('overview') }}"
+       class="secondary-btn">
+
+        Back to Overview
+
+    </a>
+
+</div>
+
+{% endblock %}
