@@ -1,26 +1,187 @@
 
-from flask import Flask, render_template, request
-from markupsafe import escape
+import os
+import re
 import logging
 
+from datetime import timedelta
+from functools import wraps
+
+from flask import (
+    Flask,
+    render_template,
+    request,
+    redirect,
+    url_for,
+    flash,
+    session,
+    g,
+    abort
+)
+
+from markupsafe import escape
+from flask_wtf.csrf import CSRFProtect, CSRFError
+from sqlalchemy import select
+from sqlalchemy.exc import IntegrityError, SQLAlchemyError
+
+from database import db, get_database_url, get_connect_args
+from models import User
+from security import limiter, add_security_headers
+
+
+# ==========================================
+# FLASK CONFIGURATION
+# ==========================================
 
 app = Flask(__name__)
 
+TESTING_MODE = os.getenv("RESUMEAI_TESTING") == "1"
+
+
+# ==========================================
+# DATABASE CONFIGURATION
+# ==========================================
+
+if TESTING_MODE:
+
+    app.config["TESTING"] = True
+
+    app.config["SECRET_KEY"] = "resumeai-testing-key-not-for-production"
+
+    app.config["SQLALCHEMY_DATABASE_URI"] = "sqlite:///:memory:"
+
+    app.config["SQLALCHEMY_ENGINE_OPTIONS"] = {}
+
+else:
+
+    app.config["SECRET_KEY"] = os.environ["SECRET_KEY"]
+
+    app.config["SQLALCHEMY_DATABASE_URI"] = get_database_url()
+
+    app.config["SQLALCHEMY_ENGINE_OPTIONS"] = {
+        "connect_args": get_connect_args(),
+        "pool_pre_ping": True,
+        "pool_recycle": 300
+    }
+
+
+app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
+
 app.config["MAX_CONTENT_LENGTH"] = 5 * 1024 * 1024
+
+
+# ==========================================
+# SESSION CONFIGURATION
+# ==========================================
+
+app.config["SESSION_COOKIE_NAME"] = "resumeai_session"
+
+app.config["SESSION_COOKIE_HTTPONLY"] = True
+
+app.config["SESSION_COOKIE_SAMESITE"] = "Lax"
+
+app.config["SESSION_COOKIE_SECURE"] = False
+
+app.config["PERMANENT_SESSION_LIFETIME"] = timedelta(
+    minutes=30
+)
+
+app.config["SESSION_REFRESH_EACH_REQUEST"] = True
+
+
+# ==========================================
+# INITIALIZE EXTENSIONS
+# ==========================================
+
+db.init_app(app)
+
+csrf = CSRFProtect(app)
+
+limiter.init_app(app)
+
+app.after_request(add_security_headers)
 
 app.logger.setLevel(logging.INFO)
 
 
-# Dashboard Data
+# ==========================================
+# LOAD AUTHENTICATED USER
+# ==========================================
+
+@app.before_request
+def load_logged_in_user():
+
+    g.user = None
+
+    user_id = session.get("user_id")
+
+    if user_id is None:
+        return
+
+    try:
+
+        g.user = db.session.get(
+            User,
+            user_id
+        )
+
+    except SQLAlchemyError:
+
+        db.session.rollback()
+
+        app.logger.error(
+            "Unable to load authenticated user"
+        )
+
+        abort(503)
+
+    if g.user is None:
+
+        session.clear()
+
+
+# ==========================================
+# PROTECTED ROUTE DECORATOR
+# ==========================================
+
+def login_required(view_function):
+
+    @wraps(view_function)
+    def wrapped_view(*args, **kwargs):
+
+        if g.user is None:
+
+            flash(
+                "Please sign in to continue.",
+                "error"
+            )
+
+            return redirect(url_for("login"))
+
+        return view_function(*args, **kwargs)
+
+    return wrapped_view
+
+
+# ==========================================
+# DASHBOARD DATA
+# ==========================================
 
 def get_dashboard():
 
     return {
         "app_name": "ResumeAI",
+
         "page_title": "Analyze your resume",
-        "description": "Discover your strengths and plan your next career move.",
+
+        "description": (
+            "Discover your strengths and plan "
+            "your next career move."
+        ),
+
         "status": "Awaiting analysis",
+
         "analyzed": False,
+
         "score": None,
 
         "statistics": [
@@ -64,15 +225,21 @@ def get_dashboard():
     }
 
 
-# Sample Analysis Results
+# ==========================================
+# SAMPLE ANALYSIS RESULTS
+# ==========================================
 
 def get_sample_results(role, resume_text, filename):
 
     return {
         "role": role,
+
         "score": 85,
+
         "resume_characters": len(resume_text),
+
         "filename": filename,
+
         "is_demo": True,
 
         "skills": [
@@ -103,22 +270,34 @@ def get_sample_results(role, resume_text, filename):
             {
                 "title": "Python and SQL",
                 "duration": "Weeks 1-2",
-                "description": "Strengthen programming and database fundamentals."
+                "description": (
+                    "Strengthen programming and "
+                    "database fundamentals."
+                )
             },
             {
                 "title": "Machine Learning",
                 "duration": "Weeks 3-5",
-                "description": "Learn algorithms, preprocessing and model evaluation."
+                "description": (
+                    "Learn algorithms, preprocessing "
+                    "and model evaluation."
+                )
             },
             {
                 "title": "Deep Learning",
                 "duration": "Weeks 6-8",
-                "description": "Understand neural networks and build practical projects."
+                "description": (
+                    "Understand neural networks and "
+                    "build practical projects."
+                )
             },
             {
                 "title": "LLMs and AI Applications",
                 "duration": "Weeks 9-12",
-                "description": "Build applications using language models and APIs."
+                "description": (
+                    "Build applications using "
+                    "language models and APIs."
+                )
             }
         ],
 
@@ -126,17 +305,26 @@ def get_sample_results(role, resume_text, filename):
             {
                 "title": "AI Text Detector",
                 "level": "Intermediate",
-                "description": "Build a model that classifies human-written and AI-generated text."
+                "description": (
+                    "Build a model that classifies "
+                    "human-written and AI-generated text."
+                )
             },
             {
                 "title": "Customer Churn Prediction",
                 "level": "Beginner",
-                "description": "Train a machine learning model to predict customer churn."
+                "description": (
+                    "Train a machine learning model "
+                    "to predict customer churn."
+                )
             },
             {
                 "title": "Document Question Answering",
                 "level": "Advanced",
-                "description": "Build an application that answers questions from documents."
+                "description": (
+                    "Build an application that answers "
+                    "questions from documents."
+                )
             }
         ],
 
@@ -150,9 +338,12 @@ def get_sample_results(role, resume_text, filename):
     }
 
 
-# Homepage
+# ==========================================
+# PROTECTED ROUTE 1: HOME
+# ==========================================
 
 @app.route("/")
+@login_required
 def home():
 
     return render_template(
@@ -161,25 +352,258 @@ def home():
     )
 
 
-# Login Page
+# ==========================================
+# USER LOGIN
+# ==========================================
 
-@app.route("/login")
+@app.route("/login", methods=["GET", "POST"])
+@limiter.limit("5 per minute", methods=["POST"])
 def login():
+
+    if request.method == "POST":
+
+        email = request.form.get(
+            "email", ""
+        ).strip().lower()
+
+        password = request.form.get(
+            "password", ""
+        )
+
+        if not email or not password:
+
+            return render_template(
+                "login.html",
+                error="Please enter your email and password.",
+                email=email
+            ), 400
+
+        if len(email) > 255 or len(password) > 128:
+
+            return render_template(
+                "login.html",
+                error="Invalid email or password.",
+                email=email
+            ), 400
+
+        try:
+
+            user = db.session.execute(
+                select(User).where(User.email == email)
+            ).scalar_one_or_none()
+
+            if user is None or not user.check_password(password):
+
+                app.logger.warning(
+                    "Invalid login attempt"
+                )
+
+                return render_template(
+                    "login.html",
+                    error="Invalid email or password.",
+                    email=email
+                ), 401
+
+            session.clear()
+
+            session.permanent = True
+
+            session["user_id"] = user.id
+
+            app.logger.info(
+                "User logged in successfully"
+            )
+
+            return redirect(url_for("home"))
+
+        except SQLAlchemyError:
+
+            db.session.rollback()
+
+            app.logger.error(
+                "Database error during login"
+            )
+
+            return render_template(
+                "login.html",
+                error="Login is temporarily unavailable.",
+                email=email
+            ), 503
 
     return render_template("login.html")
 
 
-# Registration Page
+# ==========================================
+# USER LOGOUT
+# ==========================================
 
-@app.route("/register")
+@app.route("/logout", methods=["POST"])
+def logout():
+
+    session.clear()
+
+    app.logger.info(
+        "User logged out successfully"
+    )
+
+    flash(
+        "You have been logged out successfully.",
+        "success"
+    )
+
+    return redirect(url_for("login"))
+
+
+# ==========================================
+# USER REGISTRATION
+# ==========================================
+
+@app.route("/register", methods=["GET", "POST"])
+@limiter.limit("3 per minute", methods=["POST"])
 def register():
+
+    if request.method == "POST":
+
+        name = request.form.get(
+            "name", ""
+        ).strip()
+
+        email = request.form.get(
+            "email", ""
+        ).strip().lower()
+
+        password = request.form.get(
+            "password", ""
+        )
+
+        confirm_password = request.form.get(
+            "confirm_password", ""
+        )
+
+        def registration_error(message):
+
+            return render_template(
+                "register.html",
+                error=message,
+                name=name,
+                email=email
+            ), 400
+
+        if not all([
+            name,
+            email,
+            password,
+            confirm_password
+        ]):
+
+            return registration_error(
+                "Please complete all fields."
+            )
+
+        if len(name) > 100:
+
+            return registration_error(
+                "Name must not exceed 100 characters."
+            )
+
+        if len(email) > 255 or not re.fullmatch(
+            r"[^@\s]+@[^@\s]+\.[^@\s]+",
+            email
+        ):
+
+            return registration_error(
+                "Please enter a valid email address."
+            )
+
+        if len(password) < 8:
+
+            return registration_error(
+                "Password must contain at least 8 characters."
+            )
+
+        if len(password) > 128:
+
+            return registration_error(
+                "Password must not exceed 128 characters."
+            )
+
+        if password != confirm_password:
+
+            return registration_error(
+                "Passwords do not match."
+            )
+
+        try:
+
+            existing_user = db.session.execute(
+                select(User).where(User.email == email)
+            ).scalar_one_or_none()
+
+            if existing_user:
+
+                return registration_error(
+                    "An account with this email already exists."
+                )
+
+            new_user = User(
+                name=name,
+                email=email
+            )
+
+            new_user.set_password(password)
+
+            db.session.add(new_user)
+
+            db.session.commit()
+
+        except IntegrityError:
+
+            db.session.rollback()
+
+            return registration_error(
+                "Unable to create account. "
+                "The email may already be registered."
+            )
+
+        except SQLAlchemyError:
+
+            db.session.rollback()
+
+            app.logger.error(
+                "Database error during registration"
+            )
+
+            return render_template(
+                "register.html",
+                error="Registration is temporarily unavailable.",
+                name=name,
+                email=email
+            ), 503
+
+        app.logger.info(
+            "New user registered successfully"
+        )
+
+        flash(
+            "Account created successfully! Please sign in.",
+            "success"
+        )
+
+        return redirect(url_for("login"))
 
     return render_template("register.html")
 
 
-# Reusable Validation Error Function
+# ==========================================
+# RESUME VALIDATION ERROR HELPER
+# ==========================================
 
-def validation_error(message, role, resume_text, consent):
+def validation_error(
+    message,
+    role,
+    resume_text,
+    consent
+):
 
     return render_template(
         "index.html",
@@ -191,14 +615,19 @@ def validation_error(message, role, resume_text, consent):
     ), 400
 
 
-# Resume Analysis
+# ==========================================
+# PROTECTED ROUTE 2: RESUME ANALYSIS
+# ==========================================
 
 @app.route("/analyze", methods=["GET", "POST"])
+@login_required
 def analyze():
 
     if request.method == "POST":
 
-        role = request.form.get("role", "").strip()
+        role = request.form.get(
+            "role", ""
+        ).strip()
 
         resume_text = request.form.get(
             "resume_text", ""
@@ -212,9 +641,6 @@ def analyze():
             resume_file and resume_file.filename
         )
 
-
-        # Validate Target Job Role
-
         if not role:
 
             app.logger.warning("Missing target job role")
@@ -225,9 +651,6 @@ def analyze():
                 resume_text,
                 consent
             )
-
-
-        # Validate Consent
 
         if not consent:
 
@@ -240,9 +663,6 @@ def analyze():
                 consent
             )
 
-
-        # Validate Resume Input
-
         if not resume_text and not has_file:
 
             app.logger.warning("Resume input missing")
@@ -254,9 +674,6 @@ def analyze():
                 consent
             )
 
-
-        # Prevent Duplicate Input
-
         if resume_text and has_file:
 
             app.logger.warning("Duplicate resume input")
@@ -267,9 +684,6 @@ def analyze():
                 resume_text,
                 consent
             )
-
-
-        # Validate File Extension
 
         if has_file:
 
@@ -294,22 +708,15 @@ def analyze():
 
             filename = "No file uploaded"
 
-
-        # Successful Validation
-
-        app.logger.info("Resume validation successful")
-
-
-        # Generate Sample Results
+        app.logger.info(
+            "Resume validation successful"
+        )
 
         results = get_sample_results(
             role,
             resume_text,
             filename
         )
-
-
-        # Display Results Page
 
         return render_template(
             "results.html",
@@ -319,69 +726,96 @@ def analyze():
     return "GET request received successfully!"
 
 
-# Dynamic User Route
+# ==========================================
+# PROTECTED ROUTE 3: DYNAMIC USER
+# ==========================================
 
 @app.route("/user/<name>")
+@login_required
 def user(name):
 
     return f"Welcome, {escape(name)}!"
 
 
-# Dynamic Analysis History Route
+# ==========================================
+# PROTECTED ROUTE 4: ANALYSIS ID
+# ==========================================
 
 @app.route("/history/<int:analysis_id>")
+@login_required
 def view_analysis(analysis_id):
 
     return f"Viewing Resume Analysis ID: {analysis_id}"
 
 
-# Overview Page
+# ==========================================
+# PROTECTED ROUTE 5: OVERVIEW
+# ==========================================
 
 @app.route("/overview")
+@login_required
 def overview():
 
     return render_template("overview.html")
 
 
-# Skill Gaps Page
+# ==========================================
+# PROTECTED ROUTE 6: SKILL GAPS
+# ==========================================
 
 @app.route("/skill-gaps")
+@login_required
 def skill_gaps():
 
     return render_template(
         "feature_page.html",
         title="Skill Gaps",
-        description="Analyze your resume to discover missing skills."
+        description=(
+            "Analyze your resume to discover missing skills."
+        )
     )
 
 
-# Career Roadmap Page
+# ==========================================
+# PROTECTED ROUTE 7: CAREER ROADMAP
+# ==========================================
 
 @app.route("/career-roadmap")
+@login_required
 def career_roadmap():
 
     return render_template(
         "feature_page.html",
         title="Career Roadmap",
-        description="Your personalized career roadmap will appear here."
+        description=(
+            "Your personalized career roadmap will appear here."
+        )
     )
 
 
-# Interview Preparation Page
+# ==========================================
+# PROTECTED ROUTE 8: INTERVIEW PREPARATION
+# ==========================================
 
 @app.route("/interview-prep")
+@login_required
 def interview_prep():
 
     return render_template(
         "feature_page.html",
         title="Interview Prep",
-        description="Your interview questions will appear here."
+        description=(
+            "Your interview questions will appear here."
+        )
     )
 
 
-# Analysis History Page
+# ==========================================
+# PROTECTED ROUTE 9: ANALYSIS HISTORY
+# ==========================================
 
 @app.route("/history")
+@login_required
 def history():
 
     return render_template(
@@ -391,19 +825,75 @@ def history():
     )
 
 
-# Settings Page
+# ==========================================
+# PROTECTED ROUTE 10: SETTINGS
+# ==========================================
 
 @app.route("/settings")
+@login_required
 def settings():
 
     return render_template(
         "feature_page.html",
         title="Settings",
-        description="Account settings will be available after authentication."
+        description=(
+            "Account settings will be available "
+            "after authentication."
+        )
     )
 
 
-# 404 - Page Not Found
+# ==========================================
+# ERROR HANDLER: CSRF
+# ==========================================
+
+@app.errorhandler(CSRFError)
+def handle_csrf_error(error):
+
+    app.logger.warning("CSRF validation failed")
+
+    return render_template(
+        "security_error.html",
+        error_code=400,
+        error_title="Invalid Security Token",
+        error_message=(
+            "Your form could not be verified. "
+            "Please return to the page and try again."
+        )
+    ), 400
+
+
+# ==========================================
+# ERROR HANDLER: 429
+# ==========================================
+
+@app.errorhandler(429)
+def rate_limit_exceeded(error):
+
+    app.logger.warning("Rate limit exceeded")
+
+    response = error.get_response()
+
+    response.set_data(
+        render_template(
+            "security_error.html",
+            error_code=429,
+            error_title="Too Many Requests",
+            error_message=(
+                "You have made too many requests. "
+                "Please wait before trying again."
+            )
+        )
+    )
+
+    response.content_type = "text/html; charset=utf-8"
+
+    return response
+
+
+# ==========================================
+# ERROR HANDLER: 404
+# ==========================================
 
 @app.errorhandler(404)
 def page_not_found(error):
@@ -411,20 +901,39 @@ def page_not_found(error):
     return "Error: Page not found.", 404
 
 
-# 405 - Method Not Allowed
+# ==========================================
+# ERROR HANDLER: 405
+# ==========================================
 
 @app.errorhandler(405)
 def method_not_allowed(error):
 
-    return "Error: HTTP method not allowed.", 405
+    response = error.get_response()
+
+    response.set_data(
+        "Error: HTTP method not allowed."
+    )
+
+    return response
 
 
-# 413 - Request Too Large
+# ==========================================
+# ERROR HANDLER: 413
+# ==========================================
 
 @app.errorhandler(413)
 def request_too_large(error):
 
     app.logger.warning("Request size limit exceeded")
+
+    if getattr(g, "user", None) is None:
+
+        return render_template(
+            "security_error.html",
+            error_code=413,
+            error_title="Request Too Large",
+            error_message="Request size must not exceed 5 MB."
+        ), 413
 
     return render_template(
         "index.html",
@@ -433,16 +942,30 @@ def request_too_large(error):
     ), 413
 
 
-# 500 - Internal Server Error
+# ==========================================
+# ERROR HANDLER: 500
+# ==========================================
 
 @app.errorhandler(500)
 def internal_server_error(error):
 
-    return "Error: Something went wrong. Please try again later.", 500
+    return (
+        "Error: Something went wrong. "
+        "Please try again later."
+    ), 500
 
 
-# Run Flask Application
+# ==========================================
+# START FLASK APPLICATION
+# ==========================================
 
 if __name__ == "__main__":
+
+    if TESTING_MODE:
+
+        raise SystemExit(
+            "Testing mode is enabled. "
+            "Remove RESUMEAI_TESTING before starting the server."
+        )
 
     app.run(debug=True)

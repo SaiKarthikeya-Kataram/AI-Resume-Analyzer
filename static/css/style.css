@@ -1775,3 +1775,157 @@ img {
     }
 
 }
+
+/* Authentication feedback messages */
+
+.auth-error-message {
+    padding: 14px 16px;
+    margin-bottom: 20px;
+    background: #fef2f2;
+    color: #b91c1c;
+    border: 1px solid #fecaca;
+    border-radius: 8px;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.auth-success-message {
+    padding: 14px 16px;
+    margin-bottom: 20px;
+    background: #f0fdf4;
+    color: #15803d;
+    border: 1px solid #bbf7d0;
+    border-radius: 8px;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.auth-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+
+/* ==========================================
+   USER LOGOUT
+========================================== */
+
+.profile-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.profile-info small {
+    font-size: 12px;
+    color: #64748b;
+}
+
+.logout-form {
+    width: 100%;
+    margin-top: 10px;
+}
+
+.logout-btn {
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 14px;
+    background: #fef2f2;
+    color: #dc2626;
+    border: 1px solid #fecaca;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.logout-btn:hover {
+    background: #fee2e2;
+}
+
+.logout-btn:focus-visible {
+    outline: 2px solid #dc2626;
+    outline-offset: 2px;
+}
+
+/* ==========================================
+   PERSONALIZED USER PROFILE
+========================================== */
+
+.profile-card {
+    flex-direction: column;
+    align-items: stretch;
+}
+
+.profile-avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: #2563eb;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.profile-info {
+    min-width: 0;
+}
+
+.profile-info strong {
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.profile-info small {
+    font-size: 12px;
+    color: #64748b;
+    overflow-wrap: anywhere;
+}
+
+/* ==========================================
+   SECURITY ERROR PAGE
+========================================== */
+
+.security-error {
+    text-align: center;
+    padding: 20px 0;
+}
+
+.security-error-code {
+    font-size: 64px;
+    font-weight: 700;
+    color: #2563eb;
+    margin-bottom: 12px;
+}
+
+.security-error h1 {
+    font-size: 24px;
+    color: #0f172a;
+    margin-bottom: 12px;
+}
+
+.security-error p {
+    font-size: 14px;
+    color: #64748b;
+    line-height: 1.7;
+    margin-bottom: 24px;
+}
+
+.security-back-btn {
+    display: block;
+    padding: 12px 20px;
+    background: #2563eb;
+    color: #ffffff;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.security-back-btn:hover {
+    background: #1d4ed8;
+}

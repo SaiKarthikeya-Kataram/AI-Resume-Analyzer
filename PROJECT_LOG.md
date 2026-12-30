@@ -6430,3 +6430,2244 @@ Then begin Day 4: Database Integration and User Authentication.
 # END OF DAY 3 DOCUMENTATION
 
 ---
+
+---
+
+# DAY 4 — Database, User Authentication and Security
+
+## 1. General Information
+
+- Project: AI-Powered Resume Analyzer & Career Guidance Website
+- Application Name: ResumeAI
+- Developer: Sai Karthikeya Kataram
+- Target Role: AI Engineer
+- Day 4 Started: 29 December 2026
+- Day 4 Implementation Completed: 30 December 2026
+- Learning Approach: 40% Theory and 60% Implementation
+- Development Environment: VS Code
+- Operating System: Windows
+- Python Version: 3.13.17
+- Virtual Environment: .venv
+- Version Control: Git and GitHub
+- Branch: main
+- Repository:
+  https://github.com/SaiKarthikeya-Kataram/AI-Resume-Analyzer
+
+### Day 4 Objective
+
+Build a functional database-backed authentication system
+for ResumeAI, allowing users to register, log in, maintain
+authenticated sessions, log out and securely access
+protected application pages.
+
+Implement authentication security and automated testing
+without affecting existing database records.
+
+---
+
+## 2. Day 4 Topic Completion
+
+| No. | Topic | Status |
+|-----|-------|--------|
+| 1 | Introduction to Databases | Completed |
+| 2 | Relational Databases and DBMS | Completed |
+| 3 | SQL Fundamentals | Completed |
+| 4 | Tables and Data Types | Completed |
+| 5 | Keys and Constraints | Completed |
+| 6 | CRUD Operations | Completed |
+| 7 | Object Relational Mapping | Completed |
+| 8 | SQLAlchemy | Completed |
+| 9 | Database Dependencies | Completed |
+| 10 | TiDB Cloud Configuration | Completed |
+| 11 | User Database Model | Completed |
+| 12 | Password Hashing | Completed |
+| 13 | User Registration | Completed |
+| 14 | User Login | Completed |
+| 15 | Session Management | Completed |
+| 16 | User Logout | Completed |
+| 17 | Protected Routes and Personalization | Completed |
+| 18 | Authentication Security | Completed |
+| 19 | Database and Authentication Testing | Completed |
+| 20 | Day 4 Revision | Completed |
+| 21 | PROJECT_LOG.md Update | In Progress |
+| 22 | Git Commit and GitHub Push | Pending |
+
+---
+
+## 3. Technologies Learned and Used
+
+| Technology | Purpose |
+|------------|---------|
+| Python | Backend programming |
+| Flask | Web application framework |
+| SQL | Database queries and operations |
+| SQLite | SQL practice and isolated automated testing |
+| TiDB Cloud | Persistent relational database |
+| SQLAlchemy | SQL toolkit and ORM |
+| Flask-SQLAlchemy | Flask database integration |
+| PyMySQL | MySQL-compatible database driver |
+| python-dotenv | Environment variable management |
+| Werkzeug Security | Password hashing and verification |
+| Flask-WTF | CSRF protection |
+| Flask-Limiter | Request rate limiting |
+| Jinja2 | Dynamic HTML rendering |
+| HTML | Authentication forms and page structure |
+| CSS | Authentication and security page styling |
+| JavaScript | Existing responsive navigation |
+| unittest | Automated testing |
+| unittest.mock | Mocking application dependencies |
+| Git | Local version control |
+| GitHub | Remote project repository |
+
+---
+
+## 4. Database Fundamentals Learned
+
+### Database
+
+An organized collection of data that can be stored,
+retrieved, updated and managed.
+
+### DBMS
+
+Database Management System.
+
+Software used to manage databases.
+
+### RDBMS
+
+Relational Database Management System.
+
+Stores related data using relational tables.
+
+### SQL
+
+Structured Query Language.
+
+Used to create, retrieve, update and delete database data.
+
+### Important Database Concepts
+
+- Tables
+- Rows
+- Columns
+- Records
+- Database schemas
+- Relationships
+- Primary keys
+- Foreign keys
+- Unique constraints
+- NOT NULL constraints
+- Default values
+- Auto-increment
+- Database transactions
+- Data integrity
+- Database normalization fundamentals
+
+### SQL Data Types Studied
+
+- INT
+- VARCHAR
+- TEXT
+- FLOAT
+- DECIMAL
+- BOOLEAN
+- DATE
+- DATETIME
+- TIMESTAMP
+
+---
+
+## 5. SQL and CRUD Practice
+
+Created:
+
+    sql_practice.py
+
+Used Python's built-in SQLite module with an
+in-memory database for safe SQL practice.
+
+Practiced with dummy user and analysis records.
+
+### CRUD Operations
+
+CRUD stands for:
+
+- Create
+- Read
+- Update
+- Delete
+
+### SQL Commands Practiced
+
+- CREATE TABLE
+- INSERT INTO
+- SELECT
+- UPDATE
+- DELETE
+- WHERE
+- ORDER BY
+- COUNT
+- AVG
+- JOIN
+
+### SQLAlchemy CRUD Equivalents
+
+Create:
+
+    db.session.add(object)
+    db.session.commit()
+
+Read:
+
+    db.session.execute(select(Model))
+
+Update:
+
+    object.attribute = new_value
+    db.session.commit()
+
+Delete:
+
+    db.session.delete(object)
+    db.session.commit()
+
+### Transactions
+
+commit():
+Saves changes made during a transaction.
+
+rollback():
+Reverses uncommitted transaction changes.
+
+### SQL Practice Result
+
+- Dummy users: 4
+- Dummy analysis records: 5
+- Practical verification: 12/12 passed
+
+---
+
+## 6. ORM and SQLAlchemy
+
+### ORM
+
+Object Relational Mapping.
+
+Allows developers to interact with relational databases
+using programming language objects instead of writing
+every database operation as raw SQL.
+
+### SQLAlchemy Concepts Learned
+
+- Models
+- Database engines
+- Database connections
+- Sessions
+- Queries
+- Columns
+- Data types
+- Constraints
+- Transactions
+- Exception handling
+- Connection pooling
+- Database initialization
+
+### Important Functions
+
+    db.init_app(app)
+
+    db.create_all()
+
+    db.session.add()
+
+    db.session.execute()
+
+    db.session.get()
+
+    db.session.commit()
+
+    db.session.rollback()
+
+    db.session.remove()
+
+### Benefits
+
+- Cleaner database interaction
+- Reusable database models
+- Improved maintainability
+- Parameterized queries
+- Reduced repetitive SQL code
+- Easier integration with Flask
+
+ORM usage helps prevent SQL injection when queries
+are constructed safely. It does not automatically
+make every possible database operation secure.
+
+---
+
+## 7. Database Dependencies Installed
+
+Commands executed inside the virtual environment:
+
+    python -m pip install "SQLAlchemy>=2.0,<3.0" Flask-SQLAlchemy PyMySQL python-dotenv Flask-WTF
+
+    python -m pip install Flask-Limiter
+
+Dependency verification:
+
+    python -m pip check
+
+Dependency documentation:
+
+    python -m pip freeze | Set-Content -Encoding ascii requirements.txt
+
+Result:
+
+- Required packages installed successfully.
+- Package imports verified.
+- requirements.txt updated.
+- No broken requirements reported.
+
+Exact installed dependency versions are maintained
+in requirements.txt.
+
+---
+
+## 8. TiDB Cloud Configuration
+
+### Database Provider
+
+TiDB Cloud Starter
+
+### Configuration
+
+- Cluster Name: resumeai-db
+- Database Name: resumeai
+- Cloud Provider: AWS
+- Region: Singapore
+- Region Identifier: ap-southeast-1
+- Database Port: 4000
+- Database Compatibility: MySQL
+- Connection Driver: PyMySQL
+- Database Version Observed:
+  8.0.11-TiDB-v8.5.3-serverless
+- Connection Type: Public endpoint with IP access configuration
+- TLS Certificate Verification: Enabled
+- TLS Hostname Verification: Enabled
+
+### Configuration Steps
+
+1. Created a TiDB Cloud Starter cluster.
+2. Configured database access.
+3. Allowed the development machine's IP address.
+4. Created the resumeai database.
+5. Downloaded the public CA certificate.
+6. Created the certs directory.
+7. Configured database credentials using .env.
+8. Implemented database.py.
+9. Tested the database connection.
+10. Integrated the database with Flask-SQLAlchemy.
+11. Created the users table.
+
+### Certificate File
+
+    certs/isrgrootx1.pem
+
+The CA certificate is public and is not a private
+database credential.
+
+### Database Connection Features
+
+- SQLAlchemy URL.create()
+- Environment-based credentials
+- TLS certificate verification
+- TLS identity verification
+- Connection timeout
+- Connection health checking
+- Connection recycling
+- Database exception handling
+- Connection disposal after standalone testing
+
+### Connection Verification Command
+
+    python database.py
+
+### Observed Successful Output
+
+    Connecting to TiDB...
+    Database connection successful!
+    Connection test: 1
+    Database name: resumeai
+    Database version: 8.0.11-TiDB-v8.5.3-serverless
+
+### Database Status
+
+- TiDB connection: Successful
+- Database creation: Successful
+- Flask database integration: Successful
+- User table creation: Successful
+- User registration persistence: Successful
+
+Cloud usage and billing limits must continue to be
+monitored. A free-tier configuration does not guarantee
+that all future usage will remain free.
+
+---
+
+## 9. Environment Variables and Secret Management
+
+Created or updated:
+
+    .env
+    .env.example
+    .gitignore
+
+### Private Environment Variables
+
+The .env file contains the actual values for:
+
+    DB_HOST
+    DB_PORT
+    DB_USER
+    DB_PASSWORD
+    DB_NAME
+    DB_CA_PATH
+    SECRET_KEY
+
+Actual database credentials and secret keys must
+never be included in public project documentation.
+
+### Public Environment Template
+
+Contents of .env.example:
+
+    DB_HOST=your-tidb-host
+    DB_PORT=4000
+    DB_USER=your-database-username
+    DB_PASSWORD=your-database-password
+    DB_NAME=resumeai
+    DB_CA_PATH=certs/isrgrootx1.pem
+    SECRET_KEY=your-secret-key-here
+
+### Secret Key Generation
+
+    python -c "import secrets; print(secrets.token_hex(32))"
+
+### Important Security Rules
+
+- Never commit .env.
+- Never expose database passwords.
+- Never expose the actual Flask secret key.
+- Never commit private resume documents.
+- Use placeholders in .env.example.
+- Rotate credentials if they are accidentally exposed.
+- Keep the virtual environment outside version control.
+
+### Git Ignore Verification Commands
+
+    git check-ignore -v .env
+
+    git ls-files -- .env
+
+    git check-ignore .env.example
+
+Expected behavior:
+
+- .env is ignored.
+- .env is not tracked.
+- .env.example is not ignored.
+
+Final secret verification will be repeated before
+the Day 4 GitHub push.
+
+---
+
+## 10. Database Connection Module
+
+Created:
+
+    database.py
+
+### Responsibilities
+
+- Load environment variables.
+- Create the database connection URL.
+- Configure TLS connection arguments.
+- Initialize the SQLAlchemy extension.
+- Test the database connection.
+- Handle configuration and connection errors.
+
+### Important Functions
+
+    get_database_url()
+
+    get_connect_args()
+
+    test_connection()
+
+### SQL Queries Used for Connection Testing
+
+    SELECT 1;
+
+    SELECT DATABASE();
+
+    SELECT VERSION();
+
+### Error Handling
+
+- SQLAlchemyError
+- KeyError
+- ValueError
+- OSError
+
+The standalone connection test avoids printing
+database passwords or complete connection URLs.
+
+---
+
+## 11. User Database Model
+
+Created:
+
+    models.py
+
+Implemented:
+
+    class User(db.Model)
+
+Table name:
+
+    users
+
+### Database Schema
+
+| Column | Data Type | Constraints |
+|--------|-----------|-------------|
+| id | INT | Primary Key, Auto Increment |
+| name | VARCHAR(100) | NOT NULL |
+| email | VARCHAR(255) | UNIQUE, NOT NULL |
+| password_hash | VARCHAR(255) | NOT NULL |
+| created_at | DATETIME | NOT NULL, Default Current Timestamp |
+
+### Important User Model Methods
+
+    set_password(password)
+
+    check_password(password)
+
+    __repr__()
+
+### Table Creation
+
+Executed within the Flask application context:
+
+    db.create_all()
+
+### Database Verification
+
+    DESCRIBE users;
+
+Verified:
+
+- Primary key
+- Auto-increment
+- Unique email constraint
+- Required fields
+- Password hash column
+- Automatic creation timestamp
+
+The users table was successfully created and verified
+in TiDB Cloud.
+
+---
+
+## 12. Password Hashing
+
+Created:
+
+    password_practice.py
+
+### Concepts Learned
+
+- Plaintext passwords
+- Password hashing
+- Password verification
+- Salt
+- One-way hashing
+- Difference between hashing and encryption
+
+### Werkzeug Functions
+
+    generate_password_hash(password)
+
+    check_password_hash(password_hash, password)
+
+### Implementation
+
+The User model hashes passwords before storing them.
+
+During login, the supplied password is verified
+against the stored password hash.
+
+### Practical Verification
+
+- Same password generated different salted hashes.
+- Correct password verification returned True.
+- Incorrect password verification returned False.
+- User model password methods worked successfully.
+- Plaintext passwords were not stored.
+
+### Result
+
+Password hashing practical checks: 7/7 passed.
+
+A dummy user record was created in TiDB.
+
+Verified that the stored password was a hash rather
+than the original plaintext password.
+
+The dummy password is intentionally omitted from
+this public project documentation.
+
+---
+
+## 13. User Registration
+
+Updated:
+
+    app.py
+    templates/register.html
+    templates/login.html
+    templates/index.html
+    static/css/style.css
+
+### Registration Route
+
+    /register
+
+Supported methods:
+
+    GET
+    POST
+
+### Registration Form Fields
+
+- Full Name
+- Email Address
+- Password
+- Confirm Password
+- CSRF Token
+
+### Registration Validation
+
+- Required fields cannot be empty.
+- Name must not exceed 100 characters.
+- Email must have a valid basic format.
+- Email must not exceed 255 characters.
+- Email is normalized to lowercase.
+- Leading and trailing email spaces are removed.
+- Password must contain at least 8 characters.
+- Password must not exceed 128 characters.
+- Password and confirmation must match.
+- Duplicate email addresses are rejected.
+- CSRF token is validated.
+
+### Registration Workflow
+
+1. User submits the registration form.
+2. Flask receives the form data.
+3. Input is validated.
+4. Existing email is checked.
+5. A User object is created.
+6. Password is hashed.
+7. User is added to the database session.
+8. Database transaction is committed.
+9. Success message is displayed.
+10. User is redirected to the login page.
+
+### Database Error Handling
+
+- IntegrityError
+- SQLAlchemyError
+- Database rollback
+- User-friendly error messages
+
+### Registration Verification
+
+- Valid registration: Passed
+- Duplicate registration rejection: Passed
+- Invalid email rejection: Passed
+- Empty field rejection: Passed
+- Short password rejection: Passed
+- Password mismatch rejection: Passed
+- Password hashing: Passed
+- Database persistence: Passed
+- Login redirection: Passed
+
+Overall registration verification: 11/11 passed.
+
+---
+
+## 14. User Login
+
+Updated:
+
+    app.py
+    templates/login.html
+    tests/test_app.py
+
+### Login Route
+
+    /login
+
+Supported methods:
+
+    GET
+    POST
+
+### Login Workflow
+
+1. User submits email and password.
+2. Flask validates the CSRF token.
+3. Email is normalized.
+4. Required fields and lengths are validated.
+5. SQLAlchemy searches for the user.
+6. Password hash is verified.
+7. Existing session data is cleared.
+8. Authenticated user ID is stored in the session.
+9. User is redirected to the dashboard.
+
+### Login Security
+
+Invalid credentials return a generic message:
+
+    Invalid email or password.
+
+This avoids explicitly identifying whether an
+email address exists during login.
+
+### Login Verification
+
+- Correct credentials: Passed
+- Incorrect password: Rejected
+- Unknown email: Rejected
+- Empty email: Rejected
+- Empty password: Rejected
+- Uppercase email normalization: Passed
+- Dashboard redirection: Passed
+- Registration compatibility: Passed
+- Regression testing: Passed
+
+Overall login verification: 9/9 passed.
+
+---
+
+## 15. Session Management
+
+### Concepts Learned
+
+- HTTP is stateless.
+- Cookies maintain browser-side information.
+- Flask sessions maintain authenticated state.
+- Default Flask session cookies are signed.
+- Signed cookies are not encrypted.
+- Passwords must never be stored in sessions.
+
+### Session Creation
+
+    session.clear()
+    session.permanent = True
+    session["user_id"] = user.id
+
+### Session Retrieval
+
+    user_id = session.get("user_id")
+
+### Session Configuration
+
+| Setting | Value |
+|---------|-------|
+| SESSION_COOKIE_NAME | resumeai_session |
+| SESSION_COOKIE_HTTPONLY | True |
+| SESSION_COOKIE_SAMESITE | Lax |
+| SESSION_COOKIE_SECURE | False |
+| PERMANENT_SESSION_LIFETIME | 30 minutes |
+| SESSION_REFRESH_EACH_REQUEST | True |
+
+### Configuration Explanation
+
+HttpOnly:
+Prevents normal JavaScript access to the session cookie.
+
+SameSite:
+Helps restrict cookies in cross-site requests.
+
+Secure:
+Restricts cookies to HTTPS when enabled.
+
+Secure is currently disabled because development
+uses local HTTP.
+
+Permanent Session Lifetime:
+Configured for 30 minutes with session refresh enabled.
+
+### Session Verification
+
+- Session cookie created.
+- User ID stored.
+- Cookie visible in browser developer tools.
+- HttpOnly verified.
+- SameSite verified.
+- Session persisted during page refresh.
+- Session persisted during navigation.
+- Configured session lifetime verified.
+
+Overall session verification: 10/10 passed.
+
+Actual 30-minute expiration was not tested by waiting
+for the complete expiration period.
+
+---
+
+## 16. User Logout
+
+Implemented:
+
+    /logout
+
+Allowed method:
+
+    POST
+
+### Logout Workflow
+
+1. User clicks the Logout button.
+2. Browser submits a POST request.
+3. CSRF token is validated.
+4. Flask clears authenticated session data.
+5. Logout success message is generated.
+6. User is redirected to the login page.
+7. Protected pages become inaccessible.
+
+### Logout Implementation
+
+    session.clear()
+
+### Security Features
+
+- POST-based logout
+- CSRF protection
+- Session clearing
+- Protected route enforcement
+
+### Logout Verification
+
+- Logout button displayed.
+- Logout request successful.
+- Authentication removed.
+- Login redirection successful.
+- Direct GET logout request rejected with 405.
+- User can log in again.
+- Existing application functionality retained.
+
+Overall logout verification: 12/12 passed.
+
+A session cookie may remain after logout because
+Flask can store flash messages and CSRF information.
+The authenticated user ID must be removed.
+
+Server-side revocation of previously stolen signed
+session cookies has not been implemented.
+
+---
+
+## 17. Protected Routes and Personalization
+
+### Concepts Learned
+
+Authentication:
+Verifies the identity of a user.
+
+Authorization:
+Determines whether a user has permission to access
+a resource.
+
+### Implemented Functions
+
+    load_logged_in_user()
+
+    login_required()
+
+### Flask Request Context
+
+    g.user
+
+The application loads the authenticated user from
+the database before processing requests.
+
+### Decorators Used
+
+    @app.before_request
+
+    @login_required
+
+    @wraps(view_function)
+
+### Protected Routes
+
+1. /
+2. /analyze
+3. /overview
+4. /skill-gaps
+5. /career-roadmap
+6. /interview-prep
+7. /history
+8. /settings
+9. /history/<int:analysis_id>
+10. /user/<name>
+
+### Personalization Features
+
+- Dynamic username
+- Dynamic email address
+- Profile avatar using the user's initial
+- Personalized welcome message
+- Logout button
+- Guest access restrictions
+
+### Files Updated
+
+    app.py
+    templates/components/sidebar.html
+    templates/overview.html
+    static/css/style.css
+    tests/test_app.py
+
+### Verification
+
+- All 12 manual protected-route checks passed.
+- Added 10 automated authentication-related
+  regression tests.
+- Total regression tests increased from 40 to 50.
+- All 50 automated tests passed.
+
+Note:
+Protected routes currently enforce authentication.
+Resource-level ownership checks for stored resume
+analyses will be implemented when persistent
+analysis history is added.
+
+---
+
+## 18. Authentication Security
+
+Created:
+
+    security.py
+    templates/security_error.html
+
+Updated:
+
+    app.py
+    static/css/style.css
+    requirements.txt
+
+### 18.1 CSRF Protection
+
+CSRF stands for Cross-Site Request Forgery.
+
+Implemented global protection using:
+
+    CSRFProtect(app)
+
+Added hidden CSRF tokens to POST forms.
+
+Protected forms include:
+
+- Registration
+- Login
+- Resume analysis
+- Logout
+
+Missing or invalid tokens return HTTP 400.
+
+### 18.2 Rate Limiting
+
+Implemented using Flask-Limiter.
+
+Login:
+
+    5 POST requests per minute per IP address
+
+Registration:
+
+    3 POST requests per minute per IP address
+
+Exceeding these limits returns HTTP 429.
+
+Rate-limit counters currently use in-memory storage.
+
+### 18.3 Security Headers
+
+Implemented:
+
+    X-Content-Type-Options: nosniff
+
+    X-Frame-Options: DENY
+
+    Referrer-Policy: no-referrer
+
+    Content-Security-Policy
+
+    Cache-Control: no-store
+
+Cache-Control is applied to non-static responses.
+
+### Content Security Policy
+
+    default-src 'self';
+    script-src 'self';
+    style-src 'self';
+    img-src 'self' data:;
+    object-src 'none';
+    frame-ancestors 'none';
+    base-uri 'self';
+    form-action 'self'
+
+### 18.4 Input Validation
+
+Implemented or retained:
+
+- Required field validation
+- Email normalization
+- Email format validation
+- Password length restrictions
+- Name length restrictions
+- Duplicate email checks
+- Resume consent validation
+- Resume input validation
+- File extension validation
+- Maximum request size
+
+### 18.5 Request Size Limit
+
+    MAX_CONTENT_LENGTH = 5 * 1024 * 1024
+
+Maximum total request size: 5 MiB.
+
+Oversized requests return HTTP 413.
+
+The limit applies to the entire request, including
+multipart form overhead.
+
+### 18.6 Security Logging
+
+Implemented logging for:
+
+- Invalid login attempts
+- Successful login
+- Successful registration
+- Logout
+- CSRF validation failures
+- Rate-limit violations
+- Database failures
+- Resume validation failures
+- Oversized requests
+
+Passwords, secret keys and resume text must not
+be included in application logs.
+
+### 18.7 Custom Security Error Pages
+
+Implemented user-friendly pages for:
+
+- HTTP 400: Invalid Security Token
+- HTTP 429: Too Many Requests
+- HTTP 413: Request Too Large for guest requests
+
+### 18.8 Manual Security Testing
+
+| Test | Result |
+|------|--------|
+| Login rate limiting | Passed |
+| Login after rate-limit expiration | Passed |
+| Registration rate limiting | Passed |
+| CSRF protection | Passed |
+| Security response headers | Passed |
+| Protected route restrictions | Passed |
+| Website functionality | Passed |
+| Final regression testing | Passed |
+
+Registration HTTP 429 was confirmed manually.
+The exact request threshold was subsequently
+verified through automated testing.
+
+Additional verification:
+
+- Website functionality checks: 10/10
+- Final regression verification: 5/5
+- Automated regression tests: 50/50
+
+---
+
+## 19. Database and Authentication Testing
+
+Created:
+
+    tests/test_auth.py
+
+Updated:
+
+    app.py
+
+Retained:
+
+    tests/test_app.py
+
+### Testing Objective
+
+Test real database operations and authentication
+behavior without modifying existing TiDB user records.
+
+### Testing Architecture
+
+Normal application mode:
+
+    Flask -> SQLAlchemy -> TiDB Cloud
+
+Automated testing mode:
+
+    Flask -> SQLAlchemy -> SQLite in-memory database
+
+### Testing Environment Variable
+
+    RESUMEAI_TESTING
+
+Testing mode is enabled using:
+
+    $env:RESUMEAI_TESTING = "1"
+
+Testing database:
+
+    sqlite:///:memory:
+
+### Testing Safety Measures
+
+- Separate temporary SQLite database.
+- Dedicated testing secret key.
+- Testing mode must be explicitly enabled.
+- Database engine checked before creating tables.
+- Database engine checked before deleting tables.
+- Non-SQLite databases rejected by authentication tests.
+- Temporary tables removed after each test.
+- Rate-limit counters reset between tests.
+- Existing TiDB records are not intentionally modified.
+- Direct app.py server startup blocked in testing mode.
+
+The direct startup guard does not cover every possible
+WSGI or Flask CLI deployment method. Testing mode
+must never be enabled in production.
+
+### Testing Concepts Learned
+
+- Unit testing
+- Integration testing
+- Regression testing
+- Test isolation
+- Test databases
+- Test fixtures
+- Mocking
+- Assertions
+- Test setup
+- Test cleanup
+- Positive testing
+- Negative testing
+
+### Important Testing Functions
+
+    setUp()
+
+    cleanup_database()
+
+    create_user()
+
+    count_users()
+
+    get_csrf_token()
+
+    register_user()
+
+    login_user()
+
+    limiter.reset()
+
+    assertEqual()
+
+    assertTrue()
+
+    assertFalse()
+
+    assertIn()
+
+    assertNotIn()
+
+    assertRaises()
+
+    subTest()
+
+---
+
+## 20. Complete List of 30 New Automated Tests
+
+### Category 1: Database and User Model
+
+1. test_database_isolation
+2. test_create_user_model
+3. test_password_is_hashed
+4. test_password_verification
+5. test_database_unique_email_constraint
+
+Result: 5/5 passed.
+
+### Category 2: User Registration
+
+6. test_successful_registration
+7. test_duplicate_registration
+8. test_invalid_registration_email
+9. test_missing_registration_name
+10. test_short_registration_password
+11. test_registration_password_mismatch
+12. test_registration_email_normalization
+
+Result: 7/7 passed.
+
+### Category 3: User Login
+
+13. test_successful_login
+14. test_login_wrong_password
+15. test_login_unknown_email
+16. test_login_missing_email
+17. test_login_missing_password
+18. test_login_email_normalization
+
+Result: 6/6 passed.
+
+### Category 4: Sessions and Logout
+
+19. test_session_is_permanent
+20. test_session_persists_between_requests
+21. test_logout_clears_authenticated_session
+22. test_guest_cannot_access_protected_routes
+
+Result: 4/4 passed.
+
+### Category 5: CSRF Protection
+
+23. test_login_without_csrf_token
+24. test_registration_without_csrf_token
+25. test_logout_without_csrf_token
+26. test_invalid_csrf_token
+
+Result: 4/4 passed.
+
+### Category 6: Rate Limiting
+
+27. test_login_rate_limit
+28. test_registration_rate_limit
+
+Result: 2/2 passed.
+
+### Category 7: Security Headers and Cookies
+
+29. test_security_response_headers
+30. test_session_cookie_security
+
+Result: 2/2 passed.
+
+---
+
+## 21. Final Automated Test Results
+
+| Category | Passed | Total |
+|----------|--------|-------|
+| Existing regression tests | 50 | 50 |
+| Database and User model | 5 | 5 |
+| User registration | 7 | 7 |
+| User login | 6 | 6 |
+| Sessions and logout | 4 | 4 |
+| CSRF protection | 4 | 4 |
+| Rate limiting | 2 | 2 |
+| Security headers and cookies | 2 | 2 |
+| TOTAL | 80 | 80 |
+
+### Test Result Summary
+
+- Existing regression tests: 50
+- New authentication tests: 30
+- Total automated tests: 80
+- Passed: 80
+- Failed: 0
+- Reported test pass rate: 100%
+- Topic 19 implementation checks: 11/11
+
+The developer confirmed successful execution of all
+80 tests in the local development environment.
+
+### Test Suite Growth
+
+- Day 2: 20 automated tests
+- Day 3: 40 automated tests
+- Day 4 intermediate: 50 automated tests
+- Day 4 final: 80 automated tests
+
+Increase from Day 3 to Day 4: 100%.
+
+Increase from 50 to 80 tests: 60%.
+
+A 100% test pass rate does not mean 100% source-code
+coverage or guarantee the absence of vulnerabilities.
+
+---
+
+## 22. Important Commands Executed
+
+### Activate Virtual Environment
+
+    .\.venv\Scripts\Activate.ps1
+
+### Install Database Dependencies
+
+    python -m pip install "SQLAlchemy>=2.0,<3.0" Flask-SQLAlchemy PyMySQL python-dotenv Flask-WTF
+
+### Install Rate Limiter
+
+    python -m pip install Flask-Limiter
+
+### Update Dependencies
+
+    python -m pip freeze | Set-Content -Encoding ascii requirements.txt
+
+### Verify Dependencies
+
+    python -m pip check
+
+### SQL Practice
+
+    python sql_practice.py
+
+### Password Hashing Practice
+
+    python password_practice.py
+
+### Database Connection
+
+    python database.py
+
+### Start Application
+
+    python app.py
+
+### Stop Application
+
+    Ctrl + C
+
+### Syntax Verification
+
+    python -m py_compile app.py security.py database.py models.py tests/test_app.py tests/test_auth.py
+
+### Enable Isolated Testing
+
+    $env:RESUMEAI_TESTING = "1"
+
+### Verify Test Database
+
+    python -c "from app import app; from database import db; ctx = app.app_context(); ctx.push(); print(db.engine.url); ctx.pop()"
+
+Expected:
+
+    sqlite:///:memory:
+
+### Run Authentication Tests
+
+    python -m unittest discover -s tests -p "test_auth.py" -v
+
+Expected final result:
+
+    Ran 30 tests
+    OK
+
+### Run Complete Test Suite
+
+    python -m unittest discover -s tests -v
+
+Expected final result:
+
+    Ran 80 tests
+    OK
+
+### Disable Testing Mode
+
+    Remove-Item Env:RESUMEAI_TESTING
+
+### Verify Normal Database Connection
+
+    python database.py
+
+### Test CSRF Protection
+
+    curl.exe -i -X POST http://127.0.0.1:5000/logout
+
+Expected:
+
+    HTTP 400 BAD REQUEST
+
+### Git Status
+
+    git status --short
+
+---
+
+## 23. Errors Encountered and Solutions
+
+### Error 1: Demo Results Regression Test Failure
+
+Problem:
+
+The expected sentence was present in the HTML,
+but template whitespace caused the assertion to fail.
+
+Solution:
+
+Normalized response whitespace before checking
+the expected sentence.
+
+    normalized_data = b" ".join(response.data.split())
+
+Result:
+
+Regression test passed.
+
+### Error 2: Python Indentation Error in Tests
+
+Problem:
+
+Incorrect indentation while updating setUp()
+and test functions.
+
+Solution:
+
+Corrected the class and function indentation
+using the complete test file structure.
+
+Result:
+
+Tests executed successfully.
+
+### Error 3: Database Configuration Files in Wrong Folder
+
+Problem:
+
+Some database configuration files were initially
+created inside the tests directory.
+
+Solution:
+
+Moved the required application files and
+configuration files into the project root.
+
+Result:
+
+Correct project structure restored.
+
+### Error 4: TiDB OperationalError 1105
+
+Problem:
+
+Initial database connection attempt failed.
+
+Solution:
+
+Reviewed connection configuration, credentials,
+TLS certificate and database access settings.
+
+Retested the database connection.
+
+Result:
+
+Database connection succeeded.
+
+The exact original cause was not conclusively identified.
+
+### Error 5: Missing Flask Database Initialization
+
+Problem:
+
+The SQLAlchemy extension was not correctly
+initialized with the Flask application.
+
+Solution:
+
+    db.init_app(app)
+
+Result:
+
+Flask database integration worked.
+
+### Error 6: User Model AttributeError
+
+Problem:
+
+User object did not contain the expected
+set_password() method.
+
+Solution:
+
+Replaced models.py with the complete User model,
+including password hashing and verification methods.
+
+Result:
+
+Password methods worked successfully.
+
+### Error 7: get_dashboard NameError
+
+Problem:
+
+A partial app.py update omitted the
+get_dashboard() function.
+
+Solution:
+
+Restored the complete app.py file, preserving
+existing dashboard and authentication functions.
+
+Result:
+
+Dashboard functionality restored.
+
+### Error 8: Login HTTP 405
+
+Problem:
+
+POST requests to the login route were rejected.
+
+Solution:
+
+Reviewed the login route configuration and ensured
+that both GET and POST methods were supported.
+
+Restarted the Flask application.
+
+Result:
+
+Login worked successfully.
+
+### Error 9: Outdated Login Regression Test
+
+Problem:
+
+An existing test expected the old Preview Mode
+text after functional login was implemented.
+
+Solution:
+
+Updated the test to verify the functional
+login page instead of the obsolete preview state.
+
+Result:
+
+All 40 regression tests passed.
+
+### Error 10: Flask Application NameError
+
+Problem:
+
+The app object was referenced before it
+was initialized during session configuration.
+
+Solution:
+
+Restored the correct initialization order
+in app.py.
+
+Result:
+
+Session configuration worked.
+
+### Error 11: Protected Route Test Failures
+
+Problem:
+
+Several routes were missing the login_required
+decorator after partial code changes.
+
+Solution:
+
+Restored the complete app.py file with
+authentication protection on all intended routes.
+
+Result:
+
+All 50 automated regression tests passed.
+
+### Error 12: Empty Custom Security Error Page
+
+Problem:
+
+CSRF rejection returned HTTP 400, but the
+response body was empty.
+
+The browser also displayed a generic HTTP 429 page.
+
+Solution:
+
+Replaced and saved the complete
+templates/security_error.html file.
+
+Retested the CSRF response using curl.exe.
+
+Result:
+
+Custom HTTP 400 error page rendered successfully.
+Custom HTTP 429 page was also confirmed working.
+
+### Known Warning: Temporary File ResourceWarning
+
+A temporary-file ResourceWarning was previously
+observed during oversized request testing.
+
+The automated tests continued to pass.
+
+The underlying resource cleanup issue has not
+been conclusively resolved and should be reviewed
+during final security and testing work.
+
+### Important Testing Note
+
+The simulated HTTP 500 traceback is intentional
+and is generated by the internal server error test.
+
+It is not a failed test when unittest reports OK.
+
+---
+
+## 24. Files Created During Day 4
+
+    database.py
+
+    models.py
+
+    security.py
+
+    sql_practice.py
+
+    password_practice.py
+
+    certs/isrgrootx1.pem
+
+    templates/security_error.html
+
+    tests/test_auth.py
+
+    .env
+
+The .env file is private and must not be committed.
+
+---
+
+## 25. Existing Files Updated During Day 4
+
+    app.py
+
+    requirements.txt
+
+    .env.example
+
+    templates/register.html
+
+    templates/login.html
+
+    templates/index.html
+
+    templates/overview.html
+
+    templates/components/sidebar.html
+
+    static/css/style.css
+
+    tests/test_app.py
+
+    PROJECT_LOG.md
+
+Existing .gitignore protections were retained
+and reviewed.
+
+---
+
+## 26. Relevant Project Directory Structure
+
+AI-Resume-Analyzer/
+    .venv/
+    .env
+    .env.example
+    .gitignore
+    app.py
+    database.py
+    models.py
+    security.py
+    sql_practice.py
+    password_practice.py
+    requirements.txt
+    README.md
+    LICENSE
+    PROJECT_LOG.md
+
+    certs/
+        isrgrootx1.pem
+
+    templates/
+        base.html
+        auth_base.html
+        index.html
+        overview.html
+        feature_page.html
+        login.html
+        register.html
+        results.html
+        security_error.html
+
+        components/
+            sidebar.html
+            macros.html
+
+    static/
+        css/
+            style.css
+
+        js/
+            navigation.js
+
+    tests/
+        test_app.py
+        test_auth.py
+
+This is the relevant application structure.
+Generated caches and other local files are omitted.
+
+---
+
+## 27. Features Successfully Implemented
+
+- Persistent TiDB database connection
+- SQLAlchemy database integration
+- User database model
+- Unique email constraint
+- Secure password hashing
+- Password verification
+- Functional user registration
+- Functional user login
+- Email normalization
+- Registration input validation
+- Login input validation
+- Database transaction handling
+- Database rollback on failures
+- Session management
+- Session cookie configuration
+- Functional logout
+- POST-based logout
+- Protected application routes
+- Personalized dashboard
+- Personalized sidebar
+- Dynamic username and email
+- Profile avatar
+- CSRF protection
+- Login rate limiting
+- Registration rate limiting
+- Security response headers
+- Content Security Policy
+- Custom security error pages
+- Security logging
+- Isolated SQLite testing
+- Database model testing
+- Registration testing
+- Login testing
+- Session testing
+- CSRF testing
+- Rate-limit testing
+- Cookie security testing
+- Complete regression testing
+
+---
+
+## 28. Day 4 Theory Quiz Performance
+
+| Topic | Score |
+|-------|-------|
+| Introduction to Databases | 5/5 |
+| Relational Databases and DBMS | 8/8 |
+| SQL Fundamentals | 10/10 |
+| Tables and Data Types | 10/10 |
+| Keys and Constraints | 10/10 |
+| CRUD Operations | 14/15 |
+| ORM | 10/10 |
+| SQLAlchemy | 15/15 |
+| User Database Model | 10/10 |
+| Session Management | 8/10 |
+| TOTAL | 100/103 |
+
+### Day 4 Accuracy
+
+    100 / 103 * 100 = 97.09%
+
+### Retest
+
+CRUD Operations retest:
+
+    2/2 passed
+
+Retest marks are not added to the original
+cumulative theory score.
+
+### Quiz Policy
+
+Theory quizzes were used for selected conceptual topics.
+
+Implementation-only topics did not require final quizzes.
+
+The Protected Routes theory quiz was skipped
+at the developer's request.
+
+Skipped quizzes are not counted as zero marks.
+
+---
+
+## 29. Overall Learning Performance
+
+| Day | Subject | Marks | Accuracy |
+|-----|---------|-------|----------|
+| Day 1 | Web Development | 69/75 | 92.00% |
+| Day 2 | Flask and Backend | 78/86 | 90.70% |
+| Day 3 | Jinja2 and Frontend | 115/117 | 98.29% |
+| Day 4 | Database and Authentication | 100/103 | 97.09% |
+| TOTAL | All Completed Quizzes | 362/381 | 95.01% |
+
+Retests and skipped quizzes are excluded.
+
+---
+
+## 30. Interview Preparation Notes
+
+### Q1. What is a database?
+
+An organized collection of data that can be
+stored, retrieved and managed efficiently.
+
+### Q2. What is SQL?
+
+Structured Query Language used to interact
+with relational databases.
+
+### Q3. What is a primary key?
+
+A column or combination of columns that
+uniquely identifies a database record.
+
+### Q4. What is a foreign key?
+
+A constraint that references a key in a
+related or self-referencing table.
+
+### Q5. What is CRUD?
+
+Create, Read, Update and Delete.
+
+### Q6. What is ORM?
+
+Object Relational Mapping allows applications
+to interact with databases through objects.
+
+### Q7. Why did you use SQLAlchemy?
+
+To simplify database operations, define models,
+manage transactions and integrate relational
+database access with Python and Flask.
+
+### Q8. Why did you use TiDB?
+
+To provide a persistent cloud-hosted,
+MySQL-compatible relational database.
+
+### Q9. What is password hashing?
+
+A one-way transformation of a password into
+a stored representation used for verification.
+
+### Q10. Why not store plaintext passwords?
+
+A database leak would expose the original
+passwords directly.
+
+Password hashing makes recovering passwords
+more difficult.
+
+### Q11. What is authentication?
+
+The process of verifying a user's identity.
+
+### Q12. What is authorization?
+
+The process of determining whether an
+authenticated user can access a resource.
+
+### Q13. How does Flask maintain authentication?
+
+The application stores the authenticated
+user ID in a signed session cookie and loads
+the corresponding user for protected requests.
+
+### Q14. What is CSRF?
+
+Cross-Site Request Forgery tricks an authenticated
+browser into submitting an unwanted request.
+
+### Q15. How did you prevent CSRF?
+
+By implementing Flask-WTF CSRF protection
+and validating tokens on POST requests.
+
+### Q16. What is rate limiting?
+
+Restricting the number of requests allowed
+within a specified time period.
+
+### Q17. How did you reduce repeated login attempts?
+
+By limiting login POST requests to five
+per minute per IP address.
+
+### Q18. What is SQL injection?
+
+An attack in which untrusted input changes
+the intended structure of a SQL query.
+
+### Q19. How did you reduce SQL injection risk?
+
+By using SQLAlchemy query construction
+and parameterized database operations.
+
+### Q20. What is a protected route?
+
+A route that requires authentication or
+other authorization before granting access.
+
+### Q21. Why did you use SQLite for testing?
+
+To isolate temporary automated test records
+from persistent TiDB user records.
+
+### Q22. What is regression testing?
+
+Testing existing functionality after changes
+to detect newly introduced failures.
+
+### Q23. What is integration testing?
+
+Testing whether multiple application
+components work correctly together.
+
+### Q24. What is the difference between
+commit() and rollback()?
+
+commit() saves transaction changes.
+
+rollback() reverses uncommitted changes.
+
+### Q25. How did you secure database credentials?
+
+By storing credentials in environment variables,
+excluding .env from Git and enabling TLS
+verification for the database connection.
+
+### Q26. What happens when a user logs out?
+
+The application clears authenticated session data
+and redirects the user to the login page.
+
+### Q27. What are your project's testing achievements?
+
+Implemented 80 automated tests covering
+application functionality, authentication,
+database models, validation and security behavior.
+
+All 80 tests passed in local testing.
+
+---
+
+## 31. Current Application Status
+
+### Working Features
+
+- Responsive frontend
+- Flask backend
+- Jinja2 templates
+- User registration
+- User login
+- User logout
+- TiDB database persistence
+- Password hashing
+- Session management
+- Protected routes
+- Personalized dashboard
+- Resume upload form
+- Resume text input
+- Target job role input
+- Consent validation
+- File extension validation
+- Request size validation
+- Sample analysis results
+- Security headers
+- CSRF protection
+- Rate limiting
+- Custom security error pages
+- Automated testing
+
+### Current Application URL
+
+    http://127.0.0.1:5000
+
+### Important Clarification
+
+Resume analysis results are still demonstration data.
+
+The displayed sample match score of 85% is not
+a real AI-generated resume evaluation.
+
+Actual resume parsing and AI analysis have not
+yet been implemented.
+
+---
+
+## 32. Known Limitations and Pending Improvements
+
+### Resume Processing
+
+- Actual PDF text extraction is pending.
+- Actual DOCX text extraction is pending.
+- File extension checks do not verify file contents.
+- Invalid or corrupted document handling is pending.
+- Scanned PDF handling is pending.
+- Resume text length and processing limits need review.
+
+### Artificial Intelligence
+
+- OpenAI API integration is pending.
+- Real skill extraction is pending.
+- Real skill-gap analysis is pending.
+- AI-generated career roadmaps are pending.
+- AI-generated project recommendations are pending.
+- AI-generated interview questions are pending.
+- Structured AI response validation is pending.
+- AI cost management is pending.
+
+### Database
+
+- Resume analysis model is pending.
+- Persistent analysis history is pending.
+- User-to-analysis relationships are pending.
+- Analysis ownership checks are pending.
+- Database migrations are not implemented.
+- Automated TiDB-specific integration tests are pending.
+
+### Authentication
+
+- Email verification is not implemented.
+- Password reset is not implemented.
+- Server-side session revocation is not implemented.
+- Actual session expiration timing remains untested.
+- Duplicate registration responses can reveal
+  whether an account exists.
+
+### Security
+
+- Production HTTPS is pending.
+- Secure cookies must be enabled for HTTPS deployment.
+- Flask debug mode must be disabled in production.
+- Persistent rate-limit storage is pending.
+- Rate limiting currently uses IP addresses only.
+- Production proxy configuration requires review.
+- Database outage behavior requires further review.
+- Authenticated requests currently load the user
+  before route processing, including logout.
+- Production-safe testing configuration requires review.
+- Temporary file cleanup warning requires investigation.
+
+### Testing
+
+- SQLite does not reproduce every TiDB behavior.
+- 80 passing tests do not establish full code coverage.
+- Load testing has not been performed.
+- Browser automation testing is pending.
+- Production deployment testing is pending.
+- Full security assessment is pending.
+
+### Accessibility
+
+- Resume result progress indicator needs
+  an accessible name.
+- Additional keyboard navigation and viewport
+  edge-case testing is pending.
+
+---
+
+## 33. Day 3 Backup Reconciliation
+
+Day 3 implementation was previously committed
+and pushed to GitHub.
+
+Verified Day 3 commit:
+
+    ed84a58
+
+Commit message:
+
+    Complete Day 3 Jinja2 frontend, responsive UI and integration tests
+
+The developer previously confirmed:
+
+- All 40 automated tests passed.
+- All 15 final implementation checks passed.
+- GitHub push succeeded.
+- Local working tree was clean.
+
+This entry reconciles the deferred Day 3 backup
+status documentation.
+
+---
+
+## 34. Day 4 Git and GitHub Backup
+
+### Repository
+
+    https://github.com/SaiKarthikeya-Kataram/AI-Resume-Analyzer
+
+### Branch
+
+    main
+
+### Planned Commit Message
+
+    Complete Day 4 database authentication security and 80 automated tests
+
+### Backup Checklist
+
+- [ ] Day 4 documentation saved
+- [ ] Testing mode disabled
+- [ ] Final dependency verification completed
+- [ ] Final secret verification completed
+- [ ] .env excluded from Git
+- [ ] .venv excluded from Git
+- [ ] .env.example contains placeholders only
+- [ ] Private resume files excluded
+- [ ] Git changes reviewed
+- [ ] Required project files staged
+- [ ] Staged files reviewed
+- [ ] Day 4 commit created
+- [ ] GitHub push successful
+- [ ] Remote repository verified
+- [ ] Working tree clean
+
+### Commit Hash
+
+Pending Topic 22.
+
+### Push Status
+
+Pending Topic 22.
+
+### Final Day 4 Status
+
+Implementation and revision completed.
+
+Documentation and GitHub backup are being finalized.
+
+---
+
+## 35. Day 4 Achievement Summary
+
+- Learned database fundamentals.
+- Learned SQL and CRUD operations.
+- Learned ORM and SQLAlchemy.
+- Connected Flask to TiDB Cloud.
+- Implemented persistent user accounts.
+- Implemented password hashing.
+- Implemented registration and login.
+- Implemented sessions and logout.
+- Protected application routes.
+- Personalized the application for authenticated users.
+- Implemented authentication security.
+- Created isolated database tests.
+- Expanded automated tests from 40 to 80.
+- Successfully passed all 80 automated tests.
+- Achieved 97.09% Day 4 theory accuracy.
+- Achieved 95.01% cumulative theory accuracy.
+
+Day 4 has established the database and authentication
+foundation required for the AI-powered features
+planned for subsequent development days.
+
+---
+
+## 36. Next Day — Day 5: Resume Text Extraction
+
+### Objective
+
+Implement real resume document processing so
+ResumeAI can extract text from uploaded resumes
+and prepare it for AI analysis.
+
+### Planned Topics
+
+1. Introduction to document processing
+2. PDF file structure fundamentals
+3. DOCX file structure fundamentals
+4. Python file handling revision
+5. File upload processing in Flask
+6. Installing pypdf
+7. Installing python-docx
+8. PDF text extraction
+9. DOCX text extraction
+10. Resume text input processing
+11. Text cleaning and normalization
+12. File content validation
+13. Empty and corrupted document handling
+14. Resume processing security
+15. Flask resume extraction integration
+16. Automated extraction testing
+17. Day 5 revision
+18. PROJECT_LOG.md update
+19. Git commit and GitHub push
+
+The Day 5 syllabus is provisional and may be
+adjusted according to implementation requirements.
+
+### Expected Day 5 Outcome
+
+- Upload a valid PDF resume.
+- Extract readable PDF text.
+- Upload a valid DOCX resume.
+- Extract readable DOCX text.
+- Accept manually pasted resume text.
+- Validate and normalize extracted text.
+- Handle invalid documents safely.
+- Prepare resume text for future AI analysis.
+- Test the extraction workflow.
+
+No real AI-generated resume evaluation is expected
+until the OpenAI API integration is implemented.
+
+---
+
+# END OF DAY 4 DOCUMENTATION
+
+---

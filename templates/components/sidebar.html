@@ -70,23 +70,63 @@
 
         <div class="sidebar-bottom">
 
-            <div class="profile-card">
+            
 
-                <div class="profile-avatar">
-                    {{ icon("user") }}
-                </div>
+<div class="profile-card">
 
-                <div class="profile-details">
+    {% if g.user %}
 
-                    <h3>Guest User</h3>
+        <div class="profile-info">
 
-                    <a href="{{ url_for('login') }}">
-                        Sign in
-                    </a>
+            <div class="profile-avatar">
 
-                </div>
+                {{ g.user.name[0] | upper }}
 
             </div>
+
+            <strong>
+                {{ g.user.name }}
+            </strong>
+
+            <small>
+                {{ g.user.email }}
+            </small>
+
+        </div>
+
+        <form action="{{ url_for('logout') }}"
+              method="POST"
+              class="logout-form">
+
+            <input type="hidden"
+                   name="csrf_token"
+                   value="{{ csrf_token() }}">
+
+            <button type="submit"
+                    class="logout-btn">
+
+                Logout
+
+            </button>
+
+        </form>
+
+    {% else %}
+
+        <div class="profile-info">
+
+            <strong>Guest User</strong>
+
+            <a href="{{ url_for('login') }}">
+                Sign in
+            </a>
+
+        </div>
+
+    {% endif %}
+
+</div>
+
 
             <p class="sidebar-version">
                 ResumeAI · Version 0.1

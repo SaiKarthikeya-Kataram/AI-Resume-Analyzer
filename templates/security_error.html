@@ -1,0 +1,27 @@
+
+{% extends "auth_base.html" %}
+
+{% block title %}
+    Security Notice | ResumeAI
+{% endblock %}
+
+{% block content %}
+
+<div class="security-error">
+
+    <div class="security-error-code">
+        {{ error_code }}
+    </div>
+
+    <h1>{{ error_title }}</h1>
+
+    <p>{{ error_message }}</p>
+
+    <a href="{{ url_for('login') }}"
+       class="security-back-btn">
+        Return to Sign In
+    </a>
+
+</div>
+
+{% endblock %}
