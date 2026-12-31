@@ -5,6 +5,7 @@ import logging
 
 from datetime import timedelta
 from functools import wraps
+from pathlib import Path
 
 from flask import (
     Flask,
@@ -19,35 +20,44 @@ from flask import (
 )
 
 from markupsafe import escape
+
 from flask_wtf.csrf import CSRFProtect, CSRFError
+
 from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError, SQLAlchemyError
 
 from database import db, get_database_url, get_connect_args
+
 from models import User
+
 from security import limiter, add_security_headers
 
+from resume_parser import (
+    ResumeParserError,
+    process_uploaded_resume,
+    process_pasted_resume,
+    MAX_FILE_SIZE,
+    MAX_RESUME_CHARACTERS
+)
 
-# ==========================================
-# FLASK CONFIGURATION
-# ==========================================
+
+# APPLICATION CONFIGURATION
 
 app = Flask(__name__)
 
 TESTING_MODE = os.getenv("RESUMEAI_TESTING") == "1"
 
-
-# ==========================================
-# DATABASE CONFIGURATION
-# ==========================================
-
 if TESTING_MODE:
 
     app.config["TESTING"] = True
 
-    app.config["SECRET_KEY"] = "resumeai-testing-key-not-for-production"
+    app.config["SECRET_KEY"] = (
+        "resumeai-testing-key-not-for-production"
+    )
 
-    app.config["SQLALCHEMY_DATABASE_URI"] = "sqlite:///:memory:"
+    app.config["SQLALCHEMY_DATABASE_URI"] = (
+        "sqlite:///:memory:"
+    )
 
     app.config["SQLALCHEMY_ENGINE_OPTIONS"] = {}
 
@@ -55,7 +65,9 @@ else:
 
     app.config["SECRET_KEY"] = os.environ["SECRET_KEY"]
 
-    app.config["SQLALCHEMY_DATABASE_URI"] = get_database_url()
+    app.config["SQLALCHEMY_DATABASE_URI"] = (
+        get_database_url()
+    )
 
     app.config["SQLALCHEMY_ENGINE_OPTIONS"] = {
         "connect_args": get_connect_args(),
@@ -68,11 +80,6 @@ app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
 
 app.config["MAX_CONTENT_LENGTH"] = 5 * 1024 * 1024
 
-
-# ==========================================
-# SESSION CONFIGURATION
-# ==========================================
-
 app.config["SESSION_COOKIE_NAME"] = "resumeai_session"
 
 app.config["SESSION_COOKIE_HTTPONLY"] = True
@@ -81,16 +88,17 @@ app.config["SESSION_COOKIE_SAMESITE"] = "Lax"
 
 app.config["SESSION_COOKIE_SECURE"] = False
 
-app.config["PERMANENT_SESSION_LIFETIME"] = timedelta(
-    minutes=30
+app.config["PERMANENT_SESSION_LIFETIME"] = (
+    timedelta(minutes=30)
 )
 
 app.config["SESSION_REFRESH_EACH_REQUEST"] = True
 
 
-# ==========================================
-# INITIALIZE EXTENSIONS
-# ==========================================
+MAX_ROLE_LENGTH = 100
+
+
+# EXTENSIONS
 
 db.init_app(app)
 
@@ -103,9 +111,7 @@ app.after_request(add_security_headers)
 app.logger.setLevel(logging.INFO)
 
 
-# ==========================================
-# LOAD AUTHENTICATED USER
-# ==========================================
+# AUTHENTICATED USER
 
 @app.before_request
 def load_logged_in_user():
@@ -119,10 +125,7 @@ def load_logged_in_user():
 
     try:
 
-        g.user = db.session.get(
-            User,
-            user_id
-        )
+        g.user = db.session.get(User, user_id)
 
     except SQLAlchemyError:
 
@@ -139,9 +142,7 @@ def load_logged_in_user():
         session.clear()
 
 
-# ==========================================
-# PROTECTED ROUTE DECORATOR
-# ==========================================
+# LOGIN REQUIRED DECORATOR
 
 def login_required(view_function):
 
@@ -162,9 +163,7 @@ def login_required(view_function):
     return wrapped_view
 
 
-# ==========================================
 # DASHBOARD DATA
-# ==========================================
 
 def get_dashboard():
 
@@ -189,13 +188,13 @@ def get_dashboard():
                 "title": "Total Analyses",
                 "value": "0",
                 "icon": "file",
-                "description": "No analyses completed"
+                "description": "No AI analyses completed"
             },
             {
                 "title": "Latest Match",
                 "value": "--",
                 "icon": "target",
-                "description": "Awaiting your first analysis"
+                "description": "Awaiting AI analysis"
             },
             {
                 "title": "Skills Identified",
@@ -225,122 +224,41 @@ def get_dashboard():
     }
 
 
-# ==========================================
-# SAMPLE ANALYSIS RESULTS
-# ==========================================
+# RESUME PROCESSING RESULTS
 
-def get_sample_results(role, resume_text, filename):
+def get_processing_results(
+    role,
+    resume_text,
+    filename,
+    source
+):
 
     return {
         "role": role,
 
-        "score": 85,
+        "filename": filename,
+
+        "source": source,
+
+        "resume_text": resume_text,
 
         "resume_characters": len(resume_text),
 
-        "filename": filename,
+        "word_count": len(resume_text.split()),
 
-        "is_demo": True,
+        "line_count": sum(
+            1
+            for line in resume_text.splitlines()
+            if line.strip()
+        ),
 
-        "skills": [
-            "Python",
-            "Git",
-            "GitHub",
-            "Flask",
-            "HTML",
-            "CSS"
-        ],
+        "processing_successful": True,
 
-        "missing_skills": [
-            "Machine Learning",
-            "SQL",
-            "PyTorch",
-            "LLMs"
-        ],
-
-        "suggestions": [
-            "Add measurable achievements where supported by your experience.",
-            "Highlight relevant technical skills.",
-            "Improve project descriptions.",
-            "Include links to relevant GitHub repositories.",
-            "Use clear and consistent resume formatting."
-        ],
-
-        "roadmap": [
-            {
-                "title": "Python and SQL",
-                "duration": "Weeks 1-2",
-                "description": (
-                    "Strengthen programming and "
-                    "database fundamentals."
-                )
-            },
-            {
-                "title": "Machine Learning",
-                "duration": "Weeks 3-5",
-                "description": (
-                    "Learn algorithms, preprocessing "
-                    "and model evaluation."
-                )
-            },
-            {
-                "title": "Deep Learning",
-                "duration": "Weeks 6-8",
-                "description": (
-                    "Understand neural networks and "
-                    "build practical projects."
-                )
-            },
-            {
-                "title": "LLMs and AI Applications",
-                "duration": "Weeks 9-12",
-                "description": (
-                    "Build applications using "
-                    "language models and APIs."
-                )
-            }
-        ],
-
-        "projects": [
-            {
-                "title": "AI Text Detector",
-                "level": "Intermediate",
-                "description": (
-                    "Build a model that classifies "
-                    "human-written and AI-generated text."
-                )
-            },
-            {
-                "title": "Customer Churn Prediction",
-                "level": "Beginner",
-                "description": (
-                    "Train a machine learning model "
-                    "to predict customer churn."
-                )
-            },
-            {
-                "title": "Document Question Answering",
-                "level": "Advanced",
-                "description": (
-                    "Build an application that answers "
-                    "questions from documents."
-                )
-            }
-        ],
-
-        "interview_questions": [
-            "What is supervised learning?",
-            "Explain overfitting and underfitting.",
-            "What is the difference between training and testing data?",
-            "How does a transformer model work?",
-            "Explain one of your projects and the challenges you faced."
-        ]
+        "ai_analyzed": False
     }
 
 
-# ==========================================
-# PROTECTED ROUTE 1: HOME
-# ==========================================
+# HOME ROUTE
 
 @app.route("/")
 @login_required
@@ -352,9 +270,7 @@ def home():
     )
 
 
-# ==========================================
-# USER LOGIN
-# ==========================================
+# LOGIN ROUTE
 
 @app.route("/login", methods=["GET", "POST"])
 @limiter.limit("5 per minute", methods=["POST"])
@@ -392,7 +308,9 @@ def login():
                 select(User).where(User.email == email)
             ).scalar_one_or_none()
 
-            if user is None or not user.check_password(password):
+            if user is None or not user.check_password(
+                password
+            ):
 
                 app.logger.warning(
                     "Invalid login attempt"
@@ -433,9 +351,7 @@ def login():
     return render_template("login.html")
 
 
-# ==========================================
-# USER LOGOUT
-# ==========================================
+# LOGOUT ROUTE
 
 @app.route("/logout", methods=["POST"])
 def logout():
@@ -454,9 +370,7 @@ def logout():
     return redirect(url_for("login"))
 
 
-# ==========================================
-# USER REGISTRATION
-# ==========================================
+# REGISTRATION ROUTE
 
 @app.route("/register", methods=["GET", "POST"])
 @limiter.limit("3 per minute", methods=["POST"])
@@ -506,9 +420,12 @@ def register():
                 "Name must not exceed 100 characters."
             )
 
-        if len(email) > 255 or not re.fullmatch(
-            r"[^@\s]+@[^@\s]+\.[^@\s]+",
-            email
+        if (
+            len(email) > 255
+            or not re.fullmatch(
+                r"[^@\s]+@[^@\s]+\.[^@\s]+",
+                email
+            )
         ):
 
             return registration_error(
@@ -594,15 +511,14 @@ def register():
     return render_template("register.html")
 
 
-# ==========================================
-# RESUME VALIDATION ERROR HELPER
-# ==========================================
+# VALIDATION ERROR RESPONSE
 
 def validation_error(
     message,
     role,
     resume_text,
-    consent
+    consent,
+    status_code=400
 ):
 
     return render_template(
@@ -612,15 +528,22 @@ def validation_error(
         role=role,
         resume_text=resume_text,
         consent=consent
-    ), 400
+    ), status_code
 
 
-# ==========================================
-# PROTECTED ROUTE 2: RESUME ANALYSIS
-# ==========================================
+# RESUME ANALYSIS ROUTE
 
 @app.route("/analyze", methods=["GET", "POST"])
 @login_required
+@limiter.limit(
+    "10 per minute",
+    methods=["POST"],
+    key_func=lambda: (
+        str(g.user.id)
+        if g.user is not None
+        else request.remote_addr
+    )
+)
 def analyze():
 
     if request.method == "POST":
@@ -631,19 +554,23 @@ def analyze():
 
         resume_text = request.form.get(
             "resume_text", ""
-        ).strip()
+        )
 
-        resume_file = request.files.get("resume")
+        resume_file = request.files.get(
+            "resume"
+        )
 
-        consent = request.form.get("consent") == "on"
+        consent = (
+            request.form.get("consent") == "on"
+        )
 
         has_file = bool(
             resume_file and resume_file.filename
         )
 
-        if not role:
+        has_text = bool(resume_text.strip())
 
-            app.logger.warning("Missing target job role")
+        if not role:
 
             return validation_error(
                 "Please enter your target job role.",
@@ -652,9 +579,16 @@ def analyze():
                 consent
             )
 
-        if not consent:
+        if len(role) > MAX_ROLE_LENGTH:
 
-            app.logger.warning("User consent missing")
+            return validation_error(
+                "Target job role must not exceed 100 characters.",
+                role,
+                resume_text,
+                consent
+            )
+
+        if not consent:
 
             return validation_error(
                 "Please provide your consent.",
@@ -663,9 +597,7 @@ def analyze():
                 consent
             )
 
-        if not resume_text and not has_file:
-
-            app.logger.warning("Resume input missing")
+        if not has_text and not has_file:
 
             return validation_error(
                 "Please upload or paste your resume.",
@@ -674,9 +606,7 @@ def analyze():
                 consent
             )
 
-        if resume_text and has_file:
-
-            app.logger.warning("Duplicate resume input")
+        if has_text and has_file:
 
             return validation_error(
                 "Please choose only one resume input method.",
@@ -685,50 +615,94 @@ def analyze():
                 consent
             )
 
-        if has_file:
+        try:
 
-            filename = resume_file.filename
+            if has_file:
 
-            if not filename.lower().endswith(
-                (".pdf", ".docx")
-            ):
+                original_filename = resume_file.filename
 
-                app.logger.warning(
-                    "Unsupported file extension"
+                try:
+
+                    file_data = resume_file.read(
+                        MAX_FILE_SIZE + 1
+                    )
+
+                finally:
+
+                    resume_file.close()
+
+                processed_text = process_uploaded_resume(
+                    original_filename,
+                    file_data
                 )
 
-                return validation_error(
-                    "Only PDF and DOCX files are allowed.",
-                    role,
-                    resume_text,
-                    consent
+                filename = Path(
+                    original_filename.replace("\\", "/")
+                ).name
+
+                source = (
+                    "PDF document"
+                    if filename.lower().endswith(".pdf")
+                    else "DOCX document"
                 )
 
-        else:
+            else:
 
-            filename = "No file uploaded"
+                processed_text = process_pasted_resume(
+                    resume_text
+                )
 
-        app.logger.info(
-            "Resume validation successful"
-        )
+                filename = "No file uploaded"
 
-        results = get_sample_results(
-            role,
-            resume_text,
-            filename
-        )
+                source = "Pasted text"
 
-        return render_template(
-            "results.html",
-            results=results
-        )
+            results = get_processing_results(
+                role,
+                processed_text,
+                filename,
+                source
+            )
+
+            app.logger.info(
+                "Resume processing completed successfully"
+            )
+
+            return render_template(
+                "results.html",
+                results=results
+            )
+
+        except ResumeParserError as error:
+
+            app.logger.warning(
+                "Resume processing rejected: %s",
+                error.code
+            )
+
+            status_code = (
+                413
+                if error.code == "FILE_TOO_LARGE"
+                else 400
+            )
+
+            safe_text = (
+                resume_text
+                if len(resume_text) <= MAX_RESUME_CHARACTERS
+                else ""
+            )
+
+            return validation_error(
+                str(error),
+                role,
+                safe_text,
+                consent,
+                status_code
+            )
 
     return "GET request received successfully!"
 
 
-# ==========================================
-# PROTECTED ROUTE 3: DYNAMIC USER
-# ==========================================
+# EXISTING PRACTICE ROUTES
 
 @app.route("/user/<name>")
 @login_required
@@ -737,10 +711,6 @@ def user(name):
     return f"Welcome, {escape(name)}!"
 
 
-# ==========================================
-# PROTECTED ROUTE 4: ANALYSIS ID
-# ==========================================
-
 @app.route("/history/<int:analysis_id>")
 @login_required
 def view_analysis(analysis_id):
@@ -748,9 +718,7 @@ def view_analysis(analysis_id):
     return f"Viewing Resume Analysis ID: {analysis_id}"
 
 
-# ==========================================
-# PROTECTED ROUTE 5: OVERVIEW
-# ==========================================
+# DASHBOARD ROUTES
 
 @app.route("/overview")
 @login_required
@@ -758,10 +726,6 @@ def overview():
 
     return render_template("overview.html")
 
-
-# ==========================================
-# PROTECTED ROUTE 6: SKILL GAPS
-# ==========================================
 
 @app.route("/skill-gaps")
 @login_required
@@ -776,10 +740,6 @@ def skill_gaps():
     )
 
 
-# ==========================================
-# PROTECTED ROUTE 7: CAREER ROADMAP
-# ==========================================
-
 @app.route("/career-roadmap")
 @login_required
 def career_roadmap():
@@ -792,10 +752,6 @@ def career_roadmap():
         )
     )
 
-
-# ==========================================
-# PROTECTED ROUTE 8: INTERVIEW PREPARATION
-# ==========================================
 
 @app.route("/interview-prep")
 @login_required
@@ -810,10 +766,6 @@ def interview_prep():
     )
 
 
-# ==========================================
-# PROTECTED ROUTE 9: ANALYSIS HISTORY
-# ==========================================
-
 @app.route("/history")
 @login_required
 def history():
@@ -824,10 +776,6 @@ def history():
         description="No previous analyses available."
     )
 
-
-# ==========================================
-# PROTECTED ROUTE 10: SETTINGS
-# ==========================================
 
 @app.route("/settings")
 @login_required
@@ -843,14 +791,14 @@ def settings():
     )
 
 
-# ==========================================
-# ERROR HANDLER: CSRF
-# ==========================================
+# SECURITY ERROR HANDLERS
 
 @app.errorhandler(CSRFError)
 def handle_csrf_error(error):
 
-    app.logger.warning("CSRF validation failed")
+    app.logger.warning(
+        "CSRF validation failed"
+    )
 
     return render_template(
         "security_error.html",
@@ -863,14 +811,12 @@ def handle_csrf_error(error):
     ), 400
 
 
-# ==========================================
-# ERROR HANDLER: 429
-# ==========================================
-
 @app.errorhandler(429)
 def rate_limit_exceeded(error):
 
-    app.logger.warning("Rate limit exceeded")
+    app.logger.warning(
+        "Rate limit exceeded"
+    )
 
     response = error.get_response()
 
@@ -891,19 +837,11 @@ def rate_limit_exceeded(error):
     return response
 
 
-# ==========================================
-# ERROR HANDLER: 404
-# ==========================================
-
 @app.errorhandler(404)
 def page_not_found(error):
 
     return "Error: Page not found.", 404
 
-
-# ==========================================
-# ERROR HANDLER: 405
-# ==========================================
 
 @app.errorhandler(405)
 def method_not_allowed(error):
@@ -917,14 +855,12 @@ def method_not_allowed(error):
     return response
 
 
-# ==========================================
-# ERROR HANDLER: 413
-# ==========================================
-
 @app.errorhandler(413)
 def request_too_large(error):
 
-    app.logger.warning("Request size limit exceeded")
+    app.logger.warning(
+        "Request size limit exceeded"
+    )
 
     if getattr(g, "user", None) is None:
 
@@ -932,7 +868,9 @@ def request_too_large(error):
             "security_error.html",
             error_code=413,
             error_title="Request Too Large",
-            error_message="Request size must not exceed 5 MB."
+            error_message=(
+                "Request size must not exceed 5 MB."
+            )
         ), 413
 
     return render_template(
@@ -941,10 +879,6 @@ def request_too_large(error):
         error="Request size must not exceed 5 MB."
     ), 413
 
-
-# ==========================================
-# ERROR HANDLER: 500
-# ==========================================
 
 @app.errorhandler(500)
 def internal_server_error(error):
@@ -955,9 +889,7 @@ def internal_server_error(error):
     ), 500
 
 
-# ==========================================
-# START FLASK APPLICATION
-# ==========================================
+# START APPLICATION
 
 if __name__ == "__main__":
 

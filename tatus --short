@@ -1,0 +1,1041 @@
+[1mdiff --git a/PROJECT_LOG.md b/PROJECT_LOG.md[m
+[1mindex 2c64a12..9fd8ff5 100644[m
+[1m--- a/PROJECT_LOG.md[m
+[1m+++ b/PROJECT_LOG.md[m
+[36m@@ -8816,3 +8816,1036 @@[m [mDAY 4 OFFICIALLY COMPLETED — 22/22 TOPICS[m
+ [m
+ ---[m
+ [m
+[32m+[m
+[32m+[m[32m---[m
+[32m+[m
+[32m+[m[32m# DAY 5 — Resume Extraction and Document Processing[m
+[32m+[m
+[32m+[m[32m## 1. Daily Information[m
+[32m+[m
+[32m+[m[32m- Date: 31 December 2026[m
+[32m+[m[32m- Project: AI-Powered Resume Analyzer and Career Guidance Website[m
+[32m+[m[32m- Application Name: ResumeAI[m
+[32m+[m[32m- Developer: Sai Karthikeya Kataram[m
+[32m+[m[32m- Learning Approach: 40% Theory and 60% Implementation[m
+[32m+[m[32m- Start Time: 11:29 AM IST[m
+[32m+[m[32m- Status: Implementation, testing and revision completed[m
+[32m+[m[32m- Pending: Documentation verification and GitHub push[m
+[32m+[m
+[32m+[m[32m## 2. Objectives[m
+[32m+[m
+[32m+[m[32m- Understand document processing fundamentals.[m
+[32m+[m[32m- Understand PDF and DOCX file structures.[m
+[32m+[m[32m- Learn Python binary file handling.[m
+[32m+[m[32m- Process uploaded resumes using Flask.[m
+[32m+[m[32m- Extract readable text from PDF documents.[m
+[32m+[m[32m- Extract paragraphs and tables from DOCX documents.[m
+[32m+[m[32m- Process manually pasted resume text.[m
+[32m+[m[32m- Clean and normalize extracted text.[m
+[32m+[m[32m- Validate document formats and internal structures.[m
+[32m+[m[32m- Handle invalid, encrypted and corrupted documents.[m
+[32m+[m[32m- Implement document processing resource limits.[m
+[32m+[m[32m- Integrate the resume parser with Flask.[m
+[32m+[m[32m- Display actual extracted resume content.[m
+[32m+[m[32m- Perform automated and manual testing.[m
+[32m+[m
+[32m+[m[32m## 3. Topics Covered[m
+[32m+[m
+[32m+[m[32m1. Introduction to Document Processing[m
+[32m+[m[32m2. PDF File Structure and Types[m
+[32m+[m[32m3. DOCX File Structure[m
+[32m+[m[32m4. Python File Handling Revision[m
+[32m+[m[32m5. File Upload Processing in Flask[m
+[32m+[m[32m6. Installing and Understanding pypdf[m
+[32m+[m[32m7. Installing and Understanding python-docx[m
+[32m+[m[32m8. PDF Text Extraction[m
+[32m+[m[32m9. DOCX Text Extraction Including Tables[m
+[32m+[m[32m10. Manually Pasted Resume Text Processing[m
+[32m+[m[32m11. Text Cleaning and Normalization[m
+[32m+[m[32m12. File Type and Content Validation[m
+[32m+[m[32m13. Empty, Encrypted, Scanned and Corrupted Document Handling[m
+[32m+[m[32m14. Resume Processing Security and Resource Limits[m
+[32m+[m[32m15. Integrating Extraction with Flask Application[m
+[32m+[m[32m16. Automated Extraction and Regression Testing[m
+[32m+[m[32m17. Complete Day 5 Revision[m
+[32m+[m[32m18. Update PROJECT_LOG.md[m
+[32m+[m[32m19. Git Commit and GitHub Push[m
+[32m+[m
+[32m+[m[32m## 4. Document Processing Fundamentals[m
+[32m+[m
+[32m+[m[32mLearned:[m
+[32m+[m
+[32m+[m[32m- Document processing[m
+[32m+[m[32m- Structured and unstructured information[m
+[32m+[m[32m- Text extraction[m
+[32m+[m[32m- Document validation[m
+[32m+[m[32m- Text preprocessing[m
+[32m+[m[32m- Text normalization[m
+[32m+[m[32m- Document processing pipelines[m
+[32m+[m[32m- Difference between text extraction and AI analysis[m
+[32m+[m[32m- Importance of preparing clean input for LLMs[m
+[32m+[m
+[32m+[m[32mDocument extraction does not necessarily require AI.[m
+[32m+[m
+[32m+[m[32mThe current application uses Python libraries to extract[m
+[32m+[m[32mand preprocess resume content.[m
+[32m+[m
+[32m+[m[32m## 5. PDF File Structure[m
+[32m+[m
+[32m+[m[32mLearned:[m
+[32m+[m
+[32m+[m[32m- Portable Document Format[m
+[32m+[m[32m- PDF header[m
+[32m+[m[32m- PDF body[m
+[32m+[m[32m- Cross-reference information[m
+[32m+[m[32m- PDF trailer[m
+[32m+[m[32m- PDF file signature: %PDF-[m
+[32m+[m[32m- Digital PDFs[m
+[32m+[m[32m- Scanned PDFs[m
+[32m+[m[32m- Image-only PDFs[m
+[32m+[m[32m- Encrypted PDFs[m
+[32m+[m[32m- Optical Character Recognition (OCR)[m
+[32m+[m
+[32m+[m[32mpypdf extracts embedded readable text.[m
+[32m+[m
+[32m+[m[32mImage-only PDFs without a readable text layer require OCR,[m
+[32m+[m[32mwhich is not implemented in the current version.[m
+[32m+[m
+[32m+[m[32m## 6. DOCX File Structure[m
+[32m+[m
+[32m+[m[32mLearned:[m
+[32m+[m
+[32m+[m[32m- DOCX is a ZIP-based Office Open XML format.[m
+[32m+[m[32m- XML stores document structure and content.[m
+[32m+[m[32m- Paragraphs contain textual information.[m
+[32m+[m[32m- Runs represent portions of paragraph content.[m
+[32m+[m[32m- Tables contain rows and cells.[m
+[32m+[m[32m- DOC and DOCX are different file formats.[m
+[32m+[m
+[32m+[m[32mImportant internal DOCX files:[m
+[32m+[m
+[32m+[m[32m- [Content_Types].xml[m
+[32m+[m[32m- _rels/.rels[m
+[32m+[m[32m- word/document.xml[m
+[32m+[m
+[32m+[m[32mDOCX extraction supports body paragraphs and tables.[m
+[32m+[m
+[32m+[m[32mComplex layouts, nested structures, headers, footers and[m
+[32m+[m[32mtext boxes may require additional extraction support.[m
+[32m+[m
+[32m+[m[32m## 7. Python File Handling[m
+[32m+[m
+[32m+[m[32mRevised:[m
+[32m+[m
+[32m+[m[32m- open()[m
+[32m+[m[32m- read()[m
+[32m+[m[32m- write()[m
+[32m+[m[32m- seek()[m
+[32m+[m[32m- tell()[m
+[32m+[m[32m- close()[m
+[32m+[m[32m- Context managers[m
+[32m+[m[32m- Binary mode[m
+[32m+[m[32m- Text mode[m
+[32m+[m[32m- Bytes and strings[m
+[32m+[m[32m- BytesIO[m
+[32m+[m[32m- pathlib[m
+[32m+[m[32m- TemporaryDirectory[m
+[32m+[m[32m- Exception handling[m
+[32m+[m
+[32m+[m[32mCreated:[m
+[32m+[m
+[32m+[m[32mfile_handling_practice.py[m
+[32m+[m
+[32m+[m[32mPractical verification: 12/12 checks passed.[m
+[32m+[m
+[32m+[m[32m## 8. Flask File Upload Processing[m
+[32m+[m
+[32m+[m[32mLearned:[m
+[32m+[m
+[32m+[m[32m- HTTP POST requests[m
+[32m+[m[32m- multipart/form-data[m
+[32m+[m[32m- request.form[m
+[32m+[m[32m- request.files[m
+[32m+[m[32m- Werkzeug FileStorage[m
+[32m+[m[32m- File names and extensions[m
+[32m+[m[32m- MIME types[m
+[32m+[m[32m- File signatures[m
+[32m+[m[32m- Uploaded file streams[m
+[32m+[m[32m- Request size restrictions[m
+[32m+[m[32m- In-memory file processing[m
+[32m+[m
+[32m+[m[32mCreated:[m
+[32m+[m
+[32m+[m[32mfile_upload_practice.py[m
+[32m+[m
+[32m+[m[32mUsed a separate local practice server on port 5001.[m
+[32m+[m
+[32m+[m[32mThe practice server was used for development only.[m
+[32m+[m
+[32m+[m[32mLearned that file extensions and MIME types alone[m
+[32m+[m[32mcannot establish whether a document is valid.[m
+[32m+[m
+[32m+[m[32m## 9. Libraries Installed[m
+[32m+[m
+[32m+[m[32mInstalled:[m
+[32m+[m
+[32m+[m[32m- pypdf[m
+[32m+[m[32m- python-docx[m
+[32m+[m
+[32m+[m[32mAdditional dependencies installed automatically[m
+[32m+[m[32mwere recorded in requirements.txt.[m
+[32m+[m
+[32m+[m[32mpython-docx version observed: 1.2.0[m
+[32m+[m
+[32m+[m[32mInstallation commands:[m
+[32m+[m
+[32m+[m[32m    python -m pip install pypdf[m
+[32m+[m[32m    python -m pip install python-docx[m
+[32m+[m
+[32m+[m[32mDependency verification:[m
+[32m+[m
+[32m+[m[32m    python -m pip check[m
+[32m+[m
+[32m+[m[32mUpdated dependency file:[m
+[32m+[m
+[32m+[m[32m    python -m pip freeze | Set-Content -Encoding ascii requirements.txt[m
+[32m+[m
+[32m+[m[32mCreated:[m
+[32m+[m
+[32m+[m[32m- pypdf_practice.py[m
+[32m+[m[32m- docx_practice.py[m
+[32m+[m
+[32m+[m[32m## 10. PDF Text Extraction[m
+[32m+[m
+[32m+[m[32mImplemented:[m
+[32m+[m
+[32m+[m[32m- Reading PDF documents using PdfReader.[m
+[32m+[m[32m- Processing PDF bytes using BytesIO.[m
+[32m+[m[32m- Iterating through PDF pages.[m
+[32m+[m[32m- Extracting embedded text.[m
+[32m+[m[32m- Combining extracted text from multiple pages.[m
+[32m+[m[32m- Detecting encrypted PDFs.[m
+[32m+[m[32m- Rejecting empty and unreadable PDFs.[m
+[32m+[m[32m- Handling invalid PDF documents.[m
+[32m+[m
+[32m+[m[32mCreated:[m
+[32m+[m
+[32m+[m[32mpdf_extraction_practice.py[m
+[32m+[m
+[32m+[m[32mPractice tests: 5/5 passed.[m
+[32m+[m
+[32m+[m[32m## 11. DOCX Text Extraction[m
+[32m+[m
+[32m+[m[32mImplemented:[m
+[32m+[m
+[32m+[m[32m- Reading DOCX files using Document.[m
+[32m+[m[32m- Extracting paragraphs.[m
+[32m+[m[32m- Extracting table rows and cells.[m
+[32m+[m[32m- Preserving body paragraph and table order.[m
+[32m+[m[32m- Skipping empty content.[m
+[32m+[m[32m- Handling invalid DOCX files.[m
+[32m+[m[32m- Rejecting ordinary ZIP files disguised as DOCX.[m
+[32m+[m
+[32m+[m[32mUsed:[m
+[32m+[m
+[32m+[m[32m- Document[m
+[32m+[m[32m- Paragraph[m
+[32m+[m[32m- Table[m
+[32m+[m[32m- iter_inner_content()[m
+[32m+[m
+[32m+[m[32mTable cells are represented using pipe separators.[m
+[32m+[m
+[32m+[m[32mExample:[m
+[32m+[m
+[32m+[m[32m    Skill | Level[m
+[32m+[m[32m    Python | Beginner[m
+[32m+[m[32m    SQL | Beginner[m
+[32m+[m
+[32m+[m[32mCreated:[m
+[32m+[m
+[32m+[m[32mdocx_extraction_practice.py[m
+[32m+[m
+[32m+[m[32mPractice tests: 7/7 passed.[m
+[32m+[m
+[32m+[m[32m## 12. Manually Pasted Resume Text[m
+[32m+[m
+[32m+[m[32mImplemented:[m
+[32m+[m
+[32m+[m[32m- String input validation.[m
+[32m+[m[32m- Empty text rejection.[m
+[32m+[m[32m- Whitespace-only text rejection.[m
+[32m+[m[32m- Removal of surrounding whitespace.[m
+[32m+[m[32m- Preservation of meaningful internal content.[m
+[32m+[m[32m- Unicode text support.[m
+[32m+[m[32m- Invalid input type handling.[m
+[32m+[m
+[32m+[m[32mCreated:[m
+[32m+[m
+[32m+[m[32mpasted_text_practice.py[m
+[32m+[m
+[32m+[m[32mPractice tests: 10/10 passed.[m
+[32m+[m
+[32m+[m[32m## 13. Text Cleaning and Normalization[m
+[32m+[m
+[32m+[m[32mImplemented:[m
+[32m+[m
+[32m+[m[32m- Unicode NFC normalization.[m
+[32m+[m[32m- Windows line-ending normalization.[m
+[32m+[m[32m- Carriage-return normalization.[m
+[32m+[m[32m- Non-breaking space conversion.[m
+[32m+[m[32m- Removal of selected invisible characters.[m
+[32m+[m[32m- Removal of unwanted control characters.[m
+[32m+[m[32m- Repeated whitespace reduction.[m
+[32m+[m[32m- Excessive blank-line reduction.[m
+[32m+[m[32m- Leading and trailing whitespace removal.[m
+[32m+[m[32m- Empty cleaned-text detection.[m
+[32m+[m
+[32m+[m[32mPreserved:[m
+[32m+[m
+[32m+[m[32m- Technical skill names[m
+[32m+[m[32m- Programming language symbols[m
+[32m+[m[32m- Email addresses[m
+[32m+[m[32m- URLs[m
+[32m+[m[32m- Numbers[m
+[32m+[m[32m- Meaningful punctuation[m
+[32m+[m[32m- Multilingual content[m
+[32m+[m
+[32m+[m[32mExamples of preserved skills:[m
+[32m+[m
+[32m+[m[32m- C++[m
+[32m+[m[32m- C#[m
+[32m+[m[32m- .NET[m
+[32m+[m[32m- Node.js[m
+[32m+[m[32m- Python[m
+[32m+[m
+[32m+[m[32mCreated:[m
+[32m+[m
+[32m+[m[32mtext_cleaning_practice.py[m
+[32m+[m
+[32m+[m[32mPractice tests: 21/21 passed.[m
+[32m+[m
+[32m+[m[32m## 14. File Type and Content Validation[m
+[32m+[m
+[32m+[m[32mImplemented:[m
+[32m+[m
+[32m+[m[32m- Filename validation.[m
+[32m+[m[32m- Case-insensitive extension validation.[m
+[32m+[m[32m- PDF signature validation.[m
+[32m+[m[32m- DOCX ZIP signature validation.[m
+[32m+[m[32m- Required DOCX archive entry validation.[m
+[32m+[m[32m- File content validation.[m
+[32m+[m[32m- Corrupted archive handling.[m
+[32m+[m[32m- Unsupported file format rejection.[m
+[32m+[m[32m- Empty file rejection.[m
+[32m+[m[32m- Mismatched document type rejection.[m
+[32m+[m
+[32m+[m[32mAllowed formats:[m
+[32m+[m
+[32m+[m[32m- .pdf[m
+[32m+[m[32m- .docx[m
+[32m+[m
+[32m+[m[32mCreated:[m
+[32m+[m
+[32m+[m[32mfile_validation_practice.py[m
+[32m+[m
+[32m+[m[32mPractice tests: 19/19 passed.[m
+[32m+[m
+[32m+[m[32m## 15. Document Error Handling[m
+[32m+[m
+[32m+[m[32mCreated custom exception:[m
+[32m+[m
+[32m+[m[32mResumeParserError[m
+[32m+[m
+[32m+[m[32mImplemented structured error messages and error codes.[m
+[32m+[m
+[32m+[m[32mSupported error codes include:[m
+[32m+[m
+[32m+[m[32m- PROCESSING_ERROR[m
+[32m+[m[32m- INVALID_INPUT[m
+[32m+[m[32m- INVALID_FILENAME[m
+[32m+[m[32m- UNSUPPORTED_FORMAT[m
+[32m+[m[32m- EMPTY_FILE[m
+[32m+[m[32m- EMPTY_TEXT[m
+[32m+[m[32m- INVALID_SIGNATURE[m
+[32m+[m[32m- INVALID_STRUCTURE[m
+[32m+[m[32m- CORRUPTED_DOCUMENT[m
+[32m+[m[32m- ENCRYPTED_DOCUMENT[m
+[32m+[m[32m- NO_READABLE_TEXT[m
+[32m+[m[32m- FILE_TOO_LARGE[m
+[32m+[m[32m- TOO_MANY_PAGES[m
+[32m+[m[32m- TEXT_TOO_LONG[m
+[32m+[m[32m- TOO_MANY_ARCHIVE_ENTRIES[m
+[32m+[m[32m- ARCHIVE_ENTRY_TOO_LARGE[m
+[32m+[m[32m- ARCHIVE_TOO_LARGE[m
+[32m+[m
+[32m+[m[32mHandled:[m
+[32m+[m
+[32m+[m[32m- Empty PDF documents[m
+[32m+[m[32m- Empty DOCX documents[m
+[32m+[m[32m- Blank documents[m
+[32m+[m[32m- Zero-page PDFs[m
+[32m+[m[32m- Image-only PDFs[m
+[32m+[m[32m- Encrypted PDFs[m
+[32m+[m[32m- Invalid PDF signatures[m
+[32m+[m[32m- Corrupted DOCX archives[m
+[32m+[m[32m- Invalid DOCX XML[m
+[32m+[m[32m- Legacy or potentially encrypted Word files[m
+[32m+[m[32m- Unsupported extensions[m
+[32m+[m
+[32m+[m[32mCreated:[m
+[32m+[m
+[32m+[m[32mdocument_error_practice.py[m
+[32m+[m
+[32m+[m[32mPractice tests: 24/24 passed.[m
+[32m+[m
+[32m+[m[32m## 16. Resume Processing Security[m
+[32m+[m
+[32m+[m[32mImplemented resource limits:[m
+[32m+[m
+[32m+[m[32m| Security Control | Limit |[m
+[32m+[m[32m|------------------|-------|[m
+[32m+[m[32m| Total HTTP request size | 5 MiB |[m
+[32m+[m[32m| Individual resume file size | 5 MiB |[m
+[32m+[m[32m| Maximum PDF pages | 20 |[m
+[32m+[m[32m| Maximum resume characters | 50,000 |[m
+[32m+[m[32m| Maximum target role characters | 100 |[m
+[32m+[m[32m| Declared expanded DOCX size | 25 MiB |[m
+[32m+[m[32m| Maximum DOCX archive entries | 500 |[m
+[32m+[m[32m| Maximum declared individual DOCX entry size | 10 MiB |[m
+[32m+[m[32m| Resume processing rate limit | 10 requests/minute/account |[m
+[32m+[m
+[32m+[m[32mAdditional protections:[m
+[32m+[m
+[32m+[m[32m- Authentication required.[m
+[32m+[m[32m- CSRF protection retained.[m
+[32m+[m[32m- Invalid file signatures rejected.[m
+[32m+[m[32m- Encrypted documents rejected.[m
+[32m+[m[32m- Duplicate DOCX archive entries rejected.[m
+[32m+[m[32m- Unsupported document types rejected.[m
+[32m+[m[32m- HTML escaping retained.[m
+[32m+[m[32m- Security headers retained.[m
+[32m+[m[32m- Sensitive resume content excluded from application logs.[m
+[32m+[m[32m- Resume content not permanently stored by this feature.[m
+[32m+[m
+[32m+[m[32mDOCX archive limits inspect declared ZIP metadata.[m
+[32m+[m
+[32m+[m[32mThese controls reduce processing risks but do not provide[m
+[32m+[m[32mcomplete protection against malicious documents.[m
+[32m+[m
+[32m+[m[32mCreated:[m
+[32m+[m
+[32m+[m[32mprocessing_security_practice.py[m
+[32m+[m
+[32m+[m[32mPractice tests: 22/22 passed.[m
+[32m+[m
+[32m+[m[32m## 17. Resume Parser Module[m
+[32m+[m
+[32m+[m[32mCreated:[m
+[32m+[m
+[32m+[m[32mresume_parser.py[m
+[32m+[m
+[32m+[m[32mPurpose:[m
+[32m+[m
+[32m+[m[32mSeparate document processing logic from Flask routes.[m
+[32m+[m
+[32m+[m[32mImplemented functions:[m
+[32m+[m
+[32m+[m[32m- validate_file_size()[m
+[32m+[m[32m- validate_text_length()[m
+[32m+[m[32m- validate_docx_archive()[m
+[32m+[m[32m- validate_resume_file()[m
+[32m+[m[32m- extract_pdf_text()[m
+[32m+[m[32m- extract_docx_text()[m
+[32m+[m[32m- process_pasted_text()[m
+[32m+[m[32m- clean_resume_text()[m
+[32m+[m[32m- process_uploaded_resume()[m
+[32m+[m[32m- process_pasted_resume()[m
+[32m+[m
+[32m+[m[32mImplemented custom exception:[m
+[32m+[m
+[32m+[m[32m- ResumeParserError[m
+[32m+[m
+[32m+[m[32mBenefits:[m
+[32m+[m
+[32m+[m[32m- Separation of concerns[m
+[32m+[m[32m- Code reusability[m
+[32m+[m[32m- Easier maintenance[m
+[32m+[m[32m- Independent testing[m
+[32m+[m[32m- Consistent error handling[m
+[32m+[m[32m- Improved application organization[m
+[32m+[m
+[32m+[m[32m## 18. Flask Integration[m
+[32m+[m
+[32m+[m[32mUpdated:[m
+[32m+[m
+[32m+[m[32mapp.py[m
+[32m+[m
+[32m+[m[32mIntegrated resume processing with the /analyze route.[m
+[32m+[m
+[32m+[m[32mThe application now accepts:[m
+[32m+[m
+[32m+[m[32m1. PDF resume upload[m
+[32m+[m[32m2. DOCX resume upload[m
+[32m+[m[32m3. Manually pasted resume text[m
+[32m+[m
+[32m+[m[32mImplemented:[m
+[32m+[m
+[32m+[m[32m- Target role validation.[m
+[32m+[m[32m- Consent validation.[m
+[32m+[m[32m- Resume input validation.[m
+[32m+[m[32m- Duplicate input rejection.[m
+[32m+[m[32m- Bounded uploaded file reading.[m
+[32m+[m[32m- Resume parser integration.[m
+[32m+[m[32m- Structured parser error handling.[m
+[32m+[m[32m- User-friendly validation messages.[m
+[32m+[m[32m- Safe filename display.[m
+[32m+[m[32m- Actual resume processing statistics.[m
+[32m+[m[32m- Resume submission rate limiting.[m
+[32m+[m[32m- Generic processing logs without resume content.[m
+[32m+[m
+[32m+[m[32mExisting authentication and protected routes were retained.[m
+[32m+[m
+[32m+[m[32m## 19. Frontend Integration[m
+[32m+[m
+[32m+[m[32mUpdated:[m
+[32m+[m
+[32m+[m[32m- templates/index.html[m
+[32m+[m[32m- templates/results.html[m
+[32m+[m[32m- static/css/style.css[m
+[32m+[m
+[32m+[m[32mImplemented:[m
+[32m+[m
+[32m+[m[32m- Document processing mode indicator.[m
+[32m+[m[32m- Resume upload interface.[m
+[32m+[m[32m- Manual resume text input.[m
+[32m+[m[32m- Target role input.[m
+[32m+[m[32m- Consent checkbox.[m
+[32m+[m[32m- Resume privacy notice.[m
+[32m+[m[32m- Processing success message.[m
+[32m+[m[32m- Extracted resume text display.[m
+[32m+[m[32m- Actual character count.[m
+[32m+[m[32m- Actual word count.[m
+[32m+[m[32m- Actual non-empty line count.[m
+[32m+[m[32m- Submission details.[m
+[32m+[m[32m- Responsive processing results.[m
+[32m+[m[32m- Process Another Resume button.[m
+[32m+[m[32m- Back to Overview button.[m
+[32m+[m
+[32m+[m[32mRemoved outdated demo analysis results.[m
+[32m+[m
+[32m+[m[32mThe interface explicitly states that AI analysis[m
+[32m+[m[32mhas not yet been performed.[m
+[32m+[m
+[32m+[m[32m## 20. Resume Processing Pipeline[m
+[32m+[m
+[32m+[m[32mUser Authentication[m
+[32m+[m[32m        |[m
+[32m+[m[32m        v[m
+[32m+[m[32mResume Input + Target Role + Consent[m
+[32m+[m[32m        |[m
+[32m+[m[32m        v[m
+[32m+[m[32mFlask Request Validation[m
+[32m+[m[32m        |[m
+[32m+[m[32m        v[m
+[32m+[m[32mPDF / DOCX / Pasted Text[m
+[32m+[m[32m        |[m
+[32m+[m[32m        v[m
+[32m+[m[32mFile and Resource Validation[m
+[32m+[m[32m        |[m
+[32m+[m[32m        v[m
+[32m+[m[32mText Extraction[m
+[32m+[m[32m        |[m
+[32m+[m[32m        v[m
+[32m+[m[32mText Cleaning and Normalization[m
+[32m+[m[32m        |[m
+[32m+[m[32m        v[m
+[32m+[m[32mProcessing Statistics[m
+[32m+[m[32m        |[m
+[32m+[m[32m        v[m
+[32m+[m[32mResume Processing Results[m
+[32m+[m
+[32m+[m[32mFuture extension:[m
+[32m+[m
+[32m+[m[32mCleaned Resume Text[m
+[32m+[m[32m        |[m
+[32m+[m[32m        v[m
+[32m+[m[32mLLM API Integration[m
+[32m+[m[32m        |[m
+[32m+[m[32m        v[m
+[32m+[m[32mStructured AI Analysis[m
+[32m+[m[32m        |[m
+[32m+[m[32m        v[m
+[32m+[m[32mCareer Guidance and Recommendations[m
+[32m+[m
+[32m+[m[32m## 21. Synthetic Integration Documents[m
+[32m+[m
+[32m+[m[32mCreated:[m
+[32m+[m
+[32m+[m[32mintegration_practice.py[m
+[32m+[m
+[32m+[m[32mGenerated synthetic test documents inside:[m
+[32m+[m
+[32m+[m[32mprivate_resumes/[m
+[32m+[m
+[32m+[m[32mTest documents include:[m
+[32m+[m
+[32m+[m[32m- sample_resume.pdf[m
+[32m+[m[32m- sample_resume.docx[m
+[32m+[m[32m- blank_resume.pdf[m
+[32m+[m[32m- blank_resume.docx[m
+[32m+[m[32m- encrypted_resume.pdf[m
+[32m+[m[32m- image_only_resume.pdf[m
+[32m+[m[32m- corrupted_resume.pdf[m
+[32m+[m[32m- corrupted_resume.docx[m
+[32m+[m[32m- fake_resume.pdf[m
+[32m+[m[32m- empty_resume.pdf[m
+[32m+[m[32m- too_many_pages.pdf[m
+[32m+[m[32m- unsupported_resume.txt[m
+[32m+[m
+[32m+[m[32mThe private_resumes directory is excluded from Git.[m
+[32m+[m
+[32m+[m[32mReal personal resumes must not be committed to GitHub.[m
+[32m+[m
+[32m+[m[32m## 22. Manual Integration Testing[m
+[32m+[m
+[32m+[m[32mVerified:[m
+[32m+[m
+[32m+[m[32m- Valid PDF processing.[m
+[32m+[m[32m- Valid DOCX processing.[m
+[32m+[m[32m- Valid pasted text processing.[m
+[32m+[m[32m- Blank document rejection.[m
+[32m+[m[32m- Encrypted document rejection.[m
+[32m+[m[32m- Image-only PDF rejection.[m
+[32m+[m[32m- Corrupted document rejection.[m
+[32m+[m[32m- Invalid file signature rejection.[m
+[32m+[m[32m- Unsupported file rejection.[m
+[32m+[m[32m- Empty file rejection.[m
+[32m+[m[32m- PDF page limit.[m
+[32m+[m[32m- Missing target role.[m
+[32m+[m[32m- Missing consent.[m
+[32m+[m[32m- Missing resume input.[m
+[32m+[m[32m- Duplicate resume input.[m
+[32m+[m[32m- Text normalization.[m
+[32m+[m[32m- HTML escaping.[m
+[32m+[m[32m- Responsive results.[m
+[32m+[m[32m- Protected routes.[m
+[32m+[m[32m- Logout functionality.[m
+[32m+[m[32m- Resume submission rate limiting.[m
+[32m+[m
+[32m+[m[32mManual integration tests: 23/23 passed.[m
+[32m+[m
+[32m+[m[32mResult confirmed by developer.[m
+[32m+[m
+[32m+[m[32m## 23. Automated Testing[m
+[32m+[m
+[32m+[m[32mUpdated:[m
+[32m+[m
+[32m+[m[32mtests/test_app.py[m
+[32m+[m
+[32m+[m[32mCreated:[m
+[32m+[m
+[32m+[m[32mtests/test_resume_parser.py[m
+[32m+[m
+[32m+[m[32mRetained:[m
+[32m+[m
+[32m+[m[32mtests/test_auth.py[m
+[32m+[m
+[32m+[m[32mImplemented automated coverage for:[m
+[32m+[m
+[32m+[m[32m- PDF extraction[m
+[32m+[m[32m- DOCX extraction[m
+[32m+[m[32m- DOCX tables[m
+[32m+[m[32m- Text normalization[m
+[32m+[m[32m- Unicode handling[m
+[32m+[m[32m- Document validation[m
+[32m+[m[32m- Invalid document handling[m
+[32m+[m[32m- Resource limits[m
+[32m+[m[32m- Flask integration[m
+[32m+[m[32m- Authentication[m
+[32m+[m[32m- Protected routes[m
+[32m+[m[32m- HTML escaping[m
+[32m+[m[32m- Security headers[m
+[32m+[m[32m- Rate limiting[m
+[32m+[m[32m- Account-based rate-limit isolation[m
+[32m+[m[32m- Processing statistics[m
+[32m+[m[32m- AI analysis pending notice[m
+[32m+[m
+[32m+[m[32mUsed synthetic documents rather than real resumes.[m
+[32m+[m
+[32m+[m[32mUsed isolated SQLite testing mode to avoid modifying[m
+[32m+[m[32mproduction TiDB user records.[m
+[32m+[m
+[32m+[m[32m## 24. Testing Problems and Solutions[m
+[32m+[m
+[32m+[m[32m### Problem 1: Outdated Results Assertions[m
+[32m+[m
+[32m+[m[32mOld tests expected:[m
+[32m+[m
+[32m+[m[32m- Resume Analysis Results[m
+[32m+[m[32m- Identified Skills[m
+[32m+[m[32m- Missing Skills[m
+[32m+[m[32m- Demo Results[m
+[32m+[m
+[32m+[m[32mSolution:[m
+[32m+[m
+[32m+[m[32mUpdated assertions to match actual document processing[m
+[32m+[m[32mresults and pending AI analysis features.[m
+[32m+[m
+[32m+[m[32m### Problem 2: Invalid PDF and DOCX Test Files[m
+[32m+[m
+[32m+[m[32mOld tests submitted arbitrary bytes as document files.[m
+[32m+[m
+[32m+[m[32mThe new parser correctly rejected these files.[m
+[32m+[m
+[32m+[m[32mSolution:[m
+[32m+[m
+[32m+[m[32mReplaced fake successful-upload fixtures with genuine[m
+[32m+[m[32msynthetic PDF and DOCX documents.[m
+[32m+[m
+[32m+[m[32m### Problem 3: HTTP 429 During Automated Tests[m
+[32m+[m
+[32m+[m[32mIndependent tests shared rate-limit counters.[m
+[32m+[m
+[32m+[m[32mSolution:[m
+[32m+[m
+[32m+[m[32mReset rate-limit counters using setUp() and tearDown().[m
+[32m+[m
+[32m+[m[32mRetained dedicated tests for actual rate-limit enforcement.[m
+[32m+[m
+[32m+[m[32m### Problem 4: Simulated Internal Server Error[m
+[32m+[m
+[32m+[m[32mThe test suite intentionally generated a RuntimeError.[m
+[32m+[m
+[32m+[m[32mThis was expected behavior used to verify HTTP 500 handling.[m
+[32m+[m
+[32m+[m[32mNo correction was required for the simulated error.[m
+[32m+[m
+[32m+[m[32m### Problem 5: Temporary File ResourceWarning[m
+[32m+[m
+[32m+[m[32mAn earlier oversized multipart request test produced[m
+[32m+[m[32man unclosed temporary file warning.[m
+[32m+[m
+[32m+[m[32mThe oversized request test was revised to avoid[m
+[32m+[m[32munnecessary multipart temporary files.[m
+[32m+[m
+[32m+[m[32mResourceWarning diagnostics were executed and reviewed.[m
+[32m+[m
+[32m+[m[32mThe original multipart resource leak has not been[m
+[32m+[m[32mindependently confirmed as resolved.[m
+[32m+[m
+[32m+[m[32mFurther investigation remains pending if the warning recurs.[m
+[32m+[m
+[32m+[m[32m## 25. Automated Test Results[m
+[32m+[m
+[32m+[m[32mInitial application regression test:[m
+[32m+[m
+[32m+[m[32m- Test methods executed: 50[m
+[32m+[m[32m- Passed test methods: 41[m
+[32m+[m[32m- Failed test methods: 9[m
+[32m+[m[32m- Recorded assertion failures: 11[m
+[32m+[m
+[32m+[m[32mAfter updating the test suite:[m
+[32m+[m
+[32m+[m[32m- Application integration tests: Passed[m
+[32m+[m[32m- Resume parser unit tests: Passed[m
+[32m+[m[32m- Authentication tests: Passed[m
+[32m+[m[32m- Complete combined test suite: Passed[m
+[32m+[m[32m- Python compilation: Passed[m
+[32m+[m[32m- Dependency compatibility: Passed[m
+[32m+[m
+[32m+[m[32mThe developer confirmed successful execution of the[m
+[32m+[m[32mcomplete automated test suite.[m
+[32m+[m
+[32m+[m[32mExact final automated test count was not supplied.[m
+[32m+[m
+[32m+[m[32m## 26. Practice Test Results[m
+[32m+[m
+[32m+[m[32m| Practice Program | Result |[m
+[32m+[m[32m|------------------|--------|[m
+[32m+[m[32m| PDF Extraction | 5/5 |[m
+[32m+[m[32m| DOCX Extraction | 7/7 |[m
+[32m+[m[32m| Pasted Resume Processing | 10/10 |[m
+[32m+[m[32m| Text Cleaning | 21/21 |[m
+[32m+[m[32m| File Validation | 19/19 |[m
+[32m+[m[32m| Document Error Handling | 24/24 |[m
+[32m+[m[32m| Processing Security | 22/22 |[m
+[32m+[m[32m| Total | 108/108 |[m
+[32m+[m
+[32m+[m[32mAll practice tests passed.[m
+[32m+[m
+[32m+[m[32mAdditional earlier file handling and installation[m
+[32m+[m[32mverification checks were completed separately.[m
+[32m+[m
+[32m+[m[32m## 27. Final Website Verification[m
+[32m+[m
+[32m+[m[32mVerified:[m
+[32m+[m
+[32m+[m[32m1. Existing test account login.[m
+[32m+[m[32m2. Successful PDF resume processing.[m
+[32m+[m[32m3. Successful DOCX resume processing.[m
+[32m+[m[32m4. Successful pasted resume processing.[m
+[32m+[m[32m5. Actual processing statistics.[m
+[32m+[m[32m6. Fake PDF rejection.[m
+[32m+[m[32m7. AI analysis pending notice.[m
+[32m+[m[32m8. Successful logout.[m
+[32m+[m
+[32m+[m[32mFinal website checks: 8/8 passed.[m
+[32m+[m
+[32m+[m[32m## 28. Theory Quiz Performance[m
+[32m+[m
+[32m+[m[32m| Topic | Score |[m
+[32m+[m[32m|-------|-------|[m
+[32m+[m[32m| Introduction to Document Processing | 9/10 |[m
+[32m+[m[32m| PDF File Structure | 10/10 |[m
+[32m+[m[32m| DOCX File Structure | 10/10 |[m
+[32m+[m[32m| Python File Handling | 10/10 |[m
+[32m+[m[32m| Flask File Upload Processing | 10/10 |[m
+[32m+[m[32m| Total | 49/50 |[m
+[32m+[m
+[32m+[m[32mDay 5 Theory Accuracy: 98.00%[m
+[32m+[m
+[32m+[m[32mImplementation topics were verified through practical[m
+[32m+[m[32mtasks rather than additional quizzes.[m
+[32m+[m
+[32m+[m[32m## 29. Overall Learning Performance[m
+[32m+[m
+[32m+[m[32m| Day | Score | Accuracy |[m
+[32m+[m[32m|-----|-------|----------|[m
+[32m+[m[32m| Day 1 | 69/75 | 92.00% |[m
+[32m+[m[32m| Day 2 | 78/86 | 90.70% |[m
+[32m+[m[32m| Day 3 | 115/117 | 98.29% |[m
+[32m+[m[32m| Day 4 | 100/103 | 97.09% |[m
+[32m+[m[32m| Day 5 | 49/50 | 98.00% |[m
+[32m+[m[32m| Total | 411/431 | 95.36% |[m
+[32m+[m
+[32m+[m[32mScores represent recorded theory assessments.[m
+[32m+[m
+[32m+[m[32mPractical testing results are tracked separately.[m
+[32m+[m
+[32m+[m[32m## 30. Files Created[m
+[32m+[m
+[32m+[m[32m- resume_parser.py[m
+[32m+[m[32m- file_handling_practice.py[m
+[32m+[m[32m- file_upload_practice.py[m
+[32m+[m[32m- pypdf_practice.py[m
+[32m+[m[32m- docx_practice.py[m
+[32m+[m[32m- pdf_extraction_practice.py[m
+[32m+[m[32m- docx_extraction_practice.py[m
+[32m+[m[32m- pasted_text_practice.py[m
+[32m+[m[32m- text_cleaning_practice.py[m
+[32m+[m[32m- file_validation_practice.py[m
+[32m+[m[32m- document_error_practice.py[m
+[32m+[m[32m- processing_security_practice.py[m
+[32m+[m[32m- integration_practice.py[m
+[32m+[m[32m- tests/test_resume_parser.py[m
+[32m+[m
+[32m+[m[32m## 31. Files Updated[m
+[32m+[m
+[32m+[m[32m- app.py[m
+[32m+[m[32m- requirements.txt[m
+[32m+[m[32m- templates/index.html[m
+[32m+[m[32m- templates/results.html[m
+[32m+[m[32m- static/css/style.css[m
+[32m+[m[32m- tests/test_app.py[m
+[32m+[m[32m- PROJECT_LOG.md[m
+[32m+[m
+[32m+[m[32mExisting authentication, database and security modules[m
+[32m+[m[32mwere retained.[m
+[32m+[m
+[32m+[m[32m## 32. Important Commands[m
+[32m+[m
+[32m+[m[32mActivate virtual environment:[m
+[32m+[m
+[32m+[m[32m    .\.venv\Scripts\Activate.ps1[m
+[32m+[m
+[32m+[m[32mVerify dependencies:[m
+[32m+[m
+[32m+[m[32m    python -m pip check[m
+[32m+[m
+[32m+[m[32mGenerate synthetic integration documents:[m
+[32m+[m
+[32m+[m[32m    python integration_practice.py[m
+[32m+[m
+[32m+[m[32mVerify TiDB connection:[m
+[32m+[m
+[32m+[m[32m    python database.py[m
+[32m+[m
+[32m+[m[32mEnable isolated testing mode:[m
+[32m+[m
+[32m+[m[32m    $env:RESUMEAI_TESTING = "1"[m
+[32m+[m
+[32m+[m[32mRun automated tests:[m
+[32m+[m
+[32m+[m[32m    python -m unittest discover -s tests -v[m
+[32m+[m
+[32m+[m[32mDisable isolated testing mode:[m
+[32m+[m
+[32m+[m[32m    Remove-Item Env:RESUMEAI_TESTING[m
+[32m+[m
+[32m+[m[32mRun the application:[m
+[32m+[m
+[32m+[m[32m    python app.py[m
+[32m+[m
+[32m+[m[32mApplication URL:[m
+[32m+[m
+[32m+[m[32m    http://127.0.0.1:5000[m
+[32m+[m
+[32m+[m[32m## 33. Interview Preparation[m
+[32m+[m
+[32m+[m[32mQ1. How does ResumeAI extract PDF text?[m
+[32m+[m
+[32m+[m[32mUsing pypdf to extract embedded text from PDF pages.[m
+[32m+[m
+[32m+[m[32mQ2. How does ResumeAI process DOCX documents?[m
+[32m+[m
+[32m+[m[32mUsing python-docx to extract body paragraphs and tables.[m
+[32m+[m
+[32m+[m[32mQ3. Why use BytesIO?[m
+[32m+[m
+[32m+[m[32mTo process binary data using an in-memory file-like object.[m
+[32m+[m
+[32m+[m[32mQ4. Why is OCR required for scanned PDFs?[m
+[32m+[m
+[32m+[m[32mImage-only documents do not contain directly extractable[m
+[32m+[m[32mtext unless a readable text layer is available.[m
+[32m+[m
+[32m+[m[32mQ5. Why validate file signatures?[m
+[32m+[m
+[32m+[m[32mExtensions can be renamed and do not prove file identity.[m
+[32m+[m
+[32m+[m[32mQ6. Why clean extracted resume text?[m
+[32m+[m
+[32m+[m[32mTo create consistent input while preserving meaningful[m
+[32m+[m[32mresume information.[m
+[32m+[m
+[32m+[m[32mQ7. Why separate the resume parser from Flask?[m
+[32m+[m
+[32m+[m[32mFor maintainability, reusability and independent testing.[m
+[32m+[m
+[32m+[m[32mQ8. What is a custom exception?[m
+[32m+[m
+[32m+[m[32mAn application-defined exception used to represent[m
+[32m+[m[32mspecific processing errors.[m
+[32m+[m
+[32m+[m[32mQ9. What is regression testing?[m
+[32m+[m
+[32m+[m[32mChecking that new changes do not break existing features.[m
+[32m+[m
+[32m+[m[32mQ10. What is test isolation?[m
+[32m+[m
+[32m+[m[32mPreventing one test from affecting another test.[m
+[32m+[m
+[32m+[m[32mQ11. How does ResumeAI protect uploaded documents?[m
+[32m+[m
+[32m+[m[32mUsing authentication, consent, format validation,[m
+[32m+[m[32mresource limits and restricted request processing.[m
+[32m+[m
+[32m+[m[32mQ12. Does ResumeAI currently perform AI analysis?[m
+[32m+[m
+[32m+[m[32mNo. Document extraction and preprocessing are implemented.[m
+[32m+[m[32mLLM integration is scheduled for the next development phase.[m
+[32m+[m
+[32m+[m[32m## 34. Current Limitations[m
+[32m+[m
+[32m+[m[32m- OCR is not implemented.[m
+[32m+[m[32m- AI analysis is not implemented.[m
+[32m+[m[32m- Actual resume match scoring is not implemented.[m
+[32m+[m[32m- Skill gap recommendations are not implemented.[m
+[32m+[m[32m- Career roadmap generation is not implemented.[m
+[32m+[m[32m- Interview question generation is not implemented.[m
+[32m+[m[32m- Permanent resume analysis history is not implemented.[m
+[32m+[m[32m- Complex document layouts may not extract perfectly.[m
+[32m+[m[32m- DOCX archive checks rely partly on declared metadata.[m
+[32m+[m[32m- Hard document processing timeouts are not implemented.[m
+[32m+[m[32m- Production-grade malware scanning is not implemented.[m
+[32m+[m[32m- Isolated document processing workers are not implemented.[m
+[32m+[m[32m- Rate-limit storage is currently in memory.[m
+[32m+[m[32m- Production HTTPS configuration remains pending.[m
+[32m+[m[32m- Original multipart ResourceWarning resolution is unverified.[m
+[32m+[m[32m- Automated SQLite tests do not replace TiDB integration tests.[m
+[32m+[m
+[32m+[m[32m## 35. Day 5 Achievements[m
+[32m+[m
+[32m+[m[32m- Learned document processing fundamentals.[m
+[32m+[m[32m- Learned PDF and DOCX internal structures.[m
+[32m+[m[32m- Implemented PDF text extraction.[m
+[32m+[m[32m- Implemented DOCX paragraph and table extraction.[m
+[32m+[m[32m- Implemented pasted resume processing.[m
+[32m+[m[32m- Built a reusable resume parser.[m
+[32m+[m[32m- Implemented text cleaning and normalization.[m
+[32m+[m[32m- Implemented document validation.[m
+[32m+[m[32m- Implemented structured error handling.[m
+[32m+[m[32m- Implemented processing resource limits.[m
+[32m+[m[32m- Integrated resume processing with Flask.[m
+[32m+[m[32m- Replaced demo results with actual extracted content.[m
+[32m+[m[32m- Preserved authentication and security functionality.[m
+[32m+[m[32m- Completed 108 parser practice tests.[m
+[32m+[m[32m- Completed 23 manual integration tests.[m
+[32m+[m[32m- Passed the updated automated test suite.[m
+[32m+[m[32m- Completed 8 final website verification checks.[m
+[32m+[m[32m- Completed Day 5 revision.[m
+[32m+[m[32m- Achieved 98.00% theory accuracy.[m
+[32m+[m
+[32m+[m[32m## 36. GitHub Status[m
+[32m+[m
+[32m+[m[32mRepository:[m
+[32m+[m
+[32m+[m[32mhttps://github.com/SaiKarthikeya-Kataram/AI-Resume-Analyzer[m
+[32m+[m
+[32m+[m[32mBranch: main[m
+[32m+[m
+[32m+[m[32mPlanned commit message:[m
+[32m+[m
+[32m+[m[32mComplete Day 5 resume extraction processing and automated tests[m
+[32m+[m
+[32m+[m[32mCommit status: Pending Topic 19[m
+[32m+[m
+[32m+[m[32mGitHub push status: Pending Topic 19[m
+[32m+[m
+[32m+[m[32mFinal working tree verification: Pending Topic 19[m
+[32m+[m
+[32m+[m[32m## 37. Next Day Plan[m
+[32m+[m
+[32m+[m[32mDAY 6 — LLM API Integration[m
+[32m+[m
+[32m+[m[32mPlanned topics:[m
+[32m+[m
+[32m+[m[32m- Introduction to Artificial Intelligence APIs[m
+[32m+[m[32m- Large Language Models[m
+[32m+[m[32m- API fundamentals[m
+[32m+[m[32m- HTTP requests and responses[m
+[32m+[m[32m- JSON data structures[m
+[32m+[m[32m- API keys[m
+[32m+[m[32m- Environment variable security[m
+[32m+[m[32m- OpenAI API integration[m
+[32m+[m[32m- Prompt engineering[m
+[32m+[m[32m- Structured model outputs[m
+[32m+[m[32m- Token usage and API costs[m
+[32m+[m[32m- API error handling[m
+[32m+[m[32m- Timeouts and rate limits[m
+[32m+[m[32m- Resume data privacy[m
+[32m+[m[32m- Consent before external AI processing[m
+[32m+[m[32m- Testing LLM integration[m
+[32m+[m
+[32m+[m[32mGoal:[m
+[32m+[m
+[32m+[m[32mConnect the resume processing pipeline to an LLM API[m
+[32m+[m[32msecurely and prepare the application for actual AI-powered[m
+[32m+[m[32mresume analysis.[m
+[32m+[m
+[32m+[m[32m## 38. Day 5 Completion Status[m
+[32m+[m
+[32m+[m[32m- Topics 1-17: Completed[m
+[32m+[m[32m- Topic 18: Documentation prepared[m
+[32m+[m[32m- Topic 19: Pending[m
+[32m+[m[32m- Theory accuracy: 98.00%[m
+[32m+[m[32m- Overall theory accuracy: 95.36%[m
+[32m+[m[32m- Parser practice tests: 108/108 passed[m
+[32m+[m[32m- Manual integration tests: 23/23 passed[m
+[32m+[m[32m- Final website verification: 8/8 passed[m
+[32m+[m[32m- Complete automated test suite: Passed[m
+[32m+[m
+[32m+[m[32mDay 5 will be officially completed after documentation[m
+[32m+[m[32mverification, Git commit and successful GitHub push.[m
+[32m+[m
+[32m+[m[32m---[m

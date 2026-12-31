@@ -3,38 +3,32 @@
 
 {% from "components/macros.html" import icon, stat_card, insight_card %}
 
-{% block title %}
-AI-Powered Resume Analyzer
-{% endblock %}
+{% block title %}Analyze Resume | ResumeAI{% endblock %}
 
 {% block content %}
 
 <header class="page-header">
 
     <div>
-        <p class="breadcrumb">
+
+        <div class="breadcrumb">
             Workspace / Resume Analyzer
-        </p>
+        </div>
 
         <h1>{{ dashboard.page_title }}</h1>
 
-        <p class="page-description">
-            {{ dashboard.description }}
-        </p>
+        <p>{{ dashboard.description }}</p>
+
     </div>
 
-    <span class="status-badge">
-        <span class="status-dot"></span>
-        Preview Mode
+    <span class="processing-mode">
+        Document Processing
     </span>
 
 </header>
 
 
-<!-- Dashboard Statistics -->
-
-<section class="stats-grid"
-         aria-label="Dashboard statistics">
+<section class="stats-grid">
 
     {% for stat in dashboard.statistics %}
 
@@ -52,37 +46,24 @@ AI-Powered Resume Analyzer
 
 <div class="dashboard-grid">
 
-    <!-- Resume Analysis Form -->
-
     <section class="analysis-card" id="analyze">
 
         <div class="card-heading">
 
-            <span class="heading-icon">
-                {{ icon("file") }}
-            </span>
+            <h2>New Analysis</h2>
 
-            <div>
-                <h2>New Analysis</h2>
-
-                <p>
-                    Upload your resume and enter
-                    your target job role.
-                </p>
-            </div>
+            <p>
+                Upload your resume or paste your resume text
+                to begin.
+            </p>
 
         </div>
 
 
-        <!-- Backend Validation Errors -->
-
         {% if error %}
 
-        <div class="error-message" role="alert">
+            <div class="error-message" role="alert">
 
-            <span class="error-icon">!</span>
-
-            <div>
                 <h3>Unable to submit resume</h3>
 
                 <p>{{ error }}</p>
@@ -91,27 +72,24 @@ AI-Powered Resume Analyzer
                     If you selected a file,
                     please select it again.
                 </small>
-            </div>
 
-        </div>
+            </div>
 
         {% endif %}
 
 
-        <!-- Resume Submission Form -->
+        <form
+            action="{{ url_for('analyze') }}"
+            method="POST"
+            enctype="multipart/form-data"
+        >
 
-        <form action="{{ url_for('analyze') }}"
-              method="POST"
-              enctype="multipart/form-data">
+            <input
+                type="hidden"
+                name="csrf_token"
+                value="{{ csrf_token() }}"
+            >
 
-            <!-- CSRF Security Token -->
-
-            <input type="hidden"
-                   name="csrf_token"
-                   value="{{ csrf_token() }}">
-
-
-            <!-- Target Job Role -->
 
             <div class="form-group">
 
@@ -119,22 +97,18 @@ AI-Powered Resume Analyzer
                     Target Job Role
                 </label>
 
-                <input type="text"
-                       id="role"
-                       name="role"
-                       placeholder="Example: AI Engineer"
-                       value="{{ role | default('') }}"
-                       required>
-
-                <small class="field-help">
-                    Enter the position you want
-                    to apply for.
-                </small>
+                <input
+                    type="text"
+                    id="role"
+                    name="role"
+                    placeholder="e.g. AI Engineer"
+                    maxlength="100"
+                    value="{{ role | default('') }}"
+                    required
+                >
 
             </div>
 
-
-            <!-- Resume File Upload -->
 
             <div class="form-group">
 
@@ -142,26 +116,23 @@ AI-Powered Resume Analyzer
                     Upload Resume
                 </label>
 
-                <div class="upload-box">
+                <div class="upload-area">
 
-                    <span class="upload-icon">
-                        {{ icon("upload") }}
-                    </span>
+                    {{ icon("upload") }}
 
-                    <h3>Choose your resume</h3>
+                    <p>Choose your resume document</p>
 
-                    <p>
-                        Upload a PDF or DOCX document.
-                    </p>
+                    <input
+                        type="file"
+                        id="resume"
+                        name="resume"
+                        accept=".pdf,.docx"
+                    >
 
-                    <input type="file"
-                           id="resume"
-                           name="resume"
-                           accept=".pdf,.docx"
-                           aria-describedby="file-help">
-
-                    <small id="file-help">
-                        Total submission limit: 5 MB
+                    <small>
+                        PDF or DOCX only.
+                        Total submission limit: 5 MB.
+                        PDF limit: 20 pages.
                     </small>
 
                 </div>
@@ -169,10 +140,12 @@ AI-Powered Resume Analyzer
             </div>
 
 
-            <p class="separator">OR</p>
+            <div class="separator">
 
+                <span>OR</span>
 
-            <!-- Paste Resume Text -->
+            </div>
+
 
             <div class="form-group">
 
@@ -180,35 +153,35 @@ AI-Powered Resume Analyzer
                     Paste Resume Text
                 </label>
 
-                <textarea id="resume_text"
-                          name="resume_text"
-                          rows="6"
-                          placeholder="Paste your resume content here...">{{ resume_text | default('') }}</textarea>
+                <textarea
+                    id="resume_text"
+                    name="resume_text"
+                    rows="6"
+                    maxlength="50000"
+                    placeholder="Paste your resume content here..."
+                >{{ resume_text | default('') }}</textarea>
 
-                <small class="field-help">
-                    Choose only one resume input method.
+                <small>
+                    Maximum 50,000 characters.
                 </small>
 
             </div>
 
 
-            <!-- Privacy Notice -->
-
             <div class="privacy-notice">
 
-                <span class="privacy-icon">
-                    {{ icon("shield") }}
-                </span>
+                {{ icon("shield") }}
 
                 <div>
 
-                    <h3>Your Resume Privacy</h3>
+                    <strong>Resume privacy</strong>
 
                     <p>
-                        AI processing will require your
-                        consent. AI analysis is not yet
-                        enabled. Use sample resume data
-                        while testing.
+                        Your resume is processed for this request.
+                        Resume files and extracted text are not
+                        permanently saved by this feature.
+                        AI analysis is not enabled yet.
+                        Use sample resume data during development.
                     </p>
 
                 </div>
@@ -216,29 +189,29 @@ AI-Powered Resume Analyzer
             </div>
 
 
-            <!-- User Consent -->
+            <label class="consent-label">
 
-            <label class="consent">
-
-                <input type="checkbox"
-                       name="consent"
-                       required
-                       {% if consent %}checked{% endif %}>
+                <input
+                    type="checkbox"
+                    name="consent"
+                    required
+                    {% if consent %}checked{% endif %}
+                >
 
                 <span>
-                    I agree to AI processing of my resume.
+                    I consent to processing my resume
+                    for career guidance.
                 </span>
 
             </label>
 
 
-            <!-- Submit Button -->
+            <button
+                type="submit"
+                class="analyze-btn"
+            >
 
-            <button type="submit" class="analyze-btn">
-
-                <span>Analyze Resume</span>
-
-                {{ icon("arrow") }}
+                Process Resume
 
             </button>
 
@@ -247,99 +220,41 @@ AI-Powered Resume Analyzer
     </section>
 
 
-    <!-- Resume Insights -->
+    <aside class="insights-card">
 
-    <section class="insights-card">
+        <h2>Your Insights</h2>
 
-        <div class="card-heading">
+        <div class="score-circle">
 
-            <span class="heading-icon">
-                {{ icon("target") }}
-            </span>
-
-            <div>
-
-                <h2>Your Insights</h2>
-
-                <p>
-                    Your analysis results will appear here.
-                </p>
-
-            </div>
+            <span>--</span>
 
         </div>
 
+        <p>{{ dashboard.status }}</p>
 
-        <!-- Resume Match Score -->
+        {% for insight in dashboard.insights %}
 
-        <div class="score-container">
+            {{ insight_card(
+                insight.title,
+                insight.description,
+                insight.icon
+            ) }}
 
-            <div class="score-circle">
+        {% endfor %}
 
-                {% if dashboard.analyzed %}
+        <div class="processing-note">
 
-                    {{ dashboard.score }}%
-
-                {% else %}
-
-                    --
-
-                {% endif %}
-
-            </div>
-
-            <h3>Resume Match Score</h3>
-
-            <p class="analysis-status">
-
-                {% if dashboard.analyzed %}
-
-                    Analysis completed
-
-                {% else %}
-
-                    {{ dashboard.status }}
-
-                {% endif %}
-
-            </p>
-
-        </div>
-
-
-        <!-- Dynamic Insights -->
-
-        <div class="insight-list">
-
-            {% for insight in dashboard.insights %}
-
-                {{ insight_card(
-                    insight.title,
-                    insight.description,
-                    insight.icon
-                ) }}
-
-            {% else %}
-
-                <p>No insights available yet.</p>
-
-            {% endfor %}
-
-        </div>
-
-
-        <div class="insights-note">
+            <strong>Document processing available</strong>
 
             <p>
-                Upload your resume to begin.
-                AI-generated recommendations will be
-                available after the AI integration
-                is completed.
+                Resume extraction and validation are ready.
+                AI-powered insights will be enabled
+                in a future update.
             </p>
 
         </div>
 
-    </section>
+    </aside>
 
 </div>
 

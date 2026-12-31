@@ -8816,3 +8816,1036 @@ DAY 4 OFFICIALLY COMPLETED — 22/22 TOPICS
 
 ---
 
+
+---
+
+# DAY 5 — Resume Extraction and Document Processing
+
+## 1. Daily Information
+
+- Date: 31 December 2026
+- Project: AI-Powered Resume Analyzer and Career Guidance Website
+- Application Name: ResumeAI
+- Developer: Sai Karthikeya Kataram
+- Learning Approach: 40% Theory and 60% Implementation
+- Start Time: 11:29 AM IST
+- Status: Implementation, testing and revision completed
+- Pending: Documentation verification and GitHub push
+
+## 2. Objectives
+
+- Understand document processing fundamentals.
+- Understand PDF and DOCX file structures.
+- Learn Python binary file handling.
+- Process uploaded resumes using Flask.
+- Extract readable text from PDF documents.
+- Extract paragraphs and tables from DOCX documents.
+- Process manually pasted resume text.
+- Clean and normalize extracted text.
+- Validate document formats and internal structures.
+- Handle invalid, encrypted and corrupted documents.
+- Implement document processing resource limits.
+- Integrate the resume parser with Flask.
+- Display actual extracted resume content.
+- Perform automated and manual testing.
+
+## 3. Topics Covered
+
+1. Introduction to Document Processing
+2. PDF File Structure and Types
+3. DOCX File Structure
+4. Python File Handling Revision
+5. File Upload Processing in Flask
+6. Installing and Understanding pypdf
+7. Installing and Understanding python-docx
+8. PDF Text Extraction
+9. DOCX Text Extraction Including Tables
+10. Manually Pasted Resume Text Processing
+11. Text Cleaning and Normalization
+12. File Type and Content Validation
+13. Empty, Encrypted, Scanned and Corrupted Document Handling
+14. Resume Processing Security and Resource Limits
+15. Integrating Extraction with Flask Application
+16. Automated Extraction and Regression Testing
+17. Complete Day 5 Revision
+18. Update PROJECT_LOG.md
+19. Git Commit and GitHub Push
+
+## 4. Document Processing Fundamentals
+
+Learned:
+
+- Document processing
+- Structured and unstructured information
+- Text extraction
+- Document validation
+- Text preprocessing
+- Text normalization
+- Document processing pipelines
+- Difference between text extraction and AI analysis
+- Importance of preparing clean input for LLMs
+
+Document extraction does not necessarily require AI.
+
+The current application uses Python libraries to extract
+and preprocess resume content.
+
+## 5. PDF File Structure
+
+Learned:
+
+- Portable Document Format
+- PDF header
+- PDF body
+- Cross-reference information
+- PDF trailer
+- PDF file signature: %PDF-
+- Digital PDFs
+- Scanned PDFs
+- Image-only PDFs
+- Encrypted PDFs
+- Optical Character Recognition (OCR)
+
+pypdf extracts embedded readable text.
+
+Image-only PDFs without a readable text layer require OCR,
+which is not implemented in the current version.
+
+## 6. DOCX File Structure
+
+Learned:
+
+- DOCX is a ZIP-based Office Open XML format.
+- XML stores document structure and content.
+- Paragraphs contain textual information.
+- Runs represent portions of paragraph content.
+- Tables contain rows and cells.
+- DOC and DOCX are different file formats.
+
+Important internal DOCX files:
+
+- [Content_Types].xml
+- _rels/.rels
+- word/document.xml
+
+DOCX extraction supports body paragraphs and tables.
+
+Complex layouts, nested structures, headers, footers and
+text boxes may require additional extraction support.
+
+## 7. Python File Handling
+
+Revised:
+
+- open()
+- read()
+- write()
+- seek()
+- tell()
+- close()
+- Context managers
+- Binary mode
+- Text mode
+- Bytes and strings
+- BytesIO
+- pathlib
+- TemporaryDirectory
+- Exception handling
+
+Created:
+
+file_handling_practice.py
+
+Practical verification: 12/12 checks passed.
+
+## 8. Flask File Upload Processing
+
+Learned:
+
+- HTTP POST requests
+- multipart/form-data
+- request.form
+- request.files
+- Werkzeug FileStorage
+- File names and extensions
+- MIME types
+- File signatures
+- Uploaded file streams
+- Request size restrictions
+- In-memory file processing
+
+Created:
+
+file_upload_practice.py
+
+Used a separate local practice server on port 5001.
+
+The practice server was used for development only.
+
+Learned that file extensions and MIME types alone
+cannot establish whether a document is valid.
+
+## 9. Libraries Installed
+
+Installed:
+
+- pypdf
+- python-docx
+
+Additional dependencies installed automatically
+were recorded in requirements.txt.
+
+python-docx version observed: 1.2.0
+
+Installation commands:
+
+    python -m pip install pypdf
+    python -m pip install python-docx
+
+Dependency verification:
+
+    python -m pip check
+
+Updated dependency file:
+
+    python -m pip freeze | Set-Content -Encoding ascii requirements.txt
+
+Created:
+
+- pypdf_practice.py
+- docx_practice.py
+
+## 10. PDF Text Extraction
+
+Implemented:
+
+- Reading PDF documents using PdfReader.
+- Processing PDF bytes using BytesIO.
+- Iterating through PDF pages.
+- Extracting embedded text.
+- Combining extracted text from multiple pages.
+- Detecting encrypted PDFs.
+- Rejecting empty and unreadable PDFs.
+- Handling invalid PDF documents.
+
+Created:
+
+pdf_extraction_practice.py
+
+Practice tests: 5/5 passed.
+
+## 11. DOCX Text Extraction
+
+Implemented:
+
+- Reading DOCX files using Document.
+- Extracting paragraphs.
+- Extracting table rows and cells.
+- Preserving body paragraph and table order.
+- Skipping empty content.
+- Handling invalid DOCX files.
+- Rejecting ordinary ZIP files disguised as DOCX.
+
+Used:
+
+- Document
+- Paragraph
+- Table
+- iter_inner_content()
+
+Table cells are represented using pipe separators.
+
+Example:
+
+    Skill | Level
+    Python | Beginner
+    SQL | Beginner
+
+Created:
+
+docx_extraction_practice.py
+
+Practice tests: 7/7 passed.
+
+## 12. Manually Pasted Resume Text
+
+Implemented:
+
+- String input validation.
+- Empty text rejection.
+- Whitespace-only text rejection.
+- Removal of surrounding whitespace.
+- Preservation of meaningful internal content.
+- Unicode text support.
+- Invalid input type handling.
+
+Created:
+
+pasted_text_practice.py
+
+Practice tests: 10/10 passed.
+
+## 13. Text Cleaning and Normalization
+
+Implemented:
+
+- Unicode NFC normalization.
+- Windows line-ending normalization.
+- Carriage-return normalization.
+- Non-breaking space conversion.
+- Removal of selected invisible characters.
+- Removal of unwanted control characters.
+- Repeated whitespace reduction.
+- Excessive blank-line reduction.
+- Leading and trailing whitespace removal.
+- Empty cleaned-text detection.
+
+Preserved:
+
+- Technical skill names
+- Programming language symbols
+- Email addresses
+- URLs
+- Numbers
+- Meaningful punctuation
+- Multilingual content
+
+Examples of preserved skills:
+
+- C++
+- C#
+- .NET
+- Node.js
+- Python
+
+Created:
+
+text_cleaning_practice.py
+
+Practice tests: 21/21 passed.
+
+## 14. File Type and Content Validation
+
+Implemented:
+
+- Filename validation.
+- Case-insensitive extension validation.
+- PDF signature validation.
+- DOCX ZIP signature validation.
+- Required DOCX archive entry validation.
+- File content validation.
+- Corrupted archive handling.
+- Unsupported file format rejection.
+- Empty file rejection.
+- Mismatched document type rejection.
+
+Allowed formats:
+
+- .pdf
+- .docx
+
+Created:
+
+file_validation_practice.py
+
+Practice tests: 19/19 passed.
+
+## 15. Document Error Handling
+
+Created custom exception:
+
+ResumeParserError
+
+Implemented structured error messages and error codes.
+
+Supported error codes include:
+
+- PROCESSING_ERROR
+- INVALID_INPUT
+- INVALID_FILENAME
+- UNSUPPORTED_FORMAT
+- EMPTY_FILE
+- EMPTY_TEXT
+- INVALID_SIGNATURE
+- INVALID_STRUCTURE
+- CORRUPTED_DOCUMENT
+- ENCRYPTED_DOCUMENT
+- NO_READABLE_TEXT
+- FILE_TOO_LARGE
+- TOO_MANY_PAGES
+- TEXT_TOO_LONG
+- TOO_MANY_ARCHIVE_ENTRIES
+- ARCHIVE_ENTRY_TOO_LARGE
+- ARCHIVE_TOO_LARGE
+
+Handled:
+
+- Empty PDF documents
+- Empty DOCX documents
+- Blank documents
+- Zero-page PDFs
+- Image-only PDFs
+- Encrypted PDFs
+- Invalid PDF signatures
+- Corrupted DOCX archives
+- Invalid DOCX XML
+- Legacy or potentially encrypted Word files
+- Unsupported extensions
+
+Created:
+
+document_error_practice.py
+
+Practice tests: 24/24 passed.
+
+## 16. Resume Processing Security
+
+Implemented resource limits:
+
+| Security Control | Limit |
+|------------------|-------|
+| Total HTTP request size | 5 MiB |
+| Individual resume file size | 5 MiB |
+| Maximum PDF pages | 20 |
+| Maximum resume characters | 50,000 |
+| Maximum target role characters | 100 |
+| Declared expanded DOCX size | 25 MiB |
+| Maximum DOCX archive entries | 500 |
+| Maximum declared individual DOCX entry size | 10 MiB |
+| Resume processing rate limit | 10 requests/minute/account |
+
+Additional protections:
+
+- Authentication required.
+- CSRF protection retained.
+- Invalid file signatures rejected.
+- Encrypted documents rejected.
+- Duplicate DOCX archive entries rejected.
+- Unsupported document types rejected.
+- HTML escaping retained.
+- Security headers retained.
+- Sensitive resume content excluded from application logs.
+- Resume content not permanently stored by this feature.
+
+DOCX archive limits inspect declared ZIP metadata.
+
+These controls reduce processing risks but do not provide
+complete protection against malicious documents.
+
+Created:
+
+processing_security_practice.py
+
+Practice tests: 22/22 passed.
+
+## 17. Resume Parser Module
+
+Created:
+
+resume_parser.py
+
+Purpose:
+
+Separate document processing logic from Flask routes.
+
+Implemented functions:
+
+- validate_file_size()
+- validate_text_length()
+- validate_docx_archive()
+- validate_resume_file()
+- extract_pdf_text()
+- extract_docx_text()
+- process_pasted_text()
+- clean_resume_text()
+- process_uploaded_resume()
+- process_pasted_resume()
+
+Implemented custom exception:
+
+- ResumeParserError
+
+Benefits:
+
+- Separation of concerns
+- Code reusability
+- Easier maintenance
+- Independent testing
+- Consistent error handling
+- Improved application organization
+
+## 18. Flask Integration
+
+Updated:
+
+app.py
+
+Integrated resume processing with the /analyze route.
+
+The application now accepts:
+
+1. PDF resume upload
+2. DOCX resume upload
+3. Manually pasted resume text
+
+Implemented:
+
+- Target role validation.
+- Consent validation.
+- Resume input validation.
+- Duplicate input rejection.
+- Bounded uploaded file reading.
+- Resume parser integration.
+- Structured parser error handling.
+- User-friendly validation messages.
+- Safe filename display.
+- Actual resume processing statistics.
+- Resume submission rate limiting.
+- Generic processing logs without resume content.
+
+Existing authentication and protected routes were retained.
+
+## 19. Frontend Integration
+
+Updated:
+
+- templates/index.html
+- templates/results.html
+- static/css/style.css
+
+Implemented:
+
+- Document processing mode indicator.
+- Resume upload interface.
+- Manual resume text input.
+- Target role input.
+- Consent checkbox.
+- Resume privacy notice.
+- Processing success message.
+- Extracted resume text display.
+- Actual character count.
+- Actual word count.
+- Actual non-empty line count.
+- Submission details.
+- Responsive processing results.
+- Process Another Resume button.
+- Back to Overview button.
+
+Removed outdated demo analysis results.
+
+The interface explicitly states that AI analysis
+has not yet been performed.
+
+## 20. Resume Processing Pipeline
+
+User Authentication
+        |
+        v
+Resume Input + Target Role + Consent
+        |
+        v
+Flask Request Validation
+        |
+        v
+PDF / DOCX / Pasted Text
+        |
+        v
+File and Resource Validation
+        |
+        v
+Text Extraction
+        |
+        v
+Text Cleaning and Normalization
+        |
+        v
+Processing Statistics
+        |
+        v
+Resume Processing Results
+
+Future extension:
+
+Cleaned Resume Text
+        |
+        v
+LLM API Integration
+        |
+        v
+Structured AI Analysis
+        |
+        v
+Career Guidance and Recommendations
+
+## 21. Synthetic Integration Documents
+
+Created:
+
+integration_practice.py
+
+Generated synthetic test documents inside:
+
+private_resumes/
+
+Test documents include:
+
+- sample_resume.pdf
+- sample_resume.docx
+- blank_resume.pdf
+- blank_resume.docx
+- encrypted_resume.pdf
+- image_only_resume.pdf
+- corrupted_resume.pdf
+- corrupted_resume.docx
+- fake_resume.pdf
+- empty_resume.pdf
+- too_many_pages.pdf
+- unsupported_resume.txt
+
+The private_resumes directory is excluded from Git.
+
+Real personal resumes must not be committed to GitHub.
+
+## 22. Manual Integration Testing
+
+Verified:
+
+- Valid PDF processing.
+- Valid DOCX processing.
+- Valid pasted text processing.
+- Blank document rejection.
+- Encrypted document rejection.
+- Image-only PDF rejection.
+- Corrupted document rejection.
+- Invalid file signature rejection.
+- Unsupported file rejection.
+- Empty file rejection.
+- PDF page limit.
+- Missing target role.
+- Missing consent.
+- Missing resume input.
+- Duplicate resume input.
+- Text normalization.
+- HTML escaping.
+- Responsive results.
+- Protected routes.
+- Logout functionality.
+- Resume submission rate limiting.
+
+Manual integration tests: 23/23 passed.
+
+Result confirmed by developer.
+
+## 23. Automated Testing
+
+Updated:
+
+tests/test_app.py
+
+Created:
+
+tests/test_resume_parser.py
+
+Retained:
+
+tests/test_auth.py
+
+Implemented automated coverage for:
+
+- PDF extraction
+- DOCX extraction
+- DOCX tables
+- Text normalization
+- Unicode handling
+- Document validation
+- Invalid document handling
+- Resource limits
+- Flask integration
+- Authentication
+- Protected routes
+- HTML escaping
+- Security headers
+- Rate limiting
+- Account-based rate-limit isolation
+- Processing statistics
+- AI analysis pending notice
+
+Used synthetic documents rather than real resumes.
+
+Used isolated SQLite testing mode to avoid modifying
+production TiDB user records.
+
+## 24. Testing Problems and Solutions
+
+### Problem 1: Outdated Results Assertions
+
+Old tests expected:
+
+- Resume Analysis Results
+- Identified Skills
+- Missing Skills
+- Demo Results
+
+Solution:
+
+Updated assertions to match actual document processing
+results and pending AI analysis features.
+
+### Problem 2: Invalid PDF and DOCX Test Files
+
+Old tests submitted arbitrary bytes as document files.
+
+The new parser correctly rejected these files.
+
+Solution:
+
+Replaced fake successful-upload fixtures with genuine
+synthetic PDF and DOCX documents.
+
+### Problem 3: HTTP 429 During Automated Tests
+
+Independent tests shared rate-limit counters.
+
+Solution:
+
+Reset rate-limit counters using setUp() and tearDown().
+
+Retained dedicated tests for actual rate-limit enforcement.
+
+### Problem 4: Simulated Internal Server Error
+
+The test suite intentionally generated a RuntimeError.
+
+This was expected behavior used to verify HTTP 500 handling.
+
+No correction was required for the simulated error.
+
+### Problem 5: Temporary File ResourceWarning
+
+An earlier oversized multipart request test produced
+an unclosed temporary file warning.
+
+The oversized request test was revised to avoid
+unnecessary multipart temporary files.
+
+ResourceWarning diagnostics were executed and reviewed.
+
+The original multipart resource leak has not been
+independently confirmed as resolved.
+
+Further investigation remains pending if the warning recurs.
+
+## 25. Automated Test Results
+
+Initial application regression test:
+
+- Test methods executed: 50
+- Passed test methods: 41
+- Failed test methods: 9
+- Recorded assertion failures: 11
+
+After updating the test suite:
+
+- Application integration tests: Passed
+- Resume parser unit tests: Passed
+- Authentication tests: Passed
+- Complete combined test suite: Passed
+- Python compilation: Passed
+- Dependency compatibility: Passed
+
+The developer confirmed successful execution of the
+complete automated test suite.
+
+Exact final automated test count was not supplied.
+
+## 26. Practice Test Results
+
+| Practice Program | Result |
+|------------------|--------|
+| PDF Extraction | 5/5 |
+| DOCX Extraction | 7/7 |
+| Pasted Resume Processing | 10/10 |
+| Text Cleaning | 21/21 |
+| File Validation | 19/19 |
+| Document Error Handling | 24/24 |
+| Processing Security | 22/22 |
+| Total | 108/108 |
+
+All practice tests passed.
+
+Additional earlier file handling and installation
+verification checks were completed separately.
+
+## 27. Final Website Verification
+
+Verified:
+
+1. Existing test account login.
+2. Successful PDF resume processing.
+3. Successful DOCX resume processing.
+4. Successful pasted resume processing.
+5. Actual processing statistics.
+6. Fake PDF rejection.
+7. AI analysis pending notice.
+8. Successful logout.
+
+Final website checks: 8/8 passed.
+
+## 28. Theory Quiz Performance
+
+| Topic | Score |
+|-------|-------|
+| Introduction to Document Processing | 9/10 |
+| PDF File Structure | 10/10 |
+| DOCX File Structure | 10/10 |
+| Python File Handling | 10/10 |
+| Flask File Upload Processing | 10/10 |
+| Total | 49/50 |
+
+Day 5 Theory Accuracy: 98.00%
+
+Implementation topics were verified through practical
+tasks rather than additional quizzes.
+
+## 29. Overall Learning Performance
+
+| Day | Score | Accuracy |
+|-----|-------|----------|
+| Day 1 | 69/75 | 92.00% |
+| Day 2 | 78/86 | 90.70% |
+| Day 3 | 115/117 | 98.29% |
+| Day 4 | 100/103 | 97.09% |
+| Day 5 | 49/50 | 98.00% |
+| Total | 411/431 | 95.36% |
+
+Scores represent recorded theory assessments.
+
+Practical testing results are tracked separately.
+
+## 30. Files Created
+
+- resume_parser.py
+- file_handling_practice.py
+- file_upload_practice.py
+- pypdf_practice.py
+- docx_practice.py
+- pdf_extraction_practice.py
+- docx_extraction_practice.py
+- pasted_text_practice.py
+- text_cleaning_practice.py
+- file_validation_practice.py
+- document_error_practice.py
+- processing_security_practice.py
+- integration_practice.py
+- tests/test_resume_parser.py
+
+## 31. Files Updated
+
+- app.py
+- requirements.txt
+- templates/index.html
+- templates/results.html
+- static/css/style.css
+- tests/test_app.py
+- PROJECT_LOG.md
+
+Existing authentication, database and security modules
+were retained.
+
+## 32. Important Commands
+
+Activate virtual environment:
+
+    .\.venv\Scripts\Activate.ps1
+
+Verify dependencies:
+
+    python -m pip check
+
+Generate synthetic integration documents:
+
+    python integration_practice.py
+
+Verify TiDB connection:
+
+    python database.py
+
+Enable isolated testing mode:
+
+    $env:RESUMEAI_TESTING = "1"
+
+Run automated tests:
+
+    python -m unittest discover -s tests -v
+
+Disable isolated testing mode:
+
+    Remove-Item Env:RESUMEAI_TESTING
+
+Run the application:
+
+    python app.py
+
+Application URL:
+
+    http://127.0.0.1:5000
+
+## 33. Interview Preparation
+
+Q1. How does ResumeAI extract PDF text?
+
+Using pypdf to extract embedded text from PDF pages.
+
+Q2. How does ResumeAI process DOCX documents?
+
+Using python-docx to extract body paragraphs and tables.
+
+Q3. Why use BytesIO?
+
+To process binary data using an in-memory file-like object.
+
+Q4. Why is OCR required for scanned PDFs?
+
+Image-only documents do not contain directly extractable
+text unless a readable text layer is available.
+
+Q5. Why validate file signatures?
+
+Extensions can be renamed and do not prove file identity.
+
+Q6. Why clean extracted resume text?
+
+To create consistent input while preserving meaningful
+resume information.
+
+Q7. Why separate the resume parser from Flask?
+
+For maintainability, reusability and independent testing.
+
+Q8. What is a custom exception?
+
+An application-defined exception used to represent
+specific processing errors.
+
+Q9. What is regression testing?
+
+Checking that new changes do not break existing features.
+
+Q10. What is test isolation?
+
+Preventing one test from affecting another test.
+
+Q11. How does ResumeAI protect uploaded documents?
+
+Using authentication, consent, format validation,
+resource limits and restricted request processing.
+
+Q12. Does ResumeAI currently perform AI analysis?
+
+No. Document extraction and preprocessing are implemented.
+LLM integration is scheduled for the next development phase.
+
+## 34. Current Limitations
+
+- OCR is not implemented.
+- AI analysis is not implemented.
+- Actual resume match scoring is not implemented.
+- Skill gap recommendations are not implemented.
+- Career roadmap generation is not implemented.
+- Interview question generation is not implemented.
+- Permanent resume analysis history is not implemented.
+- Complex document layouts may not extract perfectly.
+- DOCX archive checks rely partly on declared metadata.
+- Hard document processing timeouts are not implemented.
+- Production-grade malware scanning is not implemented.
+- Isolated document processing workers are not implemented.
+- Rate-limit storage is currently in memory.
+- Production HTTPS configuration remains pending.
+- Original multipart ResourceWarning resolution is unverified.
+- Automated SQLite tests do not replace TiDB integration tests.
+
+## 35. Day 5 Achievements
+
+- Learned document processing fundamentals.
+- Learned PDF and DOCX internal structures.
+- Implemented PDF text extraction.
+- Implemented DOCX paragraph and table extraction.
+- Implemented pasted resume processing.
+- Built a reusable resume parser.
+- Implemented text cleaning and normalization.
+- Implemented document validation.
+- Implemented structured error handling.
+- Implemented processing resource limits.
+- Integrated resume processing with Flask.
+- Replaced demo results with actual extracted content.
+- Preserved authentication and security functionality.
+- Completed 108 parser practice tests.
+- Completed 23 manual integration tests.
+- Passed the updated automated test suite.
+- Completed 8 final website verification checks.
+- Completed Day 5 revision.
+- Achieved 98.00% theory accuracy.
+
+## 36. GitHub Status
+
+Repository:
+
+https://github.com/SaiKarthikeya-Kataram/AI-Resume-Analyzer
+
+Branch: main
+
+Planned commit message:
+
+Complete Day 5 resume extraction processing and automated tests
+
+Commit status: Pending Topic 19
+
+GitHub push status: Pending Topic 19
+
+Final working tree verification: Pending Topic 19
+
+## 37. Next Day Plan
+
+DAY 6 — LLM API Integration
+
+Planned topics:
+
+- Introduction to Artificial Intelligence APIs
+- Large Language Models
+- API fundamentals
+- HTTP requests and responses
+- JSON data structures
+- API keys
+- Environment variable security
+- OpenAI API integration
+- Prompt engineering
+- Structured model outputs
+- Token usage and API costs
+- API error handling
+- Timeouts and rate limits
+- Resume data privacy
+- Consent before external AI processing
+- Testing LLM integration
+
+Goal:
+
+Connect the resume processing pipeline to an LLM API
+securely and prepare the application for actual AI-powered
+resume analysis.
+
+## 38. Day 5 Completion Status
+
+- Topics 1-17: Completed
+- Topic 18: Documentation prepared
+- Topic 19: Pending
+- Theory accuracy: 98.00%
+- Overall theory accuracy: 95.36%
+- Parser practice tests: 108/108 passed
+- Manual integration tests: 23/23 passed
+- Final website verification: 8/8 passed
+- Complete automated test suite: Passed
+
+Day 5 will be officially completed after documentation
+verification, Git commit and successful GitHub push.
+
+---

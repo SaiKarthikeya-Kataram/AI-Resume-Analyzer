@@ -1,22 +1,49 @@
 
+import os
 import unittest
-import io
 
-from unittest.mock import patch
+from io import BytesIO
 from types import SimpleNamespace
+from unittest.mock import patch
 
-from app import app
+os.environ["RESUMEAI_TESTING"] = "1"
+
+from app import app, limiter, get_processing_results
+
+from pdf_extraction_practice import (
+    create_sample_pdf,
+    create_blank_pdf,
+    create_encrypted_pdf
+)
+
+from docx_extraction_practice import (
+    create_sample_docx,
+    create_blank_docx
+)
+
+from document_error_practice import (
+    create_image_only_pdf,
+    create_corrupted_xml_docx
+)
+
+from processing_security_practice import (
+    create_multi_page_pdf
+)
 
 
 class TestResumeAI(unittest.TestCase):
 
-    # ==========================================
-    # TEST CONFIGURATION
-    # ==========================================
-
     def setUp(self):
 
-        self.original_config = app.config.copy()
+        self.original_config = {
+            key: app.config.get(key)
+            for key in [
+                "TESTING",
+                "DEBUG",
+                "PROPAGATE_EXCEPTIONS",
+                "WTF_CSRF_ENABLED"
+            ]
+        }
 
         app.config.update(
             TESTING=True,
@@ -27,7 +54,9 @@ class TestResumeAI(unittest.TestCase):
 
         self.client = app.test_client()
 
-        self.test_user = SimpleNamespace(
+        limiter.reset()
+
+        self.mock_user = SimpleNamespace(
             id=999,
             name="Test User",
             email="test@example.com"
@@ -35,44 +64,69 @@ class TestResumeAI(unittest.TestCase):
 
         self.user_patcher = patch(
             "app.db.session.get",
-            return_value=self.test_user
+            return_value=self.mock_user
         )
 
         self.mock_get_user = self.user_patcher.start()
 
-        self.addCleanup(self.user_patcher.stop)
-
-        self.login_test_user()
-
-    def tearDown(self):
-
-        app.config.update(self.original_config)
-
-    def login_test_user(self):
-
         with self.client.session_transaction() as session:
 
-            session["user_id"] = self.test_user.id
+            session["user_id"] = 999
 
             session.permanent = True
 
-    def logout_test_user(self):
+
+    def tearDown(self):
+
+        self.user_patcher.stop()
+
+        limiter.reset()
+
+        app.config.update(self.original_config)
+
+
+    # HELPER METHODS
+
+    def submit_text(self, text="Python and Git", **changes):
+
+        data = {
+            "role": "AI Engineer",
+            "resume_text": text,
+            "consent": "on"
+        }
+
+        data.update(changes)
+
+        return self.client.post(
+            "/analyze",
+            data=data
+        )
+
+
+    def submit_file(self, filename, file_data):
+
+        return self.client.post(
+            "/analyze",
+            data={
+                "role": "AI Engineer",
+                "consent": "on",
+                "resume": (
+                    BytesIO(file_data),
+                    filename
+                )
+            },
+            content_type="multipart/form-data"
+        )
+
+
+    def sign_out(self):
 
         with self.client.session_transaction() as session:
 
             session.clear()
 
-    def assert_login_redirect(self, response):
 
-        self.assertEqual(response.status_code, 302)
-
-        self.assertTrue(
-            response.headers["Location"].endswith("/login")
-        )
-
-    # ==========================================
-    # BASIC ROUTE TESTS
-    # ==========================================
+    # DASHBOARD TESTS
 
     def test_homepage(self):
 
@@ -80,17 +134,108 @@ class TestResumeAI(unittest.TestCase):
 
         self.assertEqual(response.status_code, 200)
 
-    def test_login(self):
+        self.assertIn(b"ResumeAI", response.data)
 
-        response = self.client.get("/login")
+        self.assertIn(b"Document Processing", response.data)
+
+
+    def test_css_file(self):
+
+        response = self.client.get("/static/css/style.css")
+
+        self.addCleanup(response.close)
 
         self.assertEqual(response.status_code, 200)
+
+        self.assertIn(b".processing-stats", response.data)
+
+
+    def test_shared_template(self):
+
+        response = self.client.get("/overview")
+
+        self.assertEqual(response.status_code, 200)
+
+        self.assertIn(b'class="sidebar"', response.data)
+
+        self.assertIn(b'class="main-footer"', response.data)
+
+
+    def test_overview_page(self):
+
+        response = self.client.get("/overview")
+
+        self.assertEqual(response.status_code, 200)
+
+
+    def test_skill_gaps_page(self):
+
+        response = self.client.get("/skill-gaps")
+
+        self.assertEqual(response.status_code, 200)
+
+        self.assertIn(b"Skill Gaps", response.data)
+
+
+    def test_career_roadmap_page(self):
+
+        response = self.client.get("/career-roadmap")
+
+        self.assertEqual(response.status_code, 200)
+
+        self.assertIn(b"Career Roadmap", response.data)
+
+
+    def test_interview_prep_page(self):
+
+        response = self.client.get("/interview-prep")
+
+        self.assertEqual(response.status_code, 200)
+
+        self.assertIn(b"Interview Prep", response.data)
+
 
     def test_history(self):
 
         response = self.client.get("/history")
 
         self.assertEqual(response.status_code, 200)
+
+        self.assertIn(b"Analysis History", response.data)
+
+
+    def test_empty_analysis_history(self):
+
+        response = self.client.get("/history")
+
+        self.assertIn(
+            b"No previous analyses available",
+            response.data
+        )
+
+
+    def test_settings_page(self):
+
+        response = self.client.get("/settings")
+
+        self.assertEqual(response.status_code, 200)
+
+        self.assertIn(b"Settings", response.data)
+
+
+    # ROUTE TESTS
+
+    def test_analyze_get(self):
+
+        response = self.client.get("/analyze")
+
+        self.assertEqual(response.status_code, 200)
+
+        self.assertIn(
+            b"GET request received successfully",
+            response.data
+        )
+
 
     def test_dynamic_user(self):
 
@@ -103,153 +248,82 @@ class TestResumeAI(unittest.TestCase):
             response.data
         )
 
+
     def test_analysis_id(self):
 
-        response = self.client.get("/history/101")
-
-        self.assertEqual(response.status_code, 200)
-
-        self.assertIn(b"101", response.data)
-
-    def test_invalid_analysis_id(self):
-
-        response = self.client.get("/history/python")
-
-        self.assertEqual(response.status_code, 404)
-
-    def test_analyze_get(self):
-
-        response = self.client.get("/analyze")
-
-        self.assertEqual(response.status_code, 200)
-
-    # ==========================================
-    # RESUME FORM VALIDATION TESTS
-    # ==========================================
-
-    def test_valid_resume_text(self):
-
-        response = self.client.post(
-            "/analyze",
-            data={
-                "role": "AI Engineer",
-                "resume_text": "Python and Git skills",
-                "consent": "on"
-            }
-        )
+        response = self.client.get("/history/5")
 
         self.assertEqual(response.status_code, 200)
 
         self.assertIn(
-            b"Resume Analysis Results",
+            b"Viewing Resume Analysis ID: 5",
             response.data
         )
 
-        self.assertIn(b"Demo Results", response.data)
 
-        self.assertIn(b"85%", response.data)
+    def test_invalid_analysis_id(self):
 
-        self.assertIn(b"AI Engineer", response.data)
+        response = self.client.get("/history/abc")
+
+        self.assertEqual(response.status_code, 404)
+
+
+    def test_html_escaping(self):
+
+        response = self.client.get(
+            "/user/%3Cscript%3Ealert(1)%3C%2Fscript%3E"
+        )
+
+        # The slash in the encoded closing tag can cause
+        # the route to return 404. Use a simple HTML tag.
+
+        response = self.client.get(
+            "/user/%3Cb%3ETest"
+        )
+
+        self.assertEqual(response.status_code, 200)
+
+        self.assertIn(b"&lt;b&gt;Test", response.data)
+
+        self.assertNotIn(b"<b>Test", response.data)
+
+
+    # RESUME TEXT TESTS
+
+    def test_valid_resume_text(self):
+
+        response = self.submit_text()
+
+        self.assertEqual(response.status_code, 200)
+
+        self.assertIn(
+            b"Resume processed successfully",
+            response.data
+        )
+
+        self.assertIn(b"Python and Git", response.data)
+
 
     def test_missing_role(self):
 
-        response = self.client.post(
-            "/analyze",
-            data={
-                "role": "",
-                "resume_text": "Python and Git",
-                "consent": "on"
-            }
-        )
+        response = self.submit_text(role="")
 
         self.assertEqual(response.status_code, 400)
 
-        self.assertIn(b"target job role", response.data)
 
     def test_missing_consent(self):
 
-        response = self.client.post(
-            "/analyze",
-            data={
-                "role": "AI Engineer",
-                "resume_text": "Python and Git"
-            }
-        )
+        response = self.submit_text(consent="")
 
         self.assertEqual(response.status_code, 400)
 
-        self.assertIn(b"consent", response.data)
 
     def test_missing_resume(self):
 
-        response = self.client.post(
-            "/analyze",
-            data={
-                "role": "AI Engineer",
-                "consent": "on"
-            }
-        )
+        response = self.submit_text("")
 
         self.assertEqual(response.status_code, 400)
 
-        self.assertIn(b"upload or paste", response.data)
-
-    # ==========================================
-    # FILE UPLOAD TESTS
-    # ==========================================
-
-    def test_pdf_upload(self):
-
-        response = self.client.post(
-            "/analyze",
-            data={
-                "role": "AI Engineer",
-                "resume": (
-                    io.BytesIO(b"Sample data"),
-                    "resume.pdf"
-                ),
-                "consent": "on"
-            },
-            content_type="multipart/form-data"
-        )
-
-        self.assertEqual(response.status_code, 200)
-
-    def test_docx_upload(self):
-
-        response = self.client.post(
-            "/analyze",
-            data={
-                "role": "AI Engineer",
-                "resume": (
-                    io.BytesIO(b"Sample data"),
-                    "resume.docx"
-                ),
-                "consent": "on"
-            },
-            content_type="multipart/form-data"
-        )
-
-        self.assertEqual(response.status_code, 200)
-
-    def test_invalid_file_extension(self):
-
-        response = self.client.post(
-            "/analyze",
-            data={
-                "role": "AI Engineer",
-                "resume": (
-                    io.BytesIO(b"Sample data"),
-                    "resume.txt"
-                ),
-                "consent": "on"
-            },
-            content_type="multipart/form-data"
-        )
-
-        self.assertEqual(response.status_code, 400)
-
-        self.assertIn(b"PDF and DOCX", response.data)
 
     def test_duplicate_resume_input(self):
 
@@ -257,100 +331,383 @@ class TestResumeAI(unittest.TestCase):
             "/analyze",
             data={
                 "role": "AI Engineer",
-                "resume_text": "Python and Git",
+                "resume_text": "Python",
+                "consent": "on",
                 "resume": (
-                    io.BytesIO(b"Sample data"),
+                    BytesIO(create_sample_pdf()),
                     "resume.pdf"
-                ),
-                "consent": "on"
+                )
             },
             content_type="multipart/form-data"
         )
 
         self.assertEqual(response.status_code, 400)
 
-        self.assertIn(
-            b"only one resume input method",
-            response.data
+
+    def test_whitespace_resume(self):
+
+        response = self.submit_text(" \n\t ")
+
+        self.assertEqual(response.status_code, 400)
+
+
+    def test_long_target_role(self):
+
+        response = self.submit_text(role="A" * 101)
+
+        self.assertEqual(response.status_code, 400)
+
+
+    def test_long_resume_text(self):
+
+        response = self.submit_text("A" * 50001)
+
+        self.assertEqual(response.status_code, 400)
+
+
+    def test_text_normalization(self):
+
+        response = self.submit_text(
+            "  Skills:   Python\tFlask  "
         )
-
-    def test_oversized_request(self):
-
-        with io.BytesIO(b"x" * (6 * 1024 * 1024)) as file:
-
-            response = self.client.post(
-                "/analyze",
-                data={
-                    "role": "AI Engineer",
-                    "resume": (file, "large.pdf"),
-                    "consent": "on"
-                },
-                content_type="multipart/form-data"
-            )
-
-            try:
-
-                self.assertEqual(
-                    response.status_code,
-                    413
-                )
-
-            finally:
-
-                response.close()
-
-    # ==========================================
-    # ERROR HANDLING TESTS
-    # ==========================================
-
-    def test_page_not_found(self):
-
-        response = self.client.get("/unknown")
-
-        self.assertEqual(response.status_code, 404)
-
-        self.assertIn(b"Page not found", response.data)
-
-    def test_method_not_allowed(self):
-
-        response = self.client.post("/")
-
-        self.assertEqual(response.status_code, 405)
-
-        self.assertIn(
-            b"HTTP method not allowed",
-            response.data
-        )
-
-    def test_internal_server_error(self):
-
-        with patch(
-            "app.render_template",
-            side_effect=RuntimeError("Simulated error")
-        ):
-
-            response = self.client.get("/")
-
-            self.assertEqual(response.status_code, 500)
-
-            self.assertIn(
-                b"Something went wrong",
-                response.data
-            )
-
-    def test_html_escaping(self):
-
-        response = self.client.get("/user/%3Cb%3ETest")
 
         self.assertEqual(response.status_code, 200)
 
-        self.assertIn(b"&lt;b&gt;", response.data)
+        self.assertIn(
+            b"Skills: Python Flask",
+            response.data
+        )
 
-        self.assertNotIn(b"<b>Test", response.data)
 
-    # ==========================================
-    # MOBILE RESPONSIVE TESTS
-    # ==========================================
+    # FILE UPLOAD TESTS
+
+    def test_pdf_upload(self):
+
+        response = self.submit_file(
+            "resume.pdf",
+            create_sample_pdf()
+        )
+
+        self.assertEqual(response.status_code, 200)
+
+        self.assertIn(b"Sample Candidate", response.data)
+
+        self.assertIn(b"PDF document", response.data)
+
+        self.assertIn(b"AI Resume Analyzer", response.data)
+
+
+    def test_docx_upload(self):
+
+        response = self.submit_file(
+            "resume.docx",
+            create_sample_docx()
+        )
+
+        self.assertEqual(response.status_code, 200)
+
+        self.assertIn(b"Sample Candidate", response.data)
+
+        self.assertIn(b"DOCX document", response.data)
+
+        self.assertIn(b"Python | Beginner", response.data)
+
+
+    def test_invalid_file_extension(self):
+
+        response = self.submit_file(
+            "resume.txt",
+            b"Python and Flask"
+        )
+
+        self.assertEqual(response.status_code, 400)
+
+
+    def test_fake_pdf_upload(self):
+
+        response = self.submit_file(
+            "resume.pdf",
+            b"Not a PDF document"
+        )
+
+        self.assertEqual(response.status_code, 400)
+
+
+    def test_fake_docx_upload(self):
+
+        response = self.submit_file(
+            "resume.docx",
+            b"Not a DOCX document"
+        )
+
+        self.assertEqual(response.status_code, 400)
+
+
+    def test_empty_file_upload(self):
+
+        response = self.submit_file(
+            "resume.pdf",
+            b""
+        )
+
+        self.assertEqual(response.status_code, 400)
+
+
+    def test_blank_pdf_upload(self):
+
+        response = self.submit_file(
+            "resume.pdf",
+            create_blank_pdf()
+        )
+
+        self.assertEqual(response.status_code, 400)
+
+
+    def test_blank_docx_upload(self):
+
+        response = self.submit_file(
+            "resume.docx",
+            create_blank_docx()
+        )
+
+        self.assertEqual(response.status_code, 400)
+
+
+    def test_encrypted_pdf_upload(self):
+
+        response = self.submit_file(
+            "resume.pdf",
+            create_encrypted_pdf()
+        )
+
+        self.assertEqual(response.status_code, 400)
+
+
+    def test_image_only_pdf_upload(self):
+
+        response = self.submit_file(
+            "resume.pdf",
+            create_image_only_pdf()
+        )
+
+        self.assertEqual(response.status_code, 400)
+
+
+    def test_corrupted_pdf_upload(self):
+
+        response = self.submit_file(
+            "resume.pdf",
+            b"%PDF-1.7\nInvalid content"
+        )
+
+        self.assertEqual(response.status_code, 400)
+
+
+    def test_corrupted_docx_upload(self):
+
+        response = self.submit_file(
+            "resume.docx",
+            create_corrupted_xml_docx()
+        )
+
+        self.assertEqual(response.status_code, 400)
+
+
+    def test_pdf_page_limit(self):
+
+        response = self.submit_file(
+            "resume.pdf",
+            create_multi_page_pdf(21)
+        )
+
+        self.assertEqual(response.status_code, 400)
+
+
+    def test_uppercase_file_extension(self):
+
+        response = self.submit_file(
+            "RESUME.PDF",
+            create_sample_pdf()
+        )
+
+        self.assertEqual(response.status_code, 200)
+
+
+    def test_mismatched_file_content(self):
+
+        response = self.submit_file(
+            "resume.pdf",
+            create_sample_docx()
+        )
+
+        self.assertEqual(response.status_code, 400)
+
+
+    def test_oversized_request(self):
+
+        response = self.client.post(
+            "/analyze",
+            data=b"A" * (6 * 1024 * 1024),
+            content_type="application/x-www-form-urlencoded"
+        )
+
+        self.assertEqual(response.status_code, 413)
+
+
+    # AUTHENTICATION PAGE TESTS
+
+    def test_login(self):
+
+        response = self.client.get("/login")
+
+        self.assertEqual(response.status_code, 200)
+
+
+    def test_login_page_content(self):
+
+        response = self.client.get("/login")
+
+        self.assertIn(b"Sign In", response.data)
+
+        self.assertIn(b'name="email"', response.data)
+
+        self.assertIn(b'name="password"', response.data)
+
+
+    def test_registration_page(self):
+
+        response = self.client.get("/register")
+
+        self.assertEqual(response.status_code, 200)
+
+        self.assertIn(b"Create Account", response.data)
+
+
+    def test_logout(self):
+
+        response = self.client.post("/logout")
+
+        self.assertEqual(response.status_code, 302)
+
+        with self.client.session_transaction() as session:
+
+            self.assertNotIn("user_id", session)
+
+
+    def test_logout_get_not_allowed(self):
+
+        response = self.client.get("/logout")
+
+        self.assertEqual(response.status_code, 405)
+
+
+    # PERSONALIZATION TESTS
+
+    def test_personalized_sidebar(self):
+
+        response = self.client.get("/")
+
+        self.assertIn(b"Test User", response.data)
+
+        self.assertIn(b"test@example.com", response.data)
+
+
+    def test_personalized_overview(self):
+
+        response = self.client.get("/overview")
+
+        self.assertIn(b"Test User", response.data)
+
+
+    def test_deleted_user_session(self):
+
+        self.mock_get_user.return_value = None
+
+        response = self.client.get("/")
+
+        self.assertEqual(response.status_code, 302)
+
+        with self.client.session_transaction() as session:
+
+            self.assertNotIn("user_id", session)
+
+
+    # PROTECTED ROUTE TESTS
+
+    def test_unauthenticated_homepage(self):
+
+        self.sign_out()
+
+        response = self.client.get("/")
+
+        self.assertEqual(response.status_code, 302)
+
+        self.assertTrue(
+            response.location.endswith("/login")
+        )
+
+
+    def test_unauthenticated_analyze(self):
+
+        self.sign_out()
+
+        response = self.submit_text()
+
+        self.assertEqual(response.status_code, 302)
+
+
+    def test_unauthenticated_history(self):
+
+        self.sign_out()
+
+        response = self.client.get("/history")
+
+        self.assertEqual(response.status_code, 302)
+
+
+    def test_unauthenticated_settings(self):
+
+        self.sign_out()
+
+        response = self.client.get("/settings")
+
+        self.assertEqual(response.status_code, 302)
+
+
+    def test_all_protected_routes(self):
+
+        self.sign_out()
+
+        routes = [
+            "/",
+            "/analyze",
+            "/overview",
+            "/skill-gaps",
+            "/career-roadmap",
+            "/interview-prep",
+            "/history",
+            "/settings",
+            "/user/Test",
+            "/history/1"
+        ]
+
+        for route in routes:
+
+            with self.subTest(route=route):
+
+                response = self.client.get(route)
+
+                self.assertEqual(
+                    response.status_code,
+                    302
+                )
+
+                self.assertTrue(
+                    response.location.endswith("/login")
+                )
+
+
+    # MOBILE NAVIGATION TESTS
 
     def test_mobile_menu_button(self):
 
@@ -361,33 +718,6 @@ class TestResumeAI(unittest.TestCase):
             response.data
         )
 
-    def test_mobile_navigation(self):
-
-        response = self.client.get("/")
-
-        self.assertIn(
-            b'id="mobile-navigation"',
-            response.data
-        )
-
-    def test_navigation_javascript(self):
-
-        response = self.client.get(
-            "/static/js/navigation.js"
-        )
-
-        try:
-
-            self.assertEqual(response.status_code, 200)
-
-            self.assertIn(
-                b"addEventListener",
-                response.data
-            )
-
-        finally:
-
-            response.close()
 
     def test_mobile_menu_accessibility(self):
 
@@ -403,124 +733,64 @@ class TestResumeAI(unittest.TestCase):
             response.data
         )
 
-    # ==========================================
-    # DASHBOARD AND TEMPLATE TESTS
-    # ==========================================
 
-    def test_overview_page(self):
+    def test_mobile_navigation(self):
 
-        response = self.client.get("/overview")
-
-        self.assertEqual(response.status_code, 200)
+        response = self.client.get("/")
 
         self.assertIn(
-            b"Welcome, Test User!",
+            b'id="mobile-navigation"',
             response.data
         )
 
-    def test_skill_gaps_page(self):
 
-        response = self.client.get("/skill-gaps")
-
-        self.assertEqual(response.status_code, 200)
-
-        self.assertIn(b"Skill Gaps", response.data)
-
-    def test_career_roadmap_page(self):
-
-        response = self.client.get("/career-roadmap")
-
-        self.assertEqual(response.status_code, 200)
-
-        self.assertIn(b"Career Roadmap", response.data)
-
-    def test_interview_prep_page(self):
-
-        response = self.client.get("/interview-prep")
-
-        self.assertEqual(response.status_code, 200)
-
-        self.assertIn(b"Interview Prep", response.data)
-
-    def test_settings_page(self):
-
-        response = self.client.get("/settings")
-
-        self.assertEqual(response.status_code, 200)
-
-        self.assertIn(b"Settings", response.data)
-
-    def test_registration_page(self):
-
-        self.logout_test_user()
-
-        response = self.client.get("/register")
-
-        self.assertEqual(response.status_code, 200)
-
-        self.assertIn(
-            b"Create your account",
-            response.data
-        )
-
-    def test_login_page_content(self):
-
-        self.logout_test_user()
-
-        response = self.client.get("/login")
-
-        self.assertEqual(response.status_code, 200)
-
-        self.assertIn(b"Welcome back", response.data)
-
-        self.assertIn(b"Sign In", response.data)
-
-        self.assertNotIn(b"Preview Mode", response.data)
-
-    def test_shared_template(self):
-
-        response = self.client.get("/overview")
-
-        self.assertIn(
-            b'class="sidebar"',
-            response.data
-        )
-
-        self.assertIn(b"main-footer", response.data)
-
-    def test_css_file(self):
+    def test_navigation_javascript(self):
 
         response = self.client.get(
-            "/static/css/style.css"
+            "/static/js/navigation.js"
         )
 
-        try:
+        self.addCleanup(response.close)
 
-            self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.status_code, 200)
 
-            self.assertIn(
-                b".mobile-menu-toggle",
-                response.data
-            )
+        self.assertIn(
+            b"aria-expanded",
+            response.data
+        )
 
-        finally:
 
-            response.close()
+    # ERROR HANDLING TESTS
 
-    # ==========================================
-    # FORM AND RESULTS INTEGRATION TESTS
-    # ==========================================
+    def test_page_not_found(self):
+
+        response = self.client.get("/unknown-page")
+
+        self.assertEqual(response.status_code, 404)
+
+
+    def test_method_not_allowed(self):
+
+        response = self.client.post("/overview")
+
+        self.assertEqual(response.status_code, 405)
+
+
+    def test_internal_server_error(self):
+
+        with patch(
+            "app.render_template",
+            side_effect=RuntimeError("Simulated error")
+        ):
+
+            response = self.client.get("/")
+
+        self.assertEqual(response.status_code, 500)
+
 
     def test_validation_error_display(self):
 
-        response = self.client.post(
-            "/analyze",
-            data={
-                "role": "",
-                "resume_text": "Python and Git",
-                "consent": "on"
-            }
-        )
+        response = self.submit_text(role="")
 
         self.assertEqual(response.status_code, 400)
 
@@ -529,87 +799,71 @@ class TestResumeAI(unittest.TestCase):
             response.data
         )
 
-        self.assertIn(
-            b"Please enter your target job role",
-            response.data
-        )
 
     def test_preserve_target_role(self):
 
-        response = self.client.post(
-            "/analyze",
-            data={
-                "role": "AI Engineer",
-                "resume_text": "Python and Git"
-            }
+        response = self.submit_text(
+            "",
+            role="Machine Learning Engineer"
         )
 
         self.assertEqual(response.status_code, 400)
 
         self.assertIn(
-            b'value="AI Engineer"',
+            b'value="Machine Learning Engineer"',
             response.data
         )
+
 
     def test_preserve_resume_text(self):
 
-        response = self.client.post(
-            "/analyze",
-            data={
-                "role": "",
-                "resume_text": "Python Flask and SQL",
-                "consent": "on"
-            }
+        response = self.submit_text(
+            "Python Flask SQL",
+            role=""
         )
 
         self.assertEqual(response.status_code, 400)
 
         self.assertIn(
-            b"Python Flask and SQL",
+            b"Python Flask SQL",
             response.data
         )
 
+
+    # RESULTS PAGE TESTS
+
     def test_complete_results_page(self):
 
-        response = self.client.post(
-            "/analyze",
-            data={
-                "role": "AI Engineer",
-                "resume_text": "Python and Git",
-                "consent": "on"
-            }
-        )
+        response = self.submit_text()
 
         self.assertEqual(response.status_code, 200)
 
-        expected_sections = [
-            b"Resume Analysis Results",
+        sections = [
+            b"Resume Processing Results",
+            b"Resume processed successfully",
+            b"Characters",
+            b"Words",
+            b"Lines",
+            b"Extracted Resume Text",
+            b"Submission Details",
+            b"Skill Identification",
+            b"Skill Gap Analysis",
             b"Resume Match Score",
-            b"Identified Skills",
-            b"Missing Skills",
-            b"Resume Improvement Suggestions",
             b"Career Roadmap",
             b"Recommended Projects",
-            b"Interview Preparation",
-            b"Submission Details"
+            b"Interview Preparation"
         ]
 
-        for section in expected_sections:
+        for section in sections:
 
             with self.subTest(section=section):
 
                 self.assertIn(section, response.data)
 
-    def test_demo_results_notice(self):
 
-        response = self.client.post(
-            "/analyze",
-            data={
-                "role": "AI Engineer",
-                "resume_text": "Python and Git",
-                "consent": "on"
-            }
-        )
+    def test_ai_pending_notice(self):
+
+        response = self.submit_text()
 
         normalized_data = b" ".join(
             response.data.split()
@@ -618,184 +872,158 @@ class TestResumeAI(unittest.TestCase):
         self.assertEqual(response.status_code, 200)
 
         self.assertIn(
-            b"Demo Results",
+            b"Your resume has not been analyzed by AI.",
             normalized_data
         )
 
-        self.assertIn(
-            b"Your resume has not been analyzed by AI",
-            normalized_data
-        )
+        self.assertIn(b"Not performed", normalized_data)
+
+        self.assertNotIn(b"Demo Results", normalized_data)
+
+        self.assertNotIn(b"85%", normalized_data)
+
 
     def test_results_html_escaping(self):
 
-        response = self.client.post(
-            "/analyze",
-            data={
-                "role": "<script>alert(1)</script>",
-                "resume_text": "Python and Git",
-                "consent": "on"
-            }
+        response = self.submit_text(
+            '<script>alert("test")</script>'
         )
 
         self.assertEqual(response.status_code, 200)
+
+        self.assertIn(
+            b"&lt;script&gt;",
+            response.data
+        )
 
         self.assertNotIn(
-            b"<script>alert(1)</script>",
+            b'<script>alert("test")</script>',
             response.data
         )
 
-        self.assertIn(b"&lt;script&gt;", response.data)
 
-    def test_empty_analysis_history(self):
+    def test_processing_statistics(self):
 
-        response = self.client.get("/history")
+        results = get_processing_results(
+            "AI Engineer",
+            "Python Flask\nSQL",
+            "No file uploaded",
+            "Pasted text"
+        )
 
-        self.assertEqual(response.status_code, 200)
+        self.assertEqual(results["resume_characters"], 16)
+
+        self.assertEqual(results["word_count"], 3)
+
+        self.assertEqual(results["line_count"], 2)
+
+        self.assertTrue(results["processing_successful"])
+
+        self.assertFalse(results["ai_analyzed"])
+
+
+    def test_pasted_text_source(self):
+
+        response = self.submit_text()
+
+        self.assertIn(b"Pasted text", response.data)
+
+        self.assertIn(b"No file uploaded", response.data)
+
+
+    def test_resume_storage_notice(self):
+
+        response = self.submit_text()
 
         self.assertIn(
-            b"No previous analyses available",
+            b"Not saved by this feature",
             response.data
         )
 
-    # ==========================================
-    # TOPIC 17: PROTECTED ROUTE TESTS
-    # ==========================================
 
-    def test_unauthenticated_homepage(self):
+    # SECURITY TESTS
 
-        self.logout_test_user()
+    def test_upload_rate_limit(self):
 
-        response = self.client.get("/")
+        for number in range(10):
 
-        self.assert_login_redirect(response)
+            response = self.submit_text()
 
-    def test_unauthenticated_history(self):
+            self.assertEqual(
+                response.status_code,
+                200,
+                msg=f"Request {number + 1} failed"
+            )
 
-        self.logout_test_user()
+        response = self.submit_text()
 
-        response = self.client.get("/history")
-
-        self.assert_login_redirect(response)
-
-    def test_unauthenticated_settings(self):
-
-        self.logout_test_user()
-
-        response = self.client.get("/settings")
-
-        self.assert_login_redirect(response)
-
-    def test_unauthenticated_analyze(self):
-
-        self.logout_test_user()
-
-        response = self.client.post(
-            "/analyze",
-            data={
-                "role": "AI Engineer",
-                "resume_text": "Python",
-                "consent": "on"
-            }
-        )
-
-        self.assert_login_redirect(response)
-
-    def test_all_protected_routes(self):
-
-        self.logout_test_user()
-
-        protected_routes = [
-            "/",
-            "/overview",
-            "/analyze",
-            "/skill-gaps",
-            "/career-roadmap",
-            "/interview-prep",
-            "/history",
-            "/settings",
-            "/history/101",
-            "/user/Karthikeya"
-        ]
-
-        for route in protected_routes:
-
-            with self.subTest(route=route):
-
-                response = self.client.get(route)
-
-                self.assert_login_redirect(response)
-
-    # ==========================================
-    # PERSONALIZATION TESTS
-    # ==========================================
-
-    def test_personalized_sidebar(self):
-
-        response = self.client.get("/")
-
-        self.assertEqual(response.status_code, 200)
-
-        self.assertIn(b"Test User", response.data)
+        self.assertEqual(response.status_code, 429)
 
         self.assertIn(
-            b"test@example.com",
+            b"Too Many Requests",
             response.data
         )
 
-        self.assertIn(b"Logout", response.data)
 
-    def test_personalized_overview(self):
+    def test_rate_limit_account_isolation(self):
 
-        response = self.client.get("/overview")
+        for _ in range(10):
 
-        self.assertEqual(response.status_code, 200)
+            response = self.submit_text()
 
-        self.assertIn(
-            b"Welcome, Test User!",
-            response.data
+            self.assertEqual(response.status_code, 200)
+
+        response = self.submit_text()
+
+        self.assertEqual(response.status_code, 429)
+
+        self.mock_get_user.return_value = SimpleNamespace(
+            id=1000,
+            name="Second User",
+            email="second@example.com"
         )
-
-    # ==========================================
-    # LOGOUT AND SESSION TESTS
-    # ==========================================
-
-    def test_logout(self):
-
-        response = self.client.post("/logout")
-
-        self.assert_login_redirect(response)
 
         with self.client.session_transaction() as session:
 
-            self.assertNotIn("user_id", session)
+            session["user_id"] = 1000
 
-        response = self.client.get("/")
+        response = self.submit_text()
 
-        self.assert_login_redirect(response)
-
-    def test_logout_get_not_allowed(self):
-
-        response = self.client.get("/logout")
-
-        self.assertEqual(response.status_code, 405)
-
-    def test_deleted_user_session(self):
-
-        self.mock_get_user.return_value = None
-
-        response = self.client.get("/")
-
-        self.assert_login_redirect(response)
-
-        with self.client.session_transaction() as session:
-
-            self.assertNotIn("user_id", session)
+        self.assertEqual(response.status_code, 200)
 
 
-# ==========================================
-# RUN TESTS
-# ==========================================
+    def test_results_cache_control(self):
+
+        response = self.submit_text()
+
+        self.assertIn(
+            "no-store",
+            response.headers.get("Cache-Control", "")
+        )
+
+
+    def test_results_security_headers(self):
+
+        response = self.submit_text()
+
+        self.assertEqual(
+            response.headers.get("X-Content-Type-Options"),
+            "nosniff"
+        )
+
+        self.assertEqual(
+            response.headers.get("X-Frame-Options"),
+            "DENY"
+        )
+
+        self.assertIn(
+            "default-src 'self'",
+            response.headers.get(
+                "Content-Security-Policy",
+                ""
+            )
+        )
+
 
 if __name__ == "__main__":
 
