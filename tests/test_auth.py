@@ -12,7 +12,6 @@ from sqlalchemy.exc import IntegrityError
 # ==========================================
 
 if os.getenv("RESUMEAI_TESTING") != "1":
-
     raise RuntimeError(
         "Set RESUMEAI_TESTING=1 before running tests."
     )
@@ -52,29 +51,34 @@ class TestAuthentication(unittest.TestCase):
         self.client = app.test_client()
 
         self.name = "Automated Test User"
-
         self.email = "automated@example.com"
-
         self.password = "TestPassword@123"
+
+        self.addCleanup(limiter.reset)
 
         with app.app_context():
 
-            # Prevent accidental changes to TiDB.
-            if (
-                db.engine.dialect.name != "sqlite"
-                or db.engine.url.database != ":memory:"
-            ):
+            self.verify_test_database()
 
-                raise RuntimeError(
-                    "Tests require an in-memory SQLite database."
-                )
+            self.addCleanup(self.cleanup_database)
 
             db.create_all()
 
-        self.addCleanup(self.cleanup_database)
-
         limiter.reset()
 
+    # ======================================
+    # DATABASE SAFETY
+    # ======================================
+
+    def verify_test_database(self):
+
+        if (
+            db.engine.dialect.name != "sqlite"
+            or db.engine.url.database != ":memory:"
+        ):
+            raise RuntimeError(
+                "Tests require an in-memory SQLite database."
+            )
 
     # ======================================
     # DATABASE CLEANUP
@@ -84,21 +88,19 @@ class TestAuthentication(unittest.TestCase):
 
         with app.app_context():
 
-            if (
-                db.engine.dialect.name != "sqlite"
-                or db.engine.url.database != ":memory:"
-            ):
+            self.verify_test_database()
 
-                raise RuntimeError(
-                    "Refusing to delete a non-test database."
-                )
+            try:
 
-            db.session.remove()
+                db.session.remove()
 
-            db.drop_all()
+                db.drop_all()
 
-        limiter.reset()
+            finally:
 
+                db.session.remove()
+
+                db.engine.dispose()
 
     # ======================================
     # HELPER: GET CSRF TOKEN
@@ -107,6 +109,8 @@ class TestAuthentication(unittest.TestCase):
     def get_csrf_token(self, page):
 
         response = self.client.get(page)
+
+        self.addCleanup(response.close)
 
         self.assertEqual(response.status_code, 200)
 
@@ -121,7 +125,6 @@ class TestAuthentication(unittest.TestCase):
         )
 
         return match.group(1)
-
 
     # ======================================
     # HELPER: CREATE TEST USER
@@ -144,7 +147,6 @@ class TestAuthentication(unittest.TestCase):
 
             return user.id
 
-
     # ======================================
     # HELPER: COUNT USERS
     # ======================================
@@ -156,7 +158,6 @@ class TestAuthentication(unittest.TestCase):
             return db.session.execute(
                 select(func.count()).select_from(User)
             ).scalar_one()
-
 
     # ======================================
     # HELPER: REGISTER
@@ -174,11 +175,14 @@ class TestAuthentication(unittest.TestCase):
 
         data.update(changes)
 
-        return self.client.post(
+        response = self.client.post(
             "/register",
             data=data
         )
 
+        self.addCleanup(response.close)
+
+        return response
 
     # ======================================
     # HELPER: LOGIN
@@ -194,11 +198,14 @@ class TestAuthentication(unittest.TestCase):
 
         data.update(changes)
 
-        return self.client.post(
+        response = self.client.post(
             "/login",
             data=data
         )
 
+        self.addCleanup(response.close)
+
+        return response
 
     # ======================================
     # CATEGORY 1: DATABASE AND USER MODEL
@@ -222,7 +229,6 @@ class TestAuthentication(unittest.TestCase):
 
         self.assertEqual(self.count_users(), 0)
 
-
     # TEST 2
     def test_create_user_model(self):
 
@@ -233,13 +239,9 @@ class TestAuthentication(unittest.TestCase):
             user = db.session.get(User, user_id)
 
             self.assertIsNotNone(user)
-
             self.assertEqual(user.name, self.name)
-
             self.assertEqual(user.email, self.email)
-
             self.assertIsNotNone(user.created_at)
-
 
     # TEST 3
     def test_password_is_hashed(self):
@@ -257,7 +259,6 @@ class TestAuthentication(unittest.TestCase):
 
             self.assertTrue(user.password_hash)
 
-
     # TEST 4
     def test_password_verification(self):
 
@@ -274,7 +275,6 @@ class TestAuthentication(unittest.TestCase):
             self.assertFalse(
                 user.check_password("WrongPassword")
             )
-
 
     # TEST 5
     def test_database_unique_email_constraint(self):
@@ -304,7 +304,6 @@ class TestAuthentication(unittest.TestCase):
 
         self.assertEqual(self.count_users(), 1)
 
-
     # ======================================
     # CATEGORY 2: USER REGISTRATION
     # 7 TESTS
@@ -333,7 +332,6 @@ class TestAuthentication(unittest.TestCase):
                 user.check_password(self.password)
             )
 
-
     # TEST 7
     def test_duplicate_registration(self):
 
@@ -349,7 +347,6 @@ class TestAuthentication(unittest.TestCase):
         )
 
         self.assertEqual(self.count_users(), 1)
-
 
     # TEST 8
     def test_invalid_registration_email(self):
@@ -367,7 +364,6 @@ class TestAuthentication(unittest.TestCase):
 
         self.assertEqual(self.count_users(), 0)
 
-
     # TEST 9
     def test_missing_registration_name(self):
 
@@ -381,7 +377,6 @@ class TestAuthentication(unittest.TestCase):
         )
 
         self.assertEqual(self.count_users(), 0)
-
 
     # TEST 10
     def test_short_registration_password(self):
@@ -400,7 +395,6 @@ class TestAuthentication(unittest.TestCase):
 
         self.assertEqual(self.count_users(), 0)
 
-
     # TEST 11
     def test_registration_password_mismatch(self):
 
@@ -416,7 +410,6 @@ class TestAuthentication(unittest.TestCase):
         )
 
         self.assertEqual(self.count_users(), 0)
-
 
     # TEST 12
     def test_registration_email_normalization(self):
@@ -434,7 +427,6 @@ class TestAuthentication(unittest.TestCase):
             ).scalar_one()
 
             self.assertEqual(user.email, self.email)
-
 
     # ======================================
     # CATEGORY 3: USER LOGIN
@@ -462,7 +454,6 @@ class TestAuthentication(unittest.TestCase):
                 user_id
             )
 
-
     # TEST 14
     def test_login_wrong_password(self):
 
@@ -483,7 +474,6 @@ class TestAuthentication(unittest.TestCase):
 
             self.assertNotIn("user_id", session)
 
-
     # TEST 15
     def test_login_unknown_email(self):
 
@@ -498,7 +488,6 @@ class TestAuthentication(unittest.TestCase):
             response.data
         )
 
-
     # TEST 16
     def test_login_missing_email(self):
 
@@ -511,7 +500,6 @@ class TestAuthentication(unittest.TestCase):
             response.data
         )
 
-
     # TEST 17
     def test_login_missing_password(self):
 
@@ -523,7 +511,6 @@ class TestAuthentication(unittest.TestCase):
             b"Please enter your email and password.",
             response.data
         )
-
 
     # TEST 18
     def test_login_email_normalization(self):
@@ -539,7 +526,6 @@ class TestAuthentication(unittest.TestCase):
         with self.client.session_transaction() as session:
 
             self.assertIn("user_id", session)
-
 
     # ======================================
     # CATEGORY 4: SESSIONS AND LOGOUT
@@ -562,7 +548,6 @@ class TestAuthentication(unittest.TestCase):
             1800
         )
 
-
     # TEST 20
     def test_session_persists_between_requests(self):
 
@@ -572,9 +557,13 @@ class TestAuthentication(unittest.TestCase):
 
         response = self.client.get("/")
 
+        self.addCleanup(response.close)
+
         self.assertEqual(response.status_code, 200)
 
         response = self.client.get("/overview")
+
+        self.addCleanup(response.close)
 
         self.assertEqual(response.status_code, 200)
 
@@ -582,7 +571,6 @@ class TestAuthentication(unittest.TestCase):
             b"Automated Test User",
             response.data
         )
-
 
     # TEST 21
     def test_logout_clears_authenticated_session(self):
@@ -598,6 +586,8 @@ class TestAuthentication(unittest.TestCase):
             data={"csrf_token": token}
         )
 
+        self.addCleanup(response.close)
+
         self.assertEqual(response.status_code, 302)
 
         self.assertTrue(
@@ -610,8 +600,9 @@ class TestAuthentication(unittest.TestCase):
 
         response = self.client.get("/")
 
-        self.assertEqual(response.status_code, 302)
+        self.addCleanup(response.close)
 
+        self.assertEqual(response.status_code, 302)
 
     # TEST 22
     def test_guest_cannot_access_protected_routes(self):
@@ -635,6 +626,8 @@ class TestAuthentication(unittest.TestCase):
 
                 response = self.client.get(route)
 
+                self.addCleanup(response.close)
+
                 self.assertEqual(
                     response.status_code,
                     302
@@ -645,7 +638,6 @@ class TestAuthentication(unittest.TestCase):
                         "/login"
                     )
                 )
-
 
     # ======================================
     # CATEGORY 5: CSRF PROTECTION
@@ -663,13 +655,14 @@ class TestAuthentication(unittest.TestCase):
             }
         )
 
+        self.addCleanup(response.close)
+
         self.assertEqual(response.status_code, 400)
 
         self.assertIn(
             b"Invalid Security Token",
             response.data
         )
-
 
     # TEST 24
     def test_registration_without_csrf_token(self):
@@ -684,6 +677,8 @@ class TestAuthentication(unittest.TestCase):
             }
         )
 
+        self.addCleanup(response.close)
+
         self.assertEqual(response.status_code, 400)
 
         self.assertIn(
@@ -693,7 +688,6 @@ class TestAuthentication(unittest.TestCase):
 
         self.assertEqual(self.count_users(), 0)
 
-
     # TEST 25
     def test_logout_without_csrf_token(self):
 
@@ -702,6 +696,8 @@ class TestAuthentication(unittest.TestCase):
         self.login_user()
 
         response = self.client.post("/logout")
+
+        self.addCleanup(response.close)
 
         self.assertEqual(response.status_code, 400)
 
@@ -713,7 +709,6 @@ class TestAuthentication(unittest.TestCase):
         with self.client.session_transaction() as session:
 
             self.assertIn("user_id", session)
-
 
     # TEST 26
     def test_invalid_csrf_token(self):
@@ -734,7 +729,6 @@ class TestAuthentication(unittest.TestCase):
         with self.client.session_transaction() as session:
 
             self.assertNotIn("user_id", session)
-
 
     # ======================================
     # CATEGORY 6: RATE LIMITING
@@ -770,7 +764,6 @@ class TestAuthentication(unittest.TestCase):
             response.data
         )
 
-
     # TEST 28
     def test_registration_rate_limit(self):
 
@@ -798,7 +791,6 @@ class TestAuthentication(unittest.TestCase):
 
         self.assertEqual(self.count_users(), 1)
 
-
     # ======================================
     # CATEGORY 7: SECURITY HEADERS
     # 2 TESTS
@@ -808,6 +800,8 @@ class TestAuthentication(unittest.TestCase):
     def test_security_response_headers(self):
 
         response = self.client.get("/login")
+
+        self.addCleanup(response.close)
 
         self.assertEqual(response.status_code, 200)
 
@@ -840,7 +834,6 @@ class TestAuthentication(unittest.TestCase):
             response.headers["Cache-Control"],
             "no-store"
         )
-
 
     # TEST 30
     def test_session_cookie_security(self):

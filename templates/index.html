@@ -1,87 +1,74 @@
 
 {% extends "base.html" %}
 
-{% from "components/macros.html" import icon, stat_card, insight_card %}
+{% from "components/macros.html" import
+    stat_card, insight_card %}
 
 {% block title %}Analyze Resume | ResumeAI{% endblock %}
 
 {% block content %}
 
 <header class="page-header">
-
     <div>
-
-        <div class="breadcrumb">
-            Workspace / Resume Analyzer
-        </div>
-
-        <h1>{{ dashboard.page_title }}</h1>
-
-        <p>{{ dashboard.description }}</p>
-
+        <h1>Analyze Resume</h1>
+        <p>
+            Discover your skills and prepare for
+            your next career opportunity.
+        </p>
     </div>
 
-    <span class="processing-mode">
-        Document Processing
+    <span class="local-ai-badge">
+        Local AI
     </span>
-
 </header>
-
 
 <section class="stats-grid">
 
-    {% for stat in dashboard.statistics %}
+    {{ stat_card(
+        "AI Model",
+        "Qwen3 4B",
+        "Local AI inference",
+        "target"
+    ) }}
 
-        {{ stat_card(
-            stat.title,
-            stat.value,
-            stat.description,
-            stat.icon
-        ) }}
+    {{ stat_card(
+        "API Cost",
+        "₹0",
+        "No paid AI API",
+        "chart"
+    ) }}
 
-    {% endfor %}
+    {{ stat_card(
+        "Privacy",
+        "Protected",
+        "Privacy filtering enabled",
+        "shield"
+    ) }}
 
 </section>
 
-
 <div class="dashboard-grid">
 
-    <section class="analysis-card" id="analyze">
+    <section class="workspace-card">
 
-        <div class="card-heading">
+        <h2>New Analysis</h2>
 
-            <h2>New Analysis</h2>
-
-            <p>
-                Upload your resume or paste your resume text
-                to begin.
-            </p>
-
-        </div>
-
+        <p>
+            Upload your resume or paste its text
+            to receive AI-powered career guidance.
+        </p>
 
         {% if error %}
-
-            <div class="error-message" role="alert">
-
-                <h3>Unable to submit resume</h3>
-
-                <p>{{ error }}</p>
-
-                <small>
-                    If you selected a file,
-                    please select it again.
-                </small>
-
-            </div>
-
+        <div class="ai-error-message" role="alert">
+            {{ error }}
+        </div>
         {% endif %}
-
 
         <form
             action="{{ url_for('analyze') }}"
             method="POST"
             enctype="multipart/form-data"
+            class="resume-form"
         >
 
             <input
@@ -89,7 +76,6 @@
                 name="csrf_token"
                 value="{{ csrf_token() }}"
             >
-
 
             <div class="form-group">
 
@@ -109,7 +95,6 @@
 
             </div>
 
-
             <div class="form-group">
 
                 <label for="resume">
@@ -118,10 +103,6 @@
 
                 <div class="upload-area">
 
-                    {{ icon("upload") }}
-
-                    <p>Choose your resume document</p>
-
                     <input
                         type="file"
                         id="resume"
@@ -129,23 +110,21 @@
                         accept=".pdf,.docx"
                     >
 
+                    <p>
+                        Supported formats: PDF and DOCX
+                    </p>
+
                     <small>
-                        PDF or DOCX only.
-                        Total submission limit: 5 MB.
-                        PDF limit: 20 pages.
+                        Total request limit: 5 MB
                     </small>
 
                 </div>
 
             </div>
 
-
-            <div class="separator">
-
-                <span>OR</span>
-
+            <div class="ai-form-divider">
+                OR
             </div>
-
 
             <div class="form-group">
 
@@ -156,103 +135,115 @@
                 <textarea
                     id="resume_text"
                     name="resume_text"
-                    rows="6"
-                    maxlength="50000"
-                    placeholder="Paste your resume content here..."
+                    rows="9"
+                    maxlength="6000"
+                    placeholder="Paste your resume here..."
                 >{{ resume_text | default('') }}</textarea>
 
                 <small>
-                    Maximum 50,000 characters.
+                    AI input limit: 6,000 characters.
+                    Longer documents may also exceed
+                    the model's context budget.
                 </small>
 
             </div>
 
+            <div class="ai-privacy-notice">
 
-            <div class="privacy-notice">
+                <h3>Privacy and AI Processing</h3>
 
-                {{ icon("shield") }}
+                <p>
+                    Your resume will be processed
+                    using the local Qwen3 AI model.
+                </p>
 
-                <div>
+                <p>
+                    Recognized personal information
+                    will be masked before AI analysis.
+                    Please remove unnecessary sensitive
+                    information before submitting.
+                </p>
 
-                    <strong>Resume privacy</strong>
+                <p>
+                    This feature does not intentionally
+                    save your resume or analysis
+                    permanently. Account information
+                    is managed separately.
+                </p>
 
-                    <p>
-                        Your resume is processed for this request.
-                        Resume files and extracted text are not
-                        permanently saved by this feature.
-                        AI analysis is not enabled yet.
-                        Use sample resume data during development.
-                    </p>
-
-                </div>
+                <p>
+                    AI recommendations may contain
+                    errors. Review them before use.
+                </p>
 
             </div>
 
-
-            <label class="consent-label">
+            <label class="ai-consent-label">
 
                 <input
                     type="checkbox"
                     name="consent"
-                    required
+                    id="consent"
                     {% if consent %}checked{% endif %}
+                    required
                 >
 
                 <span>
-                    I consent to processing my resume
-                    for career guidance.
+                    I consent to resume processing,
+                    privacy filtering and local
+                    AI analysis.
                 </span>
 
             </label>
 
-
             <button
                 type="submit"
-                class="analyze-btn"
+                class="ai-submit-btn"
             >
-
-                Process Resume
-
+                Analyze Resume with AI
             </button>
+
+            <p class="ai-wait-note">
+                AI analysis may take several seconds
+                or longer. Please submit only once
+                and wait for the results.
+            </p>
 
         </form>
 
     </section>
 
+    <aside class="workspace-card">
 
-    <aside class="insights-card">
+        <h2>AI Insights</h2>
 
-        <h2>Your Insights</h2>
+        {{ insight_card(
+            "Skill Identification",
+            "Identify technical skills mentioned
+            in your resume.",
+            "target"
+        ) }}
 
-        <div class="score-circle">
+        {{ insight_card(
+            "Skill Recommendations",
+            "Discover relevant skills not evidenced
+            in your resume.",
+            "chart"
+        ) }}
 
-            <span>--</span>
+        {{ insight_card(
+            "Career Guidance",
+            "Receive recommendations based on
+            your target job role.",
+            "roadmap"
+        ) }}
 
-        </div>
-
-        <p>{{ dashboard.status }}</p>
-
-        {% for insight in dashboard.insights %}
-
-            {{ insight_card(
-                insight.title,
-                insight.description,
-                insight.icon
-            ) }}
-
-        {% endfor %}
-
-        <div class="processing-note">
-
-            <strong>Document processing available</strong>
-
-            <p>
-                Resume extraction and validation are ready.
-                AI-powered insights will be enabled
-                in a future update.
-            </p>
-
-        </div>
+        {{ insight_card(
+            "Local AI Processing",
+            "Generate analysis using Ollama
+            without paid AI API requests.",
+            "shield"
+        ) }}
 
     </aside>
 

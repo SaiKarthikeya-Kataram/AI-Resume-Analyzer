@@ -39,7 +39,9 @@ from resume_parser import (
     MAX_FILE_SIZE,
     MAX_RESUME_CHARACTERS
 )
-
+from private_ai_service import analyze_resume_privately
+from ai_service import AIServiceError
+from resume_privacy import PrivacyError
 
 # APPLICATION CONFIGURATION
 
@@ -226,6 +228,7 @@ def get_dashboard():
 
 # RESUME PROCESSING RESULTS
 
+
 def get_processing_results(
     role,
     resume_text,
@@ -235,16 +238,14 @@ def get_processing_results(
 
     return {
         "role": role,
-
         "filename": filename,
-
         "source": source,
-
-        "resume_text": resume_text,
 
         "resume_characters": len(resume_text),
 
-        "word_count": len(resume_text.split()),
+        "word_count": len(
+            resume_text.split()
+        ),
 
         "line_count": sum(
             1
@@ -253,7 +254,6 @@ def get_processing_results(
         ),
 
         "processing_successful": True,
-
         "ai_analyzed": False
     }
 
@@ -548,6 +548,10 @@ def analyze():
 
     if request.method == "POST":
 
+        # ==================================
+        # 1. RECEIVE FORM DATA
+        # ==================================
+
         role = request.form.get(
             "role", ""
         ).strip()
@@ -568,23 +572,30 @@ def analyze():
             resume_file and resume_file.filename
         )
 
-        has_text = bool(resume_text.strip())
+        has_text = bool(
+            resume_text.strip()
+        )
+
+        # ==================================
+        # 2. VALIDATE FORM DATA
+        # ==================================
 
         if not role:
 
             return validation_error(
                 "Please enter your target job role.",
                 role,
-                resume_text,
+                "",
                 consent
             )
 
         if len(role) > MAX_ROLE_LENGTH:
 
             return validation_error(
-                "Target job role must not exceed 100 characters.",
-                role,
-                resume_text,
+                "Target job role must not exceed "
+                "100 characters.",
+                "",
+                "",
                 consent
             )
 
@@ -593,7 +604,7 @@ def analyze():
             return validation_error(
                 "Please provide your consent.",
                 role,
-                resume_text,
+                "",
                 consent
             )
 
@@ -602,24 +613,31 @@ def analyze():
             return validation_error(
                 "Please upload or paste your resume.",
                 role,
-                resume_text,
+                "",
                 consent
             )
 
         if has_text and has_file:
 
             return validation_error(
-                "Please choose only one resume input method.",
+                "Please choose only one resume "
+                "input method.",
                 role,
-                resume_text,
+                "",
                 consent
             )
 
         try:
 
+            # ==================================
+            # 3. PROCESS RESUME DOCUMENT
+            # ==================================
+
             if has_file:
 
-                original_filename = resume_file.filename
+                original_filename = (
+                    resume_file.filename
+                )
 
                 try:
 
@@ -631,13 +649,17 @@ def analyze():
 
                     resume_file.close()
 
-                processed_text = process_uploaded_resume(
-                    original_filename,
-                    file_data
+                processed_text = (
+                    process_uploaded_resume(
+                        original_filename,
+                        file_data
+                    )
                 )
 
                 filename = Path(
-                    original_filename.replace("\\", "/")
+                    original_filename.replace(
+                        "\\", "/"
+                    )
                 ).name
 
                 source = (
@@ -648,13 +670,18 @@ def analyze():
 
             else:
 
-                processed_text = process_pasted_resume(
-                    resume_text
+                processed_text = (
+                    process_pasted_resume(
+                        resume_text
+                    )
                 )
 
                 filename = "No file uploaded"
-
                 source = "Pasted text"
+
+            # ==================================
+            # 4. DOCUMENT PROCESSING STATISTICS
+            # ==================================
 
             results = get_processing_results(
                 role,
@@ -664,13 +691,45 @@ def analyze():
             )
 
             app.logger.info(
-                "Resume processing completed successfully"
+                "Resume processing completed."
+            )
+
+            # ==================================
+            # 5. GENERATE PRIVATE AI ANALYSIS
+            # ==================================
+
+            ai_result = analyze_resume_privately(
+                resume_text=processed_text,
+                target_role=role,
+                consent=consent
+            )
+
+            # ==================================
+            # 6. PREPARE WEBSITE RESULTS
+            # ==================================
+
+            results["ai_analyzed"] = True
+
+            results["analysis"] = (
+                ai_result["analysis"]
+            )
+
+            results["metadata"] = (
+                ai_result["metadata"]
+            )
+
+            app.logger.info(
+                "Local AI analysis completed."
             )
 
             return render_template(
                 "results.html",
                 results=results
             )
+
+        # ==================================
+        # 7. DOCUMENT PROCESSING ERRORS
+        # ==================================
 
         except ResumeParserError as error:
 
@@ -685,18 +744,50 @@ def analyze():
                 else 400
             )
 
-            safe_text = (
-                resume_text
-                if len(resume_text) <= MAX_RESUME_CHARACTERS
-                else ""
+            return validation_error(
+                str(error),
+                role,
+                "",
+                consent,
+                status_code
+            )
+
+        # ==================================
+        # 8. PRIVACY AND CONSENT ERRORS
+        # ==================================
+
+        except PrivacyError as error:
+
+            app.logger.warning(
+                "Privacy validation rejected: %s",
+                error.code
+            )
+
+            return validation_error(
+                str(error),
+                "",
+                "",
+                False,
+                error.status_code
+            )
+
+        # ==================================
+        # 9. AI SERVICE ERRORS
+        # ==================================
+
+        except AIServiceError as error:
+
+            app.logger.warning(
+                "AI analysis failed: %s",
+                error.code
             )
 
             return validation_error(
                 str(error),
                 role,
-                safe_text,
-                consent,
-                status_code
+                "",
+                False,
+                error.status_code
             )
 
     return "GET request received successfully!"

@@ -9882,3 +9882,1431 @@ Day 5 implementation and learning objectives completed.
 Next: Day 6 — LLM API Integration.
 
 ---
+---
+
+# DAY 6 — LOCAL LLM INTEGRATION, AI ENGINEERING AND AUTOMATED TESTING
+
+## 1. Learning Information
+
+- Learning Date: 01 January 2027
+- Documentation Date: 02 January 2027
+- Project: AI-Powered Resume Analyzer & Career Guidance Website
+- Application Name: ResumeAI
+- Developer: Sai Karthikeya Kataram
+- Target Role: AI Engineer
+- Learning Day: 6
+- Total Topics: 26
+- Learning Approach: Theory and practical implementation
+- Documentation Status: Prepared
+- Git Commit and Push: Pending
+
+## 2. Day 6 Objectives
+
+- Understand Artificial Intelligence and Large Language Models.
+- Understand Transformer architecture, tokens and context windows.
+- Learn API communication using HTTP and JSON.
+- Configure a free local AI inference environment.
+- Integrate Ollama and Qwen3 with Python.
+- Implement prompt engineering.
+- Generate and validate structured AI responses.
+- Build a reusable AI service.
+- Implement performance optimization.
+- Handle AI errors, timeouts and retries.
+- Implement AI security and privacy protections.
+- Integrate local AI with the Flask application.
+- Perform automated and real-model integration testing.
+- Resolve testing and database resource cleanup issues.
+
+## 3. Day 6 Topic Completion
+
+| No. | Topic | Status |
+|---|---|---|
+| 01 | AI, ML, DL and Generative AI | Completed |
+| 02 | Large Language Models | Completed |
+| 03 | Transformer Architecture | Completed |
+| 04 | Tokens and Context Windows | Completed |
+| 05 | AI APIs | Completed |
+| 06 | HTTP Requests and Responses | Completed |
+| 07 | JSON Data Format | Completed |
+| 08 | API Keys and Authentication | Completed |
+| 09 | Ollama and Qwen3 Installation | Completed |
+| 10 | Ollama Python SDK | Completed |
+| 11 | First Local LLM API Request | Completed |
+| 12 | Prompt Engineering | Completed |
+| 13 | System Instructions and User Input | Completed |
+| 14 | Model Parameters | Completed |
+| 15 | Structured AI Outputs | Completed |
+| 16 | Reusable Local AI Service | Completed |
+| 17 | Token Usage and Performance Optimization | Completed |
+| 18 | AI API Error Handling | Completed |
+| 19 | Timeouts and Retries | Completed |
+| 20 | Prompt Injection and Hallucinations | Completed |
+| 21 | Resume Privacy and User Consent | Completed |
+| 22 | Ollama and Flask Integration | Completed |
+| 23 | Automated AI Integration Testing | Completed |
+| 24 | Day 6 Revision | Completed |
+| 25 | PROJECT_LOG.md Documentation | Prepared |
+| 26 | Git Commit and GitHub Push | Pending |
+
+## 4. Artificial Intelligence Fundamentals
+
+Learned the relationship between:
+
+- Artificial Intelligence
+- Machine Learning
+- Deep Learning
+- Generative AI
+- Large Language Models
+
+Understood that ResumeAI uses a pretrained generative language model rather than training a new AI model from scratch.
+
+The application uses an LLM to understand resume content, identify existing skills and generate career recommendations.
+
+## 5. Large Language Models
+
+Learned the following concepts:
+
+- Pretrained language models
+- Natural language understanding
+- Text generation
+- Model parameters
+- Inference
+- Training versus inference
+- Local versus cloud-based inference
+- Model hallucinations
+
+Selected a pretrained local language model suitable for the available hardware and project budget.
+
+## 6. Transformer Architecture
+
+Studied the important components of Transformer-based language models:
+
+- Tokenization
+- Token embeddings
+- Positional information
+- Self-attention
+- Multi-head attention
+- Feed-forward neural networks
+- Causal masking
+- Encoder and decoder architectures
+
+Understood that causal masking prevents an autoregressive model from attending to future tokens during prediction.
+
+No custom Transformer model was trained or implemented as part of Day 6.
+
+## 7. Tokens and Context Windows
+
+Learned that language models process tokens rather than directly processing words.
+
+Understood:
+
+- Input tokens
+- Output tokens
+- Context windows
+- Token limits
+- Token estimation
+- Context budget management
+- Response truncation
+
+Configured a 4096-token context window for the local model.
+
+Implemented approximate token estimation and context budget checks before submitting AI requests.
+
+## 8. API Fundamentals
+
+Learned how Application Programming Interfaces enable communication between software components.
+
+Implemented practical exercises covering:
+
+- API requests
+- API responses
+- Request parameters
+- Response data
+- API authentication
+- Local API communication
+- Simulated API responses
+
+Practice file:
+
+`api_practice.py`
+
+Practical verification: 6/6 checks passed.
+
+## 9. HTTP Communication
+
+Learned:
+
+- GET requests
+- POST requests
+- HTTP headers
+- Request bodies
+- Response bodies
+- HTTP status codes
+- Request timeouts
+
+Created a local practice HTTP server and Python client.
+
+Files:
+
+- `http_server_practice.py`
+- `http_client_practice.py`
+
+Verified successful requests, invalid requests and unavailable routes.
+
+Practical verification: 10/10 checks passed.
+
+## 10. JSON Data Format
+
+Learned:
+
+- JSON objects
+- JSON arrays
+- Strings and numbers
+- Boolean values
+- Nested data
+- Serialization
+- Deserialization
+- Invalid JSON handling
+
+Used Python's JSON module to convert dictionaries into JSON and JSON responses into Python objects.
+
+Practice file:
+
+`json_practice.py`
+
+Practical verification: 8/8 checks passed.
+
+## 11. API Authentication
+
+Learned:
+
+- API keys
+- Bearer authentication
+- Authorization headers
+- Environment variables
+- Secret management
+- API credential validation
+
+Created a simulated API authentication exercise without exposing real credentials.
+
+Practice file:
+
+`api_auth_practice.py`
+
+Practical verification: 9/9 checks passed.
+
+The final local Ollama integration does not require an external AI API key.
+
+## 12. AI Provider Selection
+
+Original planned provider: OpenAI API.
+
+Final Day 6 provider: Ollama with Qwen3.
+
+Reasons for selecting local inference:
+
+- Zero paid AI API budget.
+- No per-request AI API charges.
+- Local resume processing.
+- Greater control over inference configuration.
+- Compatibility with the available laptop hardware.
+- Practical experience integrating a locally hosted LLM.
+
+Removed unused OpenAI API configuration from the active project environment.
+
+This decision avoids external AI API charges but does not eliminate electricity, hardware, internet or potential deployment costs.
+
+## 13. Hardware Environment
+
+Laptop: Dell G15 5511
+
+Specifications:
+
+- Processor: Intel Core i7-11800H
+- RAM: 16 GB DDR4
+- Memory Speed: 3200 MT/s
+- GPU: NVIDIA GeForce RTX 3050 Laptop GPU
+- GPU VRAM: 4 GB
+- Usable Storage Capacity: Approximately 477 GB
+- Operating System: Windows
+- Development Environment: Visual Studio Code
+- Terminal: Windows PowerShell
+- Python Environment: Project virtual environment
+
+Successfully executed a quantized local language model on the available hardware.
+
+## 14. Ollama Installation
+
+Installed Ollama using the Windows installer.
+
+Verified installation using:
+
+```powershell
+ollama --version
+```
+
+Reported Ollama version:
+
+```text
+0.40.26
+```
+
+Verified the executable installation path:
+
+```powershell
+Test-Path "$env:LOCALAPPDATA\Programs\Ollama\ollama.exe"
+```
+
+Result:
+
+```text
+True
+```
+
+Resolved the initial PATH configuration issue and successfully accessed Ollama from PowerShell.
+
+## 15. Qwen3 Model Installation
+
+Downloaded the model using:
+
+```powershell
+ollama pull qwen3:4b
+```
+
+Verified the installed model using:
+
+```powershell
+ollama list
+```
+
+Executed the model using:
+
+```powershell
+ollama run qwen3:4b
+```
+
+Model information:
+
+| Property | Value |
+|---|---|
+| Model | Qwen3 |
+| Model Identifier | qwen3:4b |
+| Parameter Count | Approximately 4 billion |
+| Quantization | Q4_K_M |
+| Download Size | Approximately 2.5 GB |
+| Model Format | GGUF |
+| AI Provider | Ollama |
+| Configured Context | 4096 tokens |
+| Inference Location | Local laptop |
+| AI API Charges | ₹0 per request |
+
+Successfully generated a real AI response through the Ollama interactive terminal.
+
+## 16. Ollama Troubleshooting
+
+### Issue 1: Ollama Command Not Recognized
+
+Problem:
+
+PowerShell could not locate the Ollama executable.
+
+Resolution:
+
+- Verified the installation directory.
+- Updated the terminal PATH.
+- Restarted the terminal.
+- Verified the Ollama version.
+
+### Issue 2: Model Runner Startup Failure
+
+Problem:
+
+```text
+500 Internal Server Error:
+llama-server process not started
+```
+
+Troubleshooting included:
+
+- Reviewing Ollama server logs.
+- Checking available hardware resources.
+- Checking model runner configuration.
+- Testing Flash Attention configuration.
+- Checking the existing Ollama server.
+
+The model subsequently started successfully.
+
+The exact root cause of the initial runner failure was not conclusively established.
+
+### Issue 3: Port Already in Use
+
+Problem:
+
+Port 11434 was already occupied when attempting to start another Ollama server.
+
+Resolution:
+
+Used the existing Ollama service instead of unnecessarily starting another server instance.
+
+### Final Runtime Verification
+
+Executed:
+
+```powershell
+ollama ps
+```
+
+Observed runtime configuration:
+
+- Model: qwen3:4b
+- Runtime allocation: Approximately 3.5 GB
+- Processor allocation: 34% CPU / 66% GPU
+- Context: 4096
+- Runner: llamacpp
+
+These percentages describe the reported model processor allocation, not live CPU or GPU utilization.
+
+## 17. Local AI API Verification
+
+Verified the local Ollama API using:
+
+```powershell
+Invoke-RestMethod -Uri "http://127.0.0.1:11434/api/tags" |
+    ConvertTo-Json -Depth 5
+```
+
+Successfully retrieved installed model information.
+
+Local API address:
+
+```text
+http://127.0.0.1:11434
+```
+
+The application restricts its AI connection to the configured localhost endpoint.
+
+## 18. Python Dependencies
+
+Installed and used additional Python packages:
+
+- requests
+- ollama
+- pydantic
+
+Updated the dependency record using:
+
+```powershell
+python -m pip freeze | Set-Content -Encoding ascii requirements.txt
+```
+
+Verified dependency compatibility using:
+
+```powershell
+python -m pip check
+```
+
+The project continues to use its existing Flask, SQLAlchemy, PyMySQL, pypdf and python-docx dependencies.
+
+## 19. Environment Configuration
+
+Added the following local AI configuration to `.env` and `.env.example`:
+
+```dotenv
+AI_PROVIDER=ollama
+OLLAMA_BASE_URL=http://127.0.0.1:11434
+OLLAMA_MODEL=qwen3:4b
+OLLAMA_TIMEOUT=180
+OLLAMA_CONTEXT_LENGTH=4096
+OLLAMA_TEMPERATURE=0.2
+OLLAMA_TOP_P=0.9
+OLLAMA_TOP_K=40
+OLLAMA_MAX_OUTPUT_TOKENS=500
+OLLAMA_SEED=42
+```
+
+Preserved existing database and application security configuration.
+
+Verified that `.env` remains ignored by Git and `.env.example` can be tracked.
+
+No database passwords, application secrets or private credentials are included in this documentation.
+
+## 20. Ollama Python SDK
+
+Created:
+
+`ollama_sdk_practice.py`
+
+Implemented:
+
+- Loading environment configuration.
+- Creating an Ollama client.
+- Listing available models.
+- Retrieving model information.
+- Checking running models.
+- Verifying API connectivity.
+
+Practical verification: 10/10 checks passed.
+
+## 21. First Local LLM API Request
+
+Created:
+
+`llm_request_practice.py`
+
+Implemented:
+
+- System messages.
+- User messages.
+- Local model requests.
+- Non-streaming responses.
+- Model parameter configuration.
+- Response metadata extraction.
+- Input and output token tracking.
+
+Successfully submitted a synthetic resume to the local AI model and received a real response.
+
+Practical verification: 10/10 checks passed.
+
+## 22. Prompt Engineering
+
+Created:
+
+`prompt_practice.py`
+
+Compared basic prompts with structured, task-specific prompts.
+
+Learned the importance of:
+
+- Clear instructions.
+- Task context.
+- Explicit output requirements.
+- Relevant input data.
+- Restrictions against invented qualifications.
+- Consistent response structure.
+
+Practical verification: 10/10 checks passed.
+
+## 23. System Instructions and User Messages
+
+Created:
+
+`message_roles_practice.py`
+
+Implemented separate system and user messages.
+
+System instructions define:
+
+- AI behavior.
+- Analysis requirements.
+- Security restrictions.
+- Output expectations.
+
+User messages provide:
+
+- Resume content.
+- Target job role.
+
+Resume content is treated as untrusted input rather than trusted instructions.
+
+Practical verification: 11/11 checks passed.
+
+## 24. Model Parameter Configuration
+
+Created:
+
+`model_parameters_practice.py`
+
+Experimented with different temperature settings and learned how model parameters influence response generation.
+
+| Parameter | Configured Value |
+|---|---|
+| Temperature | 0.2 |
+| Top P | 0.9 |
+| Top K | 40 |
+| Context Length | 4096 |
+| Maximum Output Tokens | 500 |
+| Seed | 42 |
+| Client Timeout | 180 seconds |
+| Thinking Mode | Disabled for analysis requests |
+
+Selected relatively low randomness to improve consistency for resume analysis.
+
+These parameters improve control but do not guarantee deterministic or factually correct responses.
+
+Practical verification: 11/11 checks passed.
+
+## 25. Structured AI Outputs
+
+Created:
+
+`structured_output_practice.py`
+
+Implemented structured JSON responses using Pydantic.
+
+The initial analysis schema contains:
+
+```json
+{
+    "target_role": "AI Engineer",
+    "identified_skills": [
+        "Python",
+        "Flask",
+        "SQL",
+        "Git"
+    ],
+    "skill_gaps": [
+        "Machine Learning",
+        "TensorFlow",
+        "PyTorch"
+    ],
+    "career_recommendation": "Build practical machine learning projects."
+}
+```
+
+Implemented validation for:
+
+- Required fields.
+- Expected data types.
+- Invalid JSON.
+- Unexpected fields.
+- Skill list restrictions.
+- Invalid structured responses.
+
+Actual practice inference results:
+
+| Metric | Result |
+|---|---|
+| Input Tokens | 151 |
+| Output Tokens | 87 |
+| Total Tokens | 238 |
+| Response Time | 4.20 seconds |
+| Effective Output Speed | 20.71 tokens/second |
+| AI API Charges | ₹0 |
+
+All six structured-output practice stages passed.
+
+## 26. Reusable AI Service
+
+Created:
+
+- `ai_service.py`
+- `ai_service_practice.py`
+
+Implemented a reusable AI analysis service with:
+
+- Environment configuration.
+- Local Ollama client creation.
+- Resume input validation.
+- Target role validation.
+- Prompt construction.
+- Structured response schemas.
+- AI response validation.
+- Performance metadata.
+- Custom AI exceptions.
+
+Implemented the reusable analysis function:
+
+```python
+analyze_resume(resume_text, target_role)
+```
+
+Configured the AI input limits:
+
+- Maximum target role length: 100 characters.
+- Maximum resume input length: 6000 characters.
+- Maximum identified skills: 50.
+- Maximum recommended skill gaps: 3.
+
+Validated target role consistency, duplicate skills and overlapping identified and recommended skills.
+
+Practical verification:
+
+- 16/16 practical checks passed.
+- 8/8 AI service practice stages passed.
+
+## 27. AI Performance Optimization
+
+Created:
+
+- `ai_optimizer.py`
+- `ai_performance_practice.py`
+
+Implemented:
+
+- Resume text whitespace optimization.
+- Approximate token estimation.
+- Context budget calculation.
+- Reserved output token capacity.
+- Safety token allowance.
+- Oversized context rejection.
+- Model keep-alive.
+- Effective output speed calculation.
+- Token usage reporting.
+
+The model is configured to remain loaded for a limited period after requests to reduce repeated model-loading overhead.
+
+Token estimates are approximate and do not replace the model's actual tokenizer.
+
+Practical verification:
+
+- 18/18 practical checks passed.
+- 8/8 optimization practice stages passed.
+
+## 28. AI Error Handling
+
+Created:
+
+`ai_error_practice.py`
+
+Extended the reusable AI service with safe error handling.
+
+Implemented handling for:
+
+- Invalid resume input.
+- Invalid target roles.
+- Unavailable AI service.
+- Invalid model responses.
+- Malformed JSON.
+- Response validation failures.
+- Context limit violations.
+- AI request failures.
+
+Custom exception:
+
+`AIServiceError`
+
+Implemented application-friendly error codes and HTTP status mappings.
+
+Avoided intentionally exposing raw internal exception details to website users.
+
+Practical verification:
+
+- 18/18 practical checks passed.
+- 18/18 AI error-handling tests passed.
+
+## 29. Timeouts and Retries
+
+Created:
+
+- `ai_retry.py`
+- `ai_retry_practice.py`
+
+Implemented:
+
+- Configurable client timeout.
+- Controlled request retries.
+- Retryable error handling.
+- Non-retryable error handling.
+- Request attempt tracking.
+- Retry count tracking.
+- Safe failure reporting.
+
+Integrated the retry mechanism into the reusable AI service.
+
+The configured client timeout is not necessarily a strict end-to-end request deadline when retries are involved.
+
+Practical verification:
+
+- 19/19 practical checks passed.
+- 14/14 timeout and retry tests passed.
+
+## 30. Prompt Injection Protection
+
+Created:
+
+- `ai_guardrails.py`
+- `ai_security_practice.py`
+
+Implemented suspicious input detection covering patterns such as:
+
+- Ignoring previous instructions.
+- Revealing system prompts.
+- Overriding application instructions.
+- Inventing qualifications.
+- Changing the intended analysis role.
+
+Implemented text normalization to improve detection of suspicious input patterns.
+
+Suspicious requests can be rejected before being submitted to the model.
+
+These protections are heuristic and cannot guarantee prevention of every prompt injection technique.
+
+## 31. Hallucination Reduction
+
+Implemented:
+
+- Resume skill evidence verification.
+- Detection of unsupported identified skills.
+- Duplicate skill rejection.
+- Detection of recommended skills already present in the resume.
+- Structured output validation.
+- Target role consistency checks.
+
+The model is instructed not to invent qualifications, experience or skills.
+
+Important limitation:
+
+A skill appearing in a resume does not independently prove that the candidate possesses professional proficiency in that skill.
+
+AI security verification:
+
+- 20/20 practical checks passed.
+- 17/17 AI security tests passed.
+
+## 32. Resume Privacy and User Consent
+
+Created:
+
+- `resume_privacy.py`
+- `private_ai_service.py`
+- `privacy_practice.py`
+
+Implemented:
+
+- Explicit user consent validation.
+- Recognized personal information redaction.
+- Email masking.
+- Supported phone number masking.
+- Labelled personal field masking.
+- Privacy metadata.
+- Privacy-aware AI analysis.
+- Safe privacy event logging.
+
+Implemented the privacy-aware service:
+
+```python
+analyze_resume_privately(
+    resume_text,
+    target_role,
+    consent=False
+)
+```
+
+The Flask application uses this service before submitting resume content to the local model.
+
+Recognized personal information is filtered before AI inference.
+
+Privacy limitations:
+
+- Redaction is pattern-based.
+- Unlabelled names and some addresses may not be detected.
+- International phone formats may require additional rules.
+- Original resume text exists temporarily in application memory.
+- Local AI inference does not mean every application component is local, because authentication uses TiDB Cloud.
+- Complete anonymization is not guaranteed.
+
+Practical verification:
+
+- 20/20 practical checks passed.
+- 17/17 privacy tests passed.
+
+## 33. Flask and Ollama Integration
+
+Updated:
+
+- `app.py`
+- `templates/index.html`
+- `templates/results.html`
+- `static/css/style.css`
+
+Integrated the privacy-aware AI service into the Flask resume analysis route.
+
+The application now supports:
+
+- PDF resume analysis.
+- DOCX resume analysis.
+- Pasted resume text analysis.
+- Target job role selection.
+- User consent.
+- Real local AI inference.
+- Identified skills.
+- Recommended skills.
+- Basic career recommendations.
+- AI performance metrics.
+- Privacy and security information.
+- User-friendly AI error messages.
+
+Successfully replaced the previous resume-processing-only workflow with a functional AI-powered analysis workflow.
+
+All 11 final Flask integration practical checks passed.
+
+## 34. Complete Application Workflow
+
+1. User registers or logs into ResumeAI.
+2. User enters the target job role.
+3. User uploads a PDF or DOCX resume or pastes resume text.
+4. User provides consent for AI processing.
+5. Flask validates the submitted input.
+6. Resume parser extracts and cleans readable text.
+7. Privacy service validates consent and screens suspicious input.
+8. Recognized personal information is redacted.
+9. AI service optimizes the resume text.
+10. Context budget is validated.
+11. System and user messages are constructed.
+12. Ollama receives the local AI request.
+13. Qwen3 generates structured JSON.
+14. Pydantic validates the response.
+15. Skill evidence and recommendation checks are performed.
+16. Performance and privacy metadata are prepared.
+17. Flask renders the analysis results dashboard.
+
+Permanent analysis history is not implemented at this stage.
+
+## 35. Real Website AI Analysis Results
+
+Successfully tested the integrated application using a synthetic resume.
+
+Target role:
+
+AI Engineer
+
+Identified skills:
+
+- Python
+- Flask
+- SQL
+- Git
+
+Recommended skills:
+
+- TensorFlow
+- PyTorch
+- Machine Learning
+
+Generated career recommendation:
+
+Learn TensorFlow and PyTorch to build scalable AI models.
+
+Actual recorded inference metrics:
+
+| Metric | Result |
+|---|---|
+| Provider | Ollama |
+| Model | qwen3:4b |
+| Response Time | 11.58 seconds |
+| Input Tokens | 326 |
+| Output Tokens | 83 |
+| Total Tokens | 409 |
+| Effective Output Speed | 7.16 tokens/second |
+| Request Attempts | 1 |
+| Retries | 0 |
+| AI API Charges | ₹0 |
+| Resume Source | Pasted text |
+| Resume Characters | 283 |
+| Word Count | 34 |
+| Non-empty Lines | 13 |
+| Personal Information Redactions | 3 |
+| Consent | Provided |
+| Privacy Filter | Applied |
+| Input Pattern Check | Passed |
+| Skill Evidence Check | Passed |
+| Permanent Analysis Storage | Not implemented |
+
+These metrics represent one observed analysis and are not guaranteed performance benchmarks.
+
+## 36. AI Practice and Regression Testing
+
+Verified the following practice suites:
+
+| Practice Suite | Passed |
+|---|---:|
+| Reusable AI Service | 8/8 |
+| AI Performance Optimization | 8/8 |
+| AI Error Handling | 18/18 |
+| Timeouts and Retries | 14/14 |
+| AI Security | 17/17 |
+| Resume Privacy | 17/17 |
+| Total | 82/82 |
+
+The practice suites included both mocked tests and real local AI requests.
+
+These 82 practice stages are separate from the main automated unittest suite.
+
+## 37. Automated AI Integration Testing
+
+Created:
+
+`tests/test_ai_integration.py`
+
+Implemented 30 automated AI integration tests covering:
+
+- Successful AI analysis.
+- Results dashboard rendering.
+- Identified skills.
+- Recommended skills.
+- Career recommendations.
+- AI performance metadata.
+- Privacy metadata.
+- PDF and DOCX analysis.
+- Invalid document rejection.
+- Missing input rejection.
+- Consent validation.
+- Personal information protection.
+- Prompt injection rejection.
+- HTML escaping.
+- AI service unavailability.
+- AI request timeouts.
+- Authentication requirements.
+- Rate limiting.
+
+Used mocked AI responses to avoid unnecessary model inference during automated application testing.
+
+Result: 30/30 tests passed.
+
+## 38. Existing Flask Test Updates
+
+Updated:
+
+`tests/test_app.py`
+
+The existing tests required updates because the application changed from resume extraction to actual AI-powered analysis.
+
+Updated:
+
+- AI response mocking.
+- Results page assertions.
+- Resume extraction verification.
+- Privacy-related assertions.
+- AI completion notices.
+- Storage status assertions.
+- AI invocation checks.
+- Security and rate-limiting tests.
+
+Retained 73 Flask application test methods.
+
+## 39. Testing Issues and Resolutions
+
+### Issue 1: Outdated Test Assertions
+
+Initial full test result:
+
+```text
+Ran 187 tests in 122.201s
+FAILED (failures=17)
+```
+
+The existing Flask tests contained assertions designed for the previous resume-processing interface.
+
+Resolution:
+
+Updated the assertions to match the AI-powered application and mocked AI responses during application testing.
+
+### Issue 2: Permanent Storage Assertion
+
+The previous assertion searched for outdated storage wording.
+
+Updated the test to verify:
+
+```html
+<dt>Permanent Analysis Storage</dt>
+<dd>Not implemented</dd>
+```
+
+### Issue 3: Python Indentation Error
+
+An incorrect indentation change caused an `IndentationError`.
+
+A subsequent correction accidentally nested a test method, resulting in only 186 discovered tests.
+
+Resolution:
+
+Corrected the test method indentation and restored all 187 tests.
+
+### Issue 4: Unclosed SQLite Database Connection
+
+Observed:
+
+```text
+ResourceWarning: unclosed database
+```
+
+Inspected the authentication test database cleanup.
+
+Updated:
+
+`tests/test_auth.py`
+
+Implemented explicit SQLAlchemy engine disposal:
+
+```python
+db.engine.dispose()
+```
+
+Retained:
+
+- In-memory SQLite safety verification.
+- Session removal.
+- Temporary table cleanup.
+- Authentication test isolation.
+
+Also improved test response cleanup and cleanup registration.
+
+The production TiDB configuration was not changed.
+
+Latest resource verification reported no matching ResourceWarning messages.
+
+## 40. Final Automated Testing Report
+
+| Test Category | Passed |
+|---|---:|
+| Flask Application | 73/73 |
+| AI Integration | 30/30 |
+| Authentication | 30/30 |
+| Resume Parser | 54/54 |
+| Total | 187/187 |
+
+Success rate: 100%.
+
+Normal final execution:
+
+```text
+Ran 187 tests in 4.985s
+
+OK
+```
+
+Final execution with resource tracing:
+
+```text
+Ran 187 tests in 9.649s
+
+OK
+```
+
+Resource warning verification:
+
+```powershell
+Select-String -Path test_results.txt -Pattern "ResourceWarning:"
+```
+
+Result:
+
+No matching output.
+
+Expected invalid PDF diagnostic messages were observed during intentionally corrupted document tests.
+
+These messages did not represent test failures.
+
+## 41. Automated Testing Performance
+
+| Metric | Before | After |
+|---|---:|---:|
+| Test Count | 187 | 187 |
+| Execution Time | 122.201 seconds | 4.985 seconds |
+| Reported Failures | 17 | 0 |
+
+Observed execution time reduction: approximately 95.92%.
+
+Observed testing speed improvement: approximately 24.51 times.
+
+The improvement primarily resulted from mocking AI requests during application testing and correcting outdated tests.
+
+This does not represent an equivalent improvement in real AI inference speed.
+
+## 42. Important Testing Commands
+
+Enable isolated testing mode:
+
+```powershell
+$env:RESUMEAI_TESTING = "1"
+```
+
+Verify Python syntax:
+
+```powershell
+python -m py_compile tests/test_app.py
+python -m py_compile tests/test_auth.py
+```
+
+Run the complete automated test suite:
+
+```powershell
+python -m unittest discover -s tests -q
+```
+
+Run resource verification:
+
+```powershell
+python -X tracemalloc=5 -W always::ResourceWarning -m unittest discover -s tests -q 2>&1 |
+    Tee-Object -FilePath test_results.txt
+```
+
+Search for resource warnings:
+
+```powershell
+Select-String -Path test_results.txt -Pattern "ResourceWarning:"
+```
+
+Remove testing mode:
+
+```powershell
+Remove-Item Env:RESUMEAI_TESTING -ErrorAction SilentlyContinue
+```
+
+## 43. Files Created During Day 6
+
+### Practice Files
+
+- api_practice.py
+- http_server_practice.py
+- http_client_practice.py
+- json_practice.py
+- api_auth_practice.py
+- ollama_sdk_practice.py
+- llm_request_practice.py
+- prompt_practice.py
+- message_roles_practice.py
+- model_parameters_practice.py
+- structured_output_practice.py
+- ai_service_practice.py
+- ai_performance_practice.py
+- ai_error_practice.py
+- ai_retry_practice.py
+- ai_security_practice.py
+- privacy_practice.py
+
+### Application Modules
+
+- ai_service.py
+- ai_optimizer.py
+- ai_retry.py
+- ai_guardrails.py
+- resume_privacy.py
+- private_ai_service.py
+
+### Automated Testing
+
+- tests/test_ai_integration.py
+
+## 44. Existing Files Updated During Day 6
+
+- app.py
+- templates/index.html
+- templates/results.html
+- static/css/style.css
+- tests/test_app.py
+- tests/test_auth.py
+- requirements.txt
+- .env
+- .env.example
+- PROJECT_LOG.md
+
+The actual Git working-tree file list will be verified before committing.
+
+## 45. Day 6 Learning Assessment
+
+Theoretical quizzes completed before the learning approach was changed:
+
+| Topic | Score |
+|---|---:|
+| AI Fundamentals | 10/10 |
+| Large Language Models | 10/10 |
+| Transformer Architecture | 14/15 |
+| Total | 34/35 |
+
+Day 6 assessed score: 97.14%.
+
+Cumulative theoretical assessment:
+
+| Day | Score |
+|---|---:|
+| Day 1 | 69/75 |
+| Day 2 | 78/86 |
+| Day 3 | 115/117 |
+| Day 4 | 100/103 |
+| Day 5 | 49/50 |
+| Day 6 | 34/35 |
+| Total | 445/466 |
+
+Cumulative assessed accuracy: 95.49%.
+
+The remaining Day 6 topics were verified through implementation and practical testing rather than quizzes.
+
+No final Day 6 examination was conducted.
+
+## 46. Updated Learning Approach
+
+From Day 6 onward, the learning approach prioritizes:
+
+- Important project-related concepts.
+- Concise explanations.
+- Understanding why each technology is required.
+- Practical implementation.
+- Complete code examples.
+- Real application testing.
+- Practical verification.
+
+Theoretical quizzes and final examinations are discontinued according to the developer's learning preference.
+
+## 47. Interview Preparation Knowledge
+
+Important technical concepts gained during Day 6:
+
+- Difference between Ollama and an LLM.
+- Difference between local and cloud inference.
+- Difference between model training and inference.
+- Transformer architecture fundamentals.
+- Token and context window management.
+- API and SDK integration.
+- HTTP and JSON communication.
+- Prompt engineering.
+- System and user messages.
+- Model parameter configuration.
+- Structured output generation.
+- Pydantic validation.
+- Reusable AI service architecture.
+- AI error handling.
+- Timeout and retry strategies.
+- Prompt injection protection.
+- Hallucination reduction.
+- Privacy filtering and consent.
+- Mocking AI responses.
+- Automated integration testing.
+- SQLAlchemy connection cleanup.
+
+## 48. Current Project Feature Status
+
+| Feature | Status |
+|---|---|
+| Responsive Dashboard | Completed |
+| Flask Backend | Completed |
+| TiDB Database Integration | Completed |
+| User Registration | Completed |
+| User Login and Logout | Completed |
+| Password Hashing | Completed |
+| Session Management | Completed |
+| CSRF Protection | Implemented |
+| Rate Limiting | Implemented |
+| PDF Resume Extraction | Completed |
+| DOCX Resume Extraction | Completed |
+| Pasted Resume Processing | Completed |
+| Resume Text Cleaning | Completed |
+| Local LLM Integration | Completed |
+| Structured AI Responses | Completed |
+| Basic AI Skill Identification | Completed |
+| Basic Skill Recommendations | Completed |
+| Basic Career Recommendations | Completed |
+| AI Error Handling | Implemented |
+| AI Performance Tracking | Implemented |
+| Prompt Injection Screening | Implemented |
+| Resume Privacy Filtering | Implemented |
+| User Consent | Implemented |
+| Automated Testing | 187/187 Passed |
+| Resume Match Score | Pending |
+| Detailed Skill Gap Analysis | Pending |
+| Personalized Career Roadmap | Pending |
+| Project Recommendations | Pending |
+| Interview Question Generation | Pending |
+| Resume Improvement Suggestions | Pending |
+| Permanent Analysis History | Pending |
+| Production Deployment | Pending |
+
+## 49. Current Limitations and Technical Debt
+
+The application remains a development-stage project.
+
+Known limitations:
+
+- Local AI inference is synchronous.
+- AI response time depends on hardware and input size.
+- Token estimation is approximate.
+- The 6000-character AI input limit is smaller than the parser's maximum text limit.
+- Prompt injection detection is heuristic.
+- Skill evidence checks cannot independently verify candidate proficiency.
+- Personal information filtering does not guarantee complete anonymization.
+- AI recommendations may contain inaccuracies.
+- Automated application tests primarily use mocked AI responses.
+- Real AI inference has been verified separately.
+- Authentication tests use in-memory SQLite rather than a live TiDB database.
+- Permanent analysis history is not implemented.
+- Scanned PDF OCR is not implemented.
+- Production-grade document processing isolation is pending.
+- Production HTTPS and deployment configuration are pending.
+- Production resource management requires further verification.
+- Public hosting with local-model inference requires additional infrastructure planning.
+
+Passing automated tests does not guarantee complete application security, production readiness or perfect AI accuracy.
+
+## 50. Day 6 Major Achievement
+
+Successfully transformed ResumeAI from a resume extraction and processing application into a functional AI-powered resume analysis application.
+
+Integrated a real pretrained local LLM using Ollama and Qwen3.
+
+Implemented structured AI responses, reusable AI services, error handling, retry management, context optimization, privacy filtering, prompt injection screening and skill evidence validation.
+
+Successfully verified real AI analysis through the website.
+
+Achieved 187/187 passing automated tests and resolved the previously observed SQLite resource warning in the latest verification run.
+
+The application performs local AI inference without paid per-request AI API charges.
+
+## 51. Day 7 Planned Objectives
+
+Day 7 will focus on expanding the resume analysis engine.
+
+Planned features:
+
+- Expanded AI analysis schema.
+- Target role requirement analysis.
+- Detailed technical skill extraction.
+- Professional skill identification.
+- Detailed skill gap analysis.
+- Transparent resume-to-role match scoring.
+- Personalized career roadmap.
+- Recommended learning priorities.
+- Practical project recommendations.
+- Interview preparation questions.
+- Resume improvement suggestions.
+- Expanded results dashboard.
+- Validation of generated recommendations.
+- Automated feature testing.
+
+Any resume match score will be presented as an application-generated estimate rather than an official employer ATS score or a guaranteed hiring prediction.
+
+## 52. Git and Documentation Status
+
+Repository:
+
+https://github.com/SaiKarthikeya-Kataram/AI-Resume-Analyzer
+
+Branch:
+
+main
+
+Planned commit message:
+
+```text
+Complete Day 6 local LLM integration, AI security and 187 automated tests
+```
+
+Before committing:
+
+- Verify the Git working tree.
+- Remove temporary test logs.
+- Verify that `.env` remains ignored.
+- Verify that private resumes are not tracked.
+- Review changed files.
+- Stage intended project changes.
+- Commit Day 6 implementation and documentation.
+- Push changes to GitHub.
+- Verify local and remote branch status.
+
+Git commit and push remain pending until terminal verification is completed.
+
+## 53. Day 6 Completion Summary
+
+- Technical implementation: Completed for the planned Day 6 scope.
+- Real local AI inference: Verified.
+- Flask AI integration: Verified.
+- AI practice and regression stages: 82/82 passed.
+- Main automated tests: 187/187 passed.
+- Latest resource warnings detected: 0.
+- Day 6 revision: Completed.
+- Documentation: Prepared.
+- Git commit and push: Pending.
+- Next learning day: Day 7.
+
+Day 6 will be officially closed after documentation verification and the final GitHub push.
+
+---

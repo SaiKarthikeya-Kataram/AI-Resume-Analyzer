@@ -1,210 +1,367 @@
 
 {% extends "base.html" %}
 
-{% block title %}Resume Processing Results | ResumeAI{% endblock %}
+{% block title %}
+AI Analysis Results | ResumeAI
+{% endblock %}
 
 {% block content %}
+
+{% set analysis = results.analysis %}
+{% set metadata = results.metadata %}
 
 <header class="page-header">
 
     <div>
 
-        <div class="breadcrumb">
-            Workspace / Processing Results
-        </div>
-
-        <h1>Resume Processing Results</h1>
-
-        <p>Target role: {{ results.role }}</p>
-
-    </div>
-
-    <span class="processing-mode">
-        Processing Complete
-    </span>
-
-</header>
-
-
-<section class="processing-success">
-
-    <div class="processing-success-icon">
-
-        &#10003;
-
-    </div>
-
-    <div>
-
-        <h2>Resume processed successfully</h2>
+        <h1>AI Analysis Results</h1>
 
         <p>
-            Your resume text has been validated,
-            extracted and cleaned successfully.
+            Target role: {{ analysis.target_role }}
         </p>
 
     </div>
 
-</section>
+    <span class="local-ai-badge">
+        Local AI
+    </span>
 
+</header>
 
-<section class="processing-stats">
+<div class="ai-success-message" role="status">
+    AI analysis completed successfully.
+</div>
 
-    <article class="processing-stat">
+<!-- ANALYSIS STATISTICS -->
 
-        <span>Characters</span>
+<section class="ai-results-grid">
 
-        <strong>
-            {{ results.resume_characters }}
+    <article class="ai-result-card">
+
+        <span class="ai-stat-label">
+            Identified Skills
+        </span>
+
+        <strong class="ai-stat-value">
+            {{ analysis.identified_skills | length }}
         </strong>
 
-        <small>Cleaned resume characters</small>
+        <p>Skills mentioned in your resume</p>
 
     </article>
 
+    <article class="ai-result-card">
 
-    <article class="processing-stat">
+        <span class="ai-stat-label">
+            Recommended Skills
+        </span>
 
-        <span>Words</span>
-
-        <strong>
-            {{ results.word_count }}
+        <strong class="ai-stat-value">
+            {{ analysis.skill_gaps | length }}
         </strong>
 
-        <small>Whitespace-based word count</small>
+        <p>Suggested learning opportunities</p>
 
     </article>
 
+    <article class="ai-result-card">
 
-    <article class="processing-stat">
+        <span class="ai-stat-label">
+            API Cost
+        </span>
 
-        <span>Lines</span>
-
-        <strong>
-            {{ results.line_count }}
+        <strong class="ai-stat-value">
+            ₹{{ metadata.api_cost }}
         </strong>
 
-        <small>Non-empty text lines</small>
+        <p>Local AI inference</p>
 
     </article>
 
 </section>
 
+<!-- SKILL ANALYSIS -->
 
-<section class="processing-result-card">
+<div class="ai-skills-grid">
 
-    <h2>Extracted Resume Text</h2>
+    <section class="ai-result-card">
 
-    <p class="processing-description">
+        <h2>Identified Technical Skills</h2>
 
-        Review the extracted text to ensure your
-        resume content has been captured correctly.
+        <p>
+            Skills with textual evidence
+            in your submitted resume.
+        </p>
 
-    </p>
+        <div class="ai-skill-list">
 
-    <pre class="extracted-resume-text">{{ results.resume_text }}</pre>
+            {% for skill in analysis.identified_skills %}
+
+                <span class="ai-skill-tag existing">
+                    {{ skill }}
+                </span>
+
+            {% else %}
+
+                <p>No technical skills identified.</p>
+
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+    <section class="ai-result-card">
+
+        <h2>Recommended Skills</h2>
+
+        <p>
+            Relevant skills not evidenced
+            in your resume.
+        </p>
+
+        <div class="ai-skill-list">
+
+            {% for skill in analysis.skill_gaps %}
+
+                <span class="ai-skill-tag recommended">
+                    {{ skill }}
+                </span>
+
+            {% else %}
+
+                <p>No additional skills suggested.</p>
+
+            {% endfor %}
+
+        </div>
+
+        <small>
+            Missing resume evidence does not mean
+            you lack a particular skill.
+        </small>
+
+    </section>
+
+</div>
+
+<!-- CAREER RECOMMENDATION -->
+
+<section class="ai-result-card ai-full-card">
+
+    <h2>Career Recommendation</h2>
+
+    <div class="ai-recommendation">
+
+        {{ analysis.career_recommendation }}
+
+    </div>
+
+    <small>
+        AI-generated guidance. Review for accuracy
+        before making career decisions.
+    </small>
 
 </section>
 
+<!-- AI PERFORMANCE -->
 
-<section class="processing-result-card">
+<section class="ai-result-card ai-full-card">
 
-    <h2>Submission Details</h2>
+    <h2>AI Performance</h2>
 
-    <dl class="processing-details">
+    <dl class="ai-detail-grid">
 
-        <dt>Target Job Role</dt>
+        <div>
+            <dt>AI Provider</dt>
+            <dd>{{ metadata.provider | capitalize }}</dd>
+        </div>
 
-        <dd>{{ results.role }}</dd>
+        <div>
+            <dt>Model</dt>
+            <dd>{{ metadata.model }}</dd>
+        </div>
 
+        <div>
+            <dt>Response Time</dt>
+            <dd>{{ metadata.response_time }} seconds</dd>
+        </div>
 
-        <dt>Input Method</dt>
+        <div>
+            <dt>Input Tokens</dt>
+            <dd>
+                {{ metadata.input_tokens
+                    if metadata.input_tokens is not none
+                    else "Unavailable" }}
+            </dd>
+        </div>
 
-        <dd>{{ results.source }}</dd>
+        <div>
+            <dt>Output Tokens</dt>
+            <dd>
+                {{ metadata.output_tokens
+                    if metadata.output_tokens is not none
+                    else "Unavailable" }}
+            </dd>
+        </div>
 
+        <div>
+            <dt>Total Tokens</dt>
+            <dd>
+                {{ metadata.total_tokens
+                    if metadata.total_tokens is not none
+                    else "Unavailable" }}
+            </dd>
+        </div>
 
-        <dt>Filename</dt>
+        <div>
+            <dt>Effective Output Speed</dt>
+            <dd>
+                {{ metadata.effective_output_tokens_per_second }}
+                tokens/sec
+            </dd>
+        </div>
 
-        <dd>{{ results.filename }}</dd>
+        <div>
+            <dt>Request Attempts</dt>
+            <dd>{{ metadata.attempts }}</dd>
+        </div>
 
-
-        <dt>Document Processing</dt>
-
-        <dd>Completed</dd>
-
-
-        <dt>AI Analysis</dt>
-
-        <dd>Not performed</dd>
-
-
-        <dt>Permanent Resume Storage</dt>
-
-        <dd>Not saved by this feature</dd>
+        <div>
+            <dt>Retries</dt>
+            <dd>{{ metadata.retries }}</dd>
+        </div>
 
     </dl>
 
 </section>
 
+<!-- DOCUMENT PROCESSING -->
 
-<section class="processing-result-card">
+<section class="ai-result-card ai-full-card">
 
-    <h2>AI Analysis — Coming Soon</h2>
+    <h2>Document Processing</h2>
 
-    <p class="processing-description">
+    <dl class="ai-detail-grid">
 
-        Your resume has not been analyzed by AI.
+        <div>
+            <dt>Resume Source</dt>
+            <dd>{{ results.source }}</dd>
+        </div>
 
-        The following features will become available
-        after AI integration.
+        <div>
+            <dt>Characters</dt>
+            <dd>{{ results.resume_characters }}</dd>
+        </div>
 
-    </p>
+        <div>
+            <dt>Words</dt>
+            <dd>{{ results.word_count }}</dd>
+        </div>
 
-    <div class="pending-features">
+        <div>
+            <dt>Non-empty Lines</dt>
+            <dd>{{ results.line_count }}</dd>
+        </div>
 
-        {% for feature in [
-            "Skill Identification",
-            "Skill Gap Analysis",
-            "Resume Match Score",
-            "Resume Improvement Suggestions",
-            "Career Roadmap",
-            "Recommended Projects",
-            "Interview Preparation"
-        ] %}
-
-            <div class="pending-feature">
-
-                <span>{{ feature }}</span>
-
-                <small>Pending</small>
-
-            </div>
-
-        {% endfor %}
-
-    </div>
+    </dl>
 
 </section>
 
+<!-- PRIVACY AND SECURITY -->
 
-<div class="processing-actions">
+<section class="ai-result-card ai-full-card">
+
+    <h2>Privacy and Security</h2>
+
+    <dl class="ai-detail-grid">
+
+        <div>
+            <dt>User Consent</dt>
+            <dd>Provided</dd>
+        </div>
+
+        <div>
+            <dt>AI Processing</dt>
+            <dd>Local inference</dd>
+        </div>
+
+        <div>
+            <dt>Privacy Filtering</dt>
+            <dd>Applied</dd>
+        </div>
+
+        <div>
+            <dt>Resume Redactions</dt>
+            <dd>
+                {{ metadata.privacy.resume_redactions.total_redactions }}
+            </dd>
+        </div>
+
+        <div>
+            <dt>Input Pattern Check</dt>
+            <dd>Passed</dd>
+        </div>
+
+        <div>
+            <dt>Skill Evidence Check</dt>
+            <dd>Passed</dd>
+        </div>
+
+        <div>
+            <dt>Permanent Analysis Storage</dt>
+            <dd>Not implemented</dd>
+        </div>
+
+    </dl>
+
+    <small>
+        Privacy and security checks reduce risks
+        but cannot guarantee complete anonymization
+        or factual accuracy.
+    </small>
+
+</section>
+
+<!-- UPCOMING FEATURES -->
+
+<section class="ai-result-card ai-full-card">
+
+    <h2>Upcoming Features</h2>
+
+    <ul class="ai-upcoming-list">
+
+        <li>Resume Match Score</li>
+        <li>Detailed Career Roadmap</li>
+        <li>Recommended Projects</li>
+        <li>Interview Preparation</li>
+        <li>Resume Improvement Suggestions</li>
+
+    </ul>
+
+    <p>
+        Advanced analysis features are currently
+        under development.
+    </p>
+
+</section>
+
+<!-- NAVIGATION -->
+
+<div class="ai-result-actions">
 
     <a
         href="{{ url_for('home') }}"
-        class="processing-primary-btn"
+        class="ai-submit-btn"
     >
-
-        Process Another Resume
-
+        Analyze Another Resume
     </a>
 
     <a
         href="{{ url_for('overview') }}"
-        class="processing-secondary-btn"
+        class="ai-secondary-btn"
     >
-
         Back to Overview
-
     </a>
 
 </div>
