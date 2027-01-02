@@ -2543,3 +2543,706 @@ img {
         transition: none;
     }
 }
+
+/* ==========================================
+   DAY 7 - ADVANCED ANALYSIS DASHBOARD
+   ========================================== */
+
+
+/* ADVANCED STATISTICS */
+
+.advanced-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+    margin-bottom: 24px;
+}
+
+.advanced-stats-grid .ai-result-card {
+    min-width: 0;
+}
+
+.match-progress {
+    display: block;
+    width: 100%;
+    height: 10px;
+    margin: 14px 0;
+    border: none;
+    border-radius: 20px;
+    overflow: hidden;
+    appearance: none;
+    background: #e2e8f0;
+}
+
+.match-progress::-webkit-progress-bar {
+    background: #e2e8f0;
+    border-radius: 20px;
+}
+
+.match-progress::-webkit-progress-value {
+    background: #2563eb;
+    border-radius: 20px;
+}
+
+.match-progress::-moz-progress-bar {
+    background: #2563eb;
+    border-radius: 20px;
+}
+
+
+/* INFORMATION NOTICES */
+
+.advanced-notice {
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+    border-left: 4px solid #2563eb;
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin: 20px 0;
+    color: #1e40af;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.advanced-notice strong {
+    display: block;
+    margin-bottom: 6px;
+}
+
+.advanced-notice p {
+    margin: 0;
+}
+
+
+/* RESULTS SECTION NAVIGATION */
+
+.results-section-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 18px;
+    margin: 24px 0;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+}
+
+.results-section-nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 8px 14px;
+    background: #f1f5f9;
+    color: #334155;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background 0.2s, color 0.2s;
+}
+
+.results-section-nav a:hover {
+    background: #dbeafe;
+    color: #1d4ed8;
+}
+
+.results-section-nav a:focus-visible {
+    outline: 3px solid #2563eb;
+    outline-offset: 3px;
+}
+
+.ai-full-card[id] {
+    scroll-margin-top: 24px;
+}
+
+
+/* SHARED ADVANCED COMPONENTS */
+
+.section-description {
+    color: #64748b;
+    font-size: 14px;
+    line-height: 1.7;
+    margin: 8px 0 20px;
+}
+
+.advanced-two-column {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    margin: 20px 0;
+}
+
+.advanced-inner-card {
+    min-width: 0;
+    padding: 20px;
+    border: 1px solid #e2e8f0;
+    background: #f8fafc;
+    border-radius: 12px;
+    overflow-wrap: anywhere;
+}
+
+.advanced-inner-card h3 {
+    color: #0f172a;
+    font-size: 17px;
+    margin: 0 0 12px;
+}
+
+.advanced-inner-card h4 {
+    color: #334155;
+    font-size: 14px;
+    margin: 18px 0 8px;
+}
+
+.advanced-inner-card p {
+    color: #475569;
+    font-size: 14px;
+    line-height: 1.7;
+    margin: 8px 0;
+}
+
+.advanced-card-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.advanced-card-heading h3 {
+    flex: 1;
+    min-width: 0;
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+.advanced-list {
+    padding-left: 20px;
+    margin: 12px 0;
+    color: #475569;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.advanced-list li {
+    margin-bottom: 6px;
+    overflow-wrap: anywhere;
+}
+
+.muted-text {
+    color: #64748b;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+
+/* PRIORITY AND STATUS BADGES */
+
+.priority-badge,
+.status-badge,
+.difficulty-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+.priority-high {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.priority-medium {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.priority-low {
+    background: #dbeafe;
+    color: #1e40af;
+}
+
+.status-matched {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.status-missing {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.status-review {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.difficulty-badge {
+    background: #e2e8f0;
+    color: #334155;
+}
+
+
+/* SKILL SUMMARY */
+
+.skill-summary-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    margin: 20px 0;
+}
+
+.skill-summary {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 20px;
+    border-radius: 10px;
+}
+
+.skill-summary strong {
+    font-size: 28px;
+    font-weight: 700;
+}
+
+.skill-summary span {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.matched-summary {
+    background: #f0fdf4;
+    color: #166534;
+    border: 1px solid #bbf7d0;
+}
+
+.missing-summary {
+    background: #fef2f2;
+    color: #991b1b;
+    border: 1px solid #fecaca;
+}
+
+.review-summary {
+    background: #fffbeb;
+    color: #92400e;
+    border: 1px solid #fde68a;
+}
+
+
+/* ADVANCED TABLES */
+
+.advanced-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    margin: 20px 0;
+}
+
+.advanced-table {
+    width: 100%;
+    min-width: 650px;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.advanced-table th {
+    background: #f1f5f9;
+    color: #334155;
+    padding: 14px 16px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.advanced-table td {
+    padding: 16px;
+    border-top: 1px solid #e2e8f0;
+    color: #475569;
+    font-size: 13px;
+    line-height: 1.6;
+    vertical-align: top;
+    overflow-wrap: anywhere;
+}
+
+.advanced-table td strong {
+    color: #0f172a;
+}
+
+.advanced-table tbody tr:hover {
+    background: #f8fafc;
+}
+
+.evidence-text {
+    font-size: 12px;
+    color: #475569;
+    margin: 0 0 8px;
+    max-width: 300px;
+    overflow-wrap: anywhere;
+}
+
+
+/* RESUME FEEDBACK */
+
+.feedback-positive,
+.feedback-improvement {
+    font-size: 17px;
+    margin: 0 0 16px;
+}
+
+.feedback-positive {
+    color: #15803d;
+}
+
+.feedback-improvement {
+    color: #b45309;
+}
+
+.feedback-card {
+    padding: 18px;
+    margin-bottom: 14px;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    overflow-wrap: anywhere;
+}
+
+.strength-card {
+    background: #f0fdf4;
+    border-left: 4px solid #16a34a;
+}
+
+.weakness-card {
+    background: #fffbeb;
+    border-left: 4px solid #d97706;
+}
+
+.feedback-card h4 {
+    color: #0f172a;
+    font-size: 15px;
+    margin: 0 0 8px;
+}
+
+.feedback-card p {
+    color: #475569;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+
+/* CAREER ROADMAP */
+
+.roadmap-overview {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin: 20px 0 30px;
+}
+
+.roadmap-overview > div {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 20px;
+    border: 1px solid #bfdbfe;
+    background: #eff6ff;
+    border-radius: 10px;
+}
+
+.roadmap-overview span {
+    color: #475569;
+    font-size: 13px;
+}
+
+.roadmap-overview strong {
+    color: #1d4ed8;
+    font-size: 25px;
+}
+
+.roadmap-timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    margin-bottom: 20px;
+}
+
+.roadmap-stage {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    gap: 18px;
+}
+
+.roadmap-stage:not(:last-child)::before {
+    content: "";
+    position: absolute;
+    left: 21px;
+    top: 44px;
+    bottom: -22px;
+    width: 2px;
+    background: #bfdbfe;
+}
+
+.roadmap-stage-number {
+    position: relative;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: #2563eb;
+    color: #ffffff;
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.roadmap-stage-content {
+    flex: 1;
+    min-width: 0;
+    padding: 20px;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    background: #f8fafc;
+    overflow-wrap: anywhere;
+}
+
+.roadmap-stage-content h3 {
+    color: #0f172a;
+    font-size: 18px;
+}
+
+.roadmap-stage-content h4 {
+    color: #334155;
+    font-size: 14px;
+    margin-top: 18px;
+}
+
+.roadmap-milestone {
+    padding: 14px;
+    margin-top: 16px;
+    border: 1px solid #bfdbfe;
+    border-radius: 8px;
+    background: #eff6ff;
+}
+
+.roadmap-milestone strong {
+    color: #1e40af;
+    font-size: 13px;
+}
+
+.roadmap-milestone p {
+    color: #334155;
+    font-size: 14px;
+    line-height: 1.6;
+    margin: 6px 0 0;
+}
+
+
+/* PROJECT RECOMMENDATIONS */
+
+.project-card {
+    border-top: 3px solid #2563eb;
+}
+
+.project-card .ai-skill-list {
+    margin: 12px 0;
+}
+
+
+/* INTERVIEW PREPARATION */
+
+.interview-question-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin: 20px 0;
+}
+
+.interview-question {
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    background: #f8fafc;
+    overflow: hidden;
+}
+
+.interview-question summary {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-height: 48px;
+    padding: 18px;
+    color: #0f172a;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    list-style: none;
+}
+
+.interview-question summary::-webkit-details-marker {
+    display: none;
+}
+
+.interview-question summary::after {
+    content: "+";
+    margin-left: auto;
+    color: #2563eb;
+    font-size: 23px;
+    flex-shrink: 0;
+}
+
+.interview-question[open] summary::after {
+    content: "-";
+}
+
+.interview-question[open] summary {
+    border-bottom: 1px solid #e2e8f0;
+    background: #eff6ff;
+}
+
+.interview-question summary:focus-visible {
+    outline: 3px solid #2563eb;
+    outline-offset: -3px;
+}
+
+.question-number {
+    flex-shrink: 0;
+    padding: 8px 10px;
+    background: #dbeafe;
+    border-radius: 8px;
+    color: #1d4ed8;
+}
+
+.question-title {
+    flex: 1;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.interview-answer {
+    padding: 20px;
+}
+
+.interview-answer h4 {
+    color: #334155;
+    margin: 18px 0 10px;
+    font-size: 14px;
+}
+
+.question-metadata {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+
+/* ADVANCED DASHBOARD RESPONSIVENESS */
+
+@media (max-width: 1200px) {
+
+    .advanced-stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+@media (max-width: 950px) {
+
+    .advanced-two-column {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+@media (max-width: 768px) {
+
+    .advanced-stats-grid {
+        gap: 12px;
+    }
+
+    .results-section-nav {
+        padding: 12px;
+        gap: 8px;
+    }
+
+    .results-section-nav a {
+        font-size: 12px;
+        padding: 8px 10px;
+    }
+
+    .advanced-inner-card,
+    .roadmap-stage-content {
+        padding: 16px;
+    }
+
+    .skill-summary-grid {
+        gap: 10px;
+    }
+
+    .skill-summary {
+        padding: 14px;
+    }
+
+    .skill-summary strong {
+        font-size: 23px;
+    }
+
+    .roadmap-stage {
+        gap: 12px;
+    }
+
+    .roadmap-stage-number {
+        width: 36px;
+        height: 36px;
+        font-size: 14px;
+    }
+
+    .roadmap-stage:not(:last-child)::before {
+        left: 17px;
+        top: 36px;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .advanced-stats-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .skill-summary-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .roadmap-overview {
+        grid-template-columns: 1fr;
+    }
+
+    .advanced-card-heading {
+        flex-direction: column;
+    }
+
+    .interview-question summary {
+        padding: 14px;
+        gap: 10px;
+    }
+
+    .interview-answer {
+        padding: 14px;
+    }
+
+    .roadmap-stage-content h3 {
+        font-size: 16px;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .results-section-nav a {
+        transition: none;
+    }
+
+}

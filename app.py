@@ -1,4 +1,3 @@
-
 import os
 import re
 import logging
@@ -39,11 +38,15 @@ from resume_parser import (
     MAX_FILE_SIZE,
     MAX_RESUME_CHARACTERS
 )
-from private_ai_service import analyze_resume_privately
+
+from complete_analysis import analyze_resume_completely
 from ai_service import AIServiceError
 from resume_privacy import PrivacyError
 
+
+# ==========================================
 # APPLICATION CONFIGURATION
+# ==========================================
 
 app = Flask(__name__)
 
@@ -96,11 +99,12 @@ app.config["PERMANENT_SESSION_LIFETIME"] = (
 
 app.config["SESSION_REFRESH_EACH_REQUEST"] = True
 
-
 MAX_ROLE_LENGTH = 100
 
 
+# ==========================================
 # EXTENSIONS
+# ==========================================
 
 db.init_app(app)
 
@@ -113,7 +117,9 @@ app.after_request(add_security_headers)
 app.logger.setLevel(logging.INFO)
 
 
+# ==========================================
 # AUTHENTICATED USER
+# ==========================================
 
 @app.before_request
 def load_logged_in_user():
@@ -144,7 +150,9 @@ def load_logged_in_user():
         session.clear()
 
 
+# ==========================================
 # LOGIN REQUIRED DECORATOR
+# ==========================================
 
 def login_required(view_function):
 
@@ -165,7 +173,9 @@ def login_required(view_function):
     return wrapped_view
 
 
+# ==========================================
 # DASHBOARD DATA
+# ==========================================
 
 def get_dashboard():
 
@@ -226,8 +236,9 @@ def get_dashboard():
     }
 
 
+# ==========================================
 # RESUME PROCESSING RESULTS
-
+# ==========================================
 
 def get_processing_results(
     role,
@@ -258,7 +269,9 @@ def get_processing_results(
     }
 
 
+# ==========================================
 # HOME ROUTE
+# ==========================================
 
 @app.route("/")
 @login_required
@@ -270,7 +283,9 @@ def home():
     )
 
 
+# ==========================================
 # LOGIN ROUTE
+# ==========================================
 
 @app.route("/login", methods=["GET", "POST"])
 @limiter.limit("5 per minute", methods=["POST"])
@@ -351,7 +366,9 @@ def login():
     return render_template("login.html")
 
 
+# ==========================================
 # LOGOUT ROUTE
+# ==========================================
 
 @app.route("/logout", methods=["POST"])
 def logout():
@@ -370,7 +387,9 @@ def logout():
     return redirect(url_for("login"))
 
 
+# ==========================================
 # REGISTRATION ROUTE
+# ==========================================
 
 @app.route("/register", methods=["GET", "POST"])
 @limiter.limit("3 per minute", methods=["POST"])
@@ -511,7 +530,9 @@ def register():
     return render_template("register.html")
 
 
+# ==========================================
 # VALIDATION ERROR RESPONSE
+# ==========================================
 
 def validation_error(
     message,
@@ -531,7 +552,9 @@ def validation_error(
     ), status_code
 
 
-# RESUME ANALYSIS ROUTE
+# ==========================================
+# ADVANCED RESUME ANALYSIS ROUTE
+# ==========================================
 
 @app.route("/analyze", methods=["GET", "POST"])
 @login_required
@@ -695,10 +718,14 @@ def analyze():
             )
 
             # ==================================
-            # 5. GENERATE PRIVATE AI ANALYSIS
+            # 5. COMPLETE ADVANCED AI ANALYSIS
             # ==================================
 
-            ai_result = analyze_resume_privately(
+            app.logger.info(
+                "Complete local AI analysis started."
+            )
+
+            ai_result = analyze_resume_completely(
                 resume_text=processed_text,
                 target_role=role,
                 consent=consent
@@ -710,9 +737,19 @@ def analyze():
 
             results["ai_analyzed"] = True
 
+            # Existing dashboard compatibility.
+
             results["analysis"] = (
                 ai_result["analysis"]
             )
+
+            # Complete advanced analysis.
+
+            results["advanced_analysis"] = (
+                ai_result["advanced_analysis"]
+            )
+
+            # AI performance and privacy metadata.
 
             results["metadata"] = (
                 ai_result["metadata"]
@@ -722,13 +759,17 @@ def analyze():
                 "Local AI analysis completed."
             )
 
+            # ==================================
+            # 7. RENDER RESULTS DASHBOARD
+            # ==================================
+
             return render_template(
                 "results.html",
                 results=results
             )
 
         # ==================================
-        # 7. DOCUMENT PROCESSING ERRORS
+        # 8. DOCUMENT PROCESSING ERRORS
         # ==================================
 
         except ResumeParserError as error:
@@ -753,7 +794,7 @@ def analyze():
             )
 
         # ==================================
-        # 8. PRIVACY AND CONSENT ERRORS
+        # 9. PRIVACY AND CONSENT ERRORS
         # ==================================
 
         except PrivacyError as error:
@@ -772,7 +813,7 @@ def analyze():
             )
 
         # ==================================
-        # 9. AI SERVICE ERRORS
+        # 10. AI SERVICE ERRORS
         # ==================================
 
         except AIServiceError as error:
@@ -793,7 +834,9 @@ def analyze():
     return "GET request received successfully!"
 
 
+# ==========================================
 # EXISTING PRACTICE ROUTES
+# ==========================================
 
 @app.route("/user/<name>")
 @login_required
@@ -809,7 +852,9 @@ def view_analysis(analysis_id):
     return f"Viewing Resume Analysis ID: {analysis_id}"
 
 
+# ==========================================
 # DASHBOARD ROUTES
+# ==========================================
 
 @app.route("/overview")
 @login_required
@@ -882,7 +927,9 @@ def settings():
     )
 
 
+# ==========================================
 # SECURITY ERROR HANDLERS
+# ==========================================
 
 @app.errorhandler(CSRFError)
 def handle_csrf_error(error):
@@ -927,6 +974,10 @@ def rate_limit_exceeded(error):
 
     return response
 
+
+# ==========================================
+# APPLICATION ERROR HANDLERS
+# ==========================================
 
 @app.errorhandler(404)
 def page_not_found(error):
@@ -980,7 +1031,9 @@ def internal_server_error(error):
     ), 500
 
 
+# ==========================================
 # START APPLICATION
+# ==========================================
 
 if __name__ == "__main__":
 

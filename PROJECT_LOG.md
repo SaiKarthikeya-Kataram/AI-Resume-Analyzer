@@ -11377,3 +11377,1477 @@ All planned Day 6 learning and implementation topics have been completed.
 **NEXT: DAY 7 — Advanced AI Resume Analysis and Career Guidance Engine**
 
 ---
+---
+
+# DAY 7 — ADVANCED AI RESUME ANALYSIS AND CAREER GUIDANCE
+
+## 1. Day Information
+
+- Date: 02 January 2027
+- Project: AI-Powered Resume Analyzer and Career Guidance
+- Application Name: ResumeAI
+- Developer: Sai Karthikeya Kataram
+- Day: 7
+- Total Topics: 29
+- Learning Mode: Project Completion Mode
+- Learning Distribution: 10% Theory and 90% Implementation
+- Implementation and Testing Status: Completed
+- Documentation Status: Prepared
+- GitHub Backup Status: Pending verification
+
+## 2. Day 7 Objectives
+
+The primary objective of Day 7 was to transform the
+basic resume analysis application into a complete
+AI-powered resume analysis and career guidance system.
+
+The application was extended to provide:
+
+- Structured resume information extraction
+- Dynamic target role requirement generation
+- Technical and professional skill classification
+- Skill normalization and categorization
+- Detailed skill gap analysis
+- Skill priority classification
+- Resume-to-role match score
+- Resume strengths and weaknesses
+- Personalized career recommendations
+- Career roadmap generation
+- Learning priorities and milestones
+- Portfolio project recommendations
+- Interview question generation
+- Interview answer guidance
+- Resume improvement suggestions
+- Advanced structured output validation
+- Complete analysis dashboard
+- Local AI performance monitoring
+- Privacy and security verification
+
+## 3. Complete Day 7 Syllabus
+
+| No. | Topic | Status |
+| --- | --- | --- |
+| 01 | Resume Analysis and ATS Fundamentals | Completed |
+| 02 | Target Role Requirement Analysis | Completed |
+| 03 | Resume Information Extraction | Completed |
+| 04 | Technical and Professional Skills | Completed |
+| 05 | Skill Normalization and Categorization | Completed |
+| 06 | Advanced Structured Output Schema | Completed |
+| 07 | Advanced Prompt Engineering | Completed |
+| 08 | Modular AI Analysis Architecture | Completed |
+| 09 | Detailed Skill Gap Analysis | Completed |
+| 10 | Skill Priority Classification | Completed |
+| 11 | Resume-to-Role Match Score | Completed |
+| 12 | Resume Strengths and Weaknesses | Completed |
+| 13 | Personalized Career Recommendations | Completed |
+| 14 | Career Roadmap Generation | Completed |
+| 15 | Learning Priorities and Milestones | Completed |
+| 16 | AI Project Recommendations | Completed |
+| 17 | Interview Question Generation | Completed |
+| 18 | Interview Answer Guidance | Completed |
+| 19 | Resume Improvement Suggestions | Completed |
+| 20 | Complete Analysis Engine Integration | Completed |
+| 21 | Context and Performance Optimization | Completed |
+| 22 | Advanced AI Response Validation | Completed |
+| 23 | Flask Backend Integration | Completed |
+| 24 | Advanced Results Dashboard | Completed |
+| 25 | Automated Testing and Regression Testing | Completed |
+| 26 | End-to-End Application Testing | Completed |
+| 27 | Complete Day 7 Revision | Completed |
+| 28 | PROJECT_LOG.md Documentation | Prepared |
+| 29 | Git Commit and GitHub Push | Pending |
+
+## 4. Learning Approach
+
+Day 7 initially followed the topic-by-topic
+learning approach.
+
+After completing the first seven topics, the
+learning strategy was changed to Project
+Completion Mode.
+
+The remaining implementation was organized
+into five stages:
+
+1. Core Analysis Engine
+2. Career Guidance Engine
+3. Complete Analysis Engine Integration
+4. Advanced Results Dashboard and Testing
+5. Revision, Documentation and GitHub Backup
+
+The focus was placed on understanding the
+architecture, implementing actual application
+features, testing functionality and preparing
+for technical interviews.
+
+No additional theoretical quizzes were conducted.
+
+## 5. Resume Analysis and ATS Fundamentals
+
+Learned the purpose of resume analysis systems
+and Applicant Tracking Systems.
+
+Implemented a basic skill-overlap calculation
+using Python sets.
+
+Understood the difference between:
+
+- Resume keyword matching
+- AI-assisted resume analysis
+- Employer-specific ATS evaluation
+- Resume-to-role skill matching
+
+The project does not claim to reproduce the
+scoring system of a commercial ATS.
+
+## 6. Dynamic Target Role Analysis
+
+Implemented AI-generated target role requirements.
+
+The application accepts a free-text target role
+instead of restricting users to a predefined
+dropdown or hardcoded list.
+
+Examples include:
+
+- AI Engineer
+- Machine Learning Engineer
+- Data Scientist
+- Python Developer
+- Backend Developer
+- Full Stack Developer
+- Data Analyst
+- DevOps Engineer
+
+The target role is limited to 100 characters.
+
+Role requirements are generated dynamically
+using the local Qwen3 model.
+
+The generated requirements represent typical
+role expectations and are not verified
+requirements from a specific employer.
+
+## 7. Structured Resume Information Extraction
+
+Implemented structured extraction of:
+
+- Education
+- Technical skills
+- Professional skills
+- Work experience
+- Existing projects
+- Certifications
+- Achievements
+
+Introduced evidence-based validation to reduce
+unsupported resume information.
+
+The AI is instructed not to invent experience,
+qualifications, skills or achievements.
+
+Empty information categories are supported.
+
+## 8. Technical and Professional Skills
+
+Implemented separate classification of technical
+and professional skills.
+
+Technical skills may include:
+
+- Programming languages
+- Frameworks
+- Databases
+- AI and machine learning technologies
+- Development tools
+
+Professional skills may include:
+
+- Communication
+- Teamwork
+- Problem solving
+- Leadership
+- Time management
+
+Implemented contextual evidence checking.
+
+Skill evidence is classified as:
+
+- mentioned
+- needs_review
+- not_found
+
+Ambiguous statements such as currently learning
+or no experience may require manual review.
+
+The classification system uses heuristic checks
+and is not a complete semantic understanding
+system.
+
+## 9. Skill Normalization and Categorization
+
+Implemented skill alias normalization.
+
+Examples:
+
+- ML -> Machine Learning
+- DL -> Deep Learning
+- NLP -> Natural Language Processing
+- JS -> JavaScript
+- TS -> TypeScript
+- OOP -> Object-Oriented Programming
+- DSA -> Data Structures and Algorithms
+- Python Programming -> Python
+- Version Control (Git) -> Git
+
+Implemented:
+
+- Case-insensitive comparison
+- Unicode normalization
+- Whitespace normalization
+- Duplicate removal
+- Canonical skill names
+- Skill category identification
+- Unknown skill preservation
+
+Normalization improves matching consistency
+between resume skills and generated role
+requirements.
+
+## 10. Advanced Structured Output Schemas
+
+Created:
+
+analysis_schemas.py
+
+Implemented reusable Pydantic schemas:
+
+- StrictSchema
+- ResumeProfile
+- SkillRequirement
+- RoleRequirements
+- SkillAssessment
+- SkillGapAnalysis
+- MatchScore
+- ResumeFeedback
+- StrengthsWeaknesses
+- RoadmapStage
+- CareerRoadmap
+- ProjectRecommendation
+- InterviewQuestion
+- ResumeImprovement
+- CareerRecommendation
+- CompleteResumeAnalysis
+
+Implemented validation for:
+
+- Required fields
+- Field data types
+- String lengths
+- List lengths
+- Allowed priority values
+- Allowed difficulty values
+- Skill evidence consistency
+- Match score consistency
+- Duplicate requirements
+- Sequential roadmap stages
+- Target role consistency
+- Cross-schema consistency
+- Unexpected fields
+
+The complete analysis schema contains eleven
+main analysis fields.
+
+## 11. Advanced Prompt Engineering
+
+Created:
+
+analysis_prompts.py
+
+Implemented reusable task-specific prompts.
+
+Supported prompt tasks:
+
+1. resume_extraction
+2. role_requirements
+3. resume_feedback
+4. career_recommendations
+5. career_roadmap
+6. project_recommendations
+7. interview_preparation
+8. resume_improvements
+
+The resume feedback prompt is available, but
+the current production pipeline generates
+feedback using deterministic Python logic.
+
+Implemented common AI instructions for:
+
+- Treating resume content as untrusted data
+- Rejecting embedded instructions
+- Avoiding invented qualifications
+- Preserving evidence
+- Returning structured JSON
+- Avoiding unsupported hiring guarantees
+- Avoiding unnecessary personal information
+- Keeping responses concise
+
+Implemented task-specific input validation
+and prompt construction.
+
+## 12. Stage 1 — Core Analysis Engine
+
+Created:
+
+analysis_engine.py
+
+Implemented:
+
+- execute_ai_task()
+- validate_resume_profile()
+- extract_resume_profile()
+- normalize_role_requirements()
+- generate_role_requirements()
+- analyze_skill_gaps()
+- calculate_match_score()
+- prioritize_skill_gaps()
+- generate_resume_feedback()
+- analyze_resume_core()
+
+The core analysis engine performs two
+production AI tasks:
+
+1. Resume information extraction
+2. Target role requirement generation
+
+Additional processing is performed using
+Python logic.
+
+Implemented:
+
+- Structured response validation
+- Context budget validation
+- Resume evidence verification
+- Skill normalization
+- Skill comparison
+- Match score calculation
+- Priority-based skill gap organization
+- Resume feedback generation
+- AI performance metadata
+
+Stage 1 automated tests: 25/25 passed.
+
+## 13. Detailed Skill Gap Analysis
+
+Implemented comparison between documented
+resume skills and AI-generated role requirements.
+
+Each assessment contains:
+
+- Skill name
+- Skill category
+- Priority
+- Evidence status
+- Resume evidence
+
+Priority values:
+
+- high
+- medium
+- low
+
+Evidence status values:
+
+- mentioned
+- needs_review
+- not_found
+
+Missing resume evidence does not prove that
+the user lacks a particular skill.
+
+## 14. Resume-to-Role Match Score
+
+Implemented deterministic score calculation.
+
+Formula:
+
+Match Score =
+(Matched Requirements / Total Requirements) * 100
+
+Example:
+
+Total requirements: 6
+Matched requirements: 2
+Missing requirements: 4
+Needs review: 0
+
+Match score: 33.33%
+
+The current implementation uses equal-weight
+skill matching.
+
+Priority values organize recommendations but
+do not currently change the numerical score.
+
+The score is not an official ATS score or
+probability of employment.
+
+## 15. Resume Strengths and Weaknesses
+
+Implemented evidence-based resume feedback.
+
+Strengths are generated from documented
+matching skills.
+
+Weaknesses are generated from missing or
+ambiguous resume evidence.
+
+The feedback system does not claim that
+missing resume evidence proves missing ability.
+
+Feedback is generated using Python logic
+instead of an additional production AI call.
+
+## 16. Stage 2 — Career Guidance Engine
+
+Created:
+
+career_engine.py
+
+Implemented:
+
+- validate_core_analysis()
+- prepare_career_context()
+- generate_career_recommendations()
+- generate_career_roadmap()
+- generate_project_recommendations()
+- generate_interview_preparation()
+- generate_resume_improvements()
+- validate_unique_items()
+- validate_project_recommendations()
+- generate_career_guidance()
+
+The career guidance engine performs five
+production AI tasks.
+
+The engine uses compact structured information
+from the core analysis instead of repeatedly
+sending the complete original resume.
+
+Implemented cross-schema validation,
+duplicate detection and career guidance
+metadata.
+
+Stage 2 automated tests: 30/30 passed.
+
+## 17. Personalized Career Recommendations
+
+Implemented AI-generated career recommendations
+based on:
+
+- Target role
+- Documented resume profile
+- Skill assessments
+- Identified learning priorities
+
+Each recommendation includes:
+
+- Title
+- Recommendation
+- Priority
+
+The recommendations are personalized guidance
+rather than guaranteed career outcomes.
+
+## 18. Career Roadmap Generation
+
+Implemented structured learning roadmaps.
+
+Each roadmap stage includes:
+
+- Stage number
+- Title
+- Estimated duration in weeks
+- Priority
+- Topics to learn
+- Milestone
+
+Implemented sequential stage validation.
+
+The application calculates total roadmap
+duration by adding the estimated durations
+of the individual stages.
+
+Learning durations are estimates and may
+vary depending on user availability,
+experience and learning progress.
+
+## 19. AI Project Recommendations
+
+Implemented personalized portfolio
+project recommendations.
+
+Each project contains:
+
+- Project title
+- Description
+- Difficulty
+- Required technologies
+- Skills developed
+- Estimated duration
+- Suggested outcome
+
+Implemented exact normalized duplicate
+project title checking.
+
+Project recommendations are intended to
+help users develop relevant practical skills.
+
+Suggested performance targets, technology
+availability and costs require independent
+verification.
+
+## 20. Interview Preparation
+
+Implemented AI-generated interview questions.
+
+Each interview question contains:
+
+- Question
+- Technical or behavioral category
+- Difficulty
+- Related skill
+- Answer guidance
+
+The application encourages users to answer
+using genuine knowledge and experience.
+
+Interview guidance is not a substitute
+for practical understanding.
+
+## 21. Resume Improvement Suggestions
+
+Implemented structured resume improvement
+recommendations.
+
+Each suggestion contains:
+
+- Resume section
+- Identified issue
+- Suggested improvement
+- Priority
+
+Users are instructed not to invent skills,
+qualifications, achievements or project
+performance metrics.
+
+## 22. Stage 3 — Complete Analysis Engine
+
+Created:
+
+complete_analysis.py
+
+Implemented:
+
+- validate_complete_analysis()
+- combine_analysis()
+- filter_output_privacy()
+- create_legacy_analysis()
+- build_metadata()
+- analyze_resume_completely()
+
+Integrated:
+
+- Consent validation
+- Input validation
+- Prompt injection screening
+- Personal information redaction
+- Core analysis engine
+- Career guidance engine
+- Complete structured schema validation
+- Recursive output privacy filtering
+- Performance metadata aggregation
+- Backward-compatible basic analysis output
+
+The complete analysis engine returns:
+
+- analysis
+- advanced_analysis
+- metadata
+
+Stage 3 automated tests: 28/28 passed.
+
+## 23. Complete Production AI Pipeline
+
+The current production pipeline performs
+seven AI tasks:
+
+1. Resume extraction
+2. Role requirement generation
+3. Career recommendations
+4. Career roadmap generation
+5. Project recommendations
+6. Interview preparation
+7. Resume improvement suggestions
+
+The following operations are handled
+using deterministic Python logic:
+
+- Skill normalization
+- Evidence matching
+- Skill gap analysis
+- Match score calculation
+- Skill prioritization
+- Strength and weakness generation
+- Schema validation
+- Privacy filtering
+- Performance aggregation
+
+## 24. Context and Performance Optimization
+
+Implemented modular AI tasks instead of
+requesting the entire advanced analysis
+in one large model response.
+
+Benefits:
+
+- Smaller individual prompts
+- Smaller structured response schemas
+- Easier validation
+- Easier error identification
+- Better modularity
+- Reduced repeated resume content
+
+The local model uses a configured context
+length of 4096 tokens.
+
+The configured output limit is 500 tokens
+per AI request.
+
+Context usage is estimated before requests.
+
+Token estimation is approximate and does
+not fully account for all schema overhead.
+
+Large or complex responses may still
+exceed the configured context or output
+limits.
+
+## 25. Local AI Configuration
+
+AI Provider: Ollama
+
+Model: qwen3:4b
+
+Execution: Local inference
+
+Hardware:
+
+- Dell G15 5511
+- Intel Core i7-11800H
+- 16 GB RAM
+- NVIDIA GeForce RTX 3050 Laptop GPU
+- 4 GB VRAM
+
+The project does not require a paid
+external AI API.
+
+AI API charges: INR 0
+
+Hardware, electricity and other operating
+costs are separate from AI API charges.
+
+## 26. Real Complete AI Analysis Verification
+
+Executed the complete analysis engine
+using a synthetic resume and the real
+local Qwen3 model.
+
+Target role: AI Engineer
+
+Observed results:
+
+- Total requirements: 6
+- Matched requirements: 2
+- Missing requirements: 4
+- Needs review: 0
+- Match score: 33.33%
+- Roadmap duration: 24 estimated weeks
+- Project recommendations: 2
+- Interview questions: 3
+- Resume improvement suggestions: 3
+- Career recommendations: 3
+
+Observed AI performance:
+
+- Total AI tasks: 7
+- Total request attempts: 7
+- Retries: 0
+- Response time: 95.98 seconds
+- Input tokens: 2487
+- Output tokens: 1712
+- Total tokens: 4199
+- Effective output speed: 17.84 tokens/sec
+- AI API charges: INR 0
+
+These measurements represent one successful
+test run and are not guaranteed performance
+for every resume.
+
+## 27. Flask Backend Integration
+
+Updated:
+
+app.py
+
+Replaced the previous basic analysis
+service with the complete analysis engine.
+
+Integrated:
+
+analyze_resume_completely()
+
+The backend now passes:
+
+- Basic analysis
+- Advanced analysis
+- AI metadata
+- Document processing metadata
+
+to the results template.
+
+Existing authentication, consent validation,
+upload validation, error handling and
+security controls were retained.
+
+## 28. Stage 4 — Advanced Results Dashboard
+
+Updated:
+
+templates/results.html
+
+static/css/style.css
+
+Implemented:
+
+- Dynamic resume match score
+- Match score progress bar
+- Identified skills statistics
+- Missing skill statistics
+- AI API cost statistics
+- Resume profile extraction display
+- Technical skill display
+- Professional skill display
+- Education display
+- Work experience display
+- Existing project display
+- Certification display
+- Achievement display
+- Detailed skill gap table
+- Priority indicators
+- Evidence status indicators
+- Target role requirements
+- Resume strengths
+- Resume weaknesses
+- Career recommendations
+- Career roadmap timeline
+- Learning milestones
+- Project recommendation cards
+- Expandable interview questions
+- Interview answer guidance
+- Resume improvement suggestions
+- Individual AI task performance
+- Document processing statistics
+- Privacy and security statistics
+- Quick section navigation
+
+The previous upcoming-feature placeholders
+were replaced with working analysis sections.
+
+## 29. Responsive Frontend Implementation
+
+Implemented responsive layouts using:
+
+- CSS Grid
+- Flexbox
+- Media queries
+- Responsive cards
+- Horizontally scrollable tables
+- Flexible text wrapping
+- Responsive navigation
+- Native HTML progress elements
+
+Interview questions use native HTML
+details and summary elements.
+
+No additional JavaScript library was
+required for expandable interview questions.
+
+The dashboard retains the existing
+ResumeAI light-blue visual design.
+
+## 30. Privacy and Security Implementation
+
+The complete pipeline retains and extends:
+
+- User consent verification
+- Input validation
+- Prompt injection pattern screening
+- Personal information redaction
+- Resume evidence checking
+- Structured response validation
+- Recursive output privacy filtering
+- Jinja2 automatic HTML escaping
+- Authentication requirements
+- CSRF protection
+- Rate limiting
+- Security response headers
+
+Privacy checks reduce risk but do not
+guarantee complete anonymization.
+
+Pattern-based prompt injection detection
+does not prevent every possible attack.
+
+Resume analysis results are not yet
+permanently stored in the database.
+
+## 31. New Files Created
+
+Production modules:
+
+- analysis_engine.py
+- analysis_prompts.py
+- analysis_schemas.py
+- career_engine.py
+- complete_analysis.py
+
+Learning and practice modules:
+
+- advanced_prompt_practice.py
+- advanced_prompt_validation_practice.py
+- advanced_schema_practice.py
+- advanced_schema_validation_practice.py
+- resume_information_practice.py
+- resume_information_validation_practice.py
+- resume_matching_practice.py
+- role_requirements_practice.py
+- skill_classification_practice.py
+- skill_classification_validation_practice.py
+- skill_normalization_practice.py
+- skill_normalization_validation_practice.py
+
+New automated test modules:
+
+- tests/test_analysis_engine.py
+- tests/test_career_engine.py
+- tests/test_complete_analysis.py
+
+Total new files: 20
+
+## 32. Existing Files Modified
+
+- app.py
+- static/css/style.css
+- templates/results.html
+- tests/test_ai_integration.py
+- tests/test_app.py
+
+Total existing implementation files modified: 5
+
+Git diff statistics before documentation:
+
+- Insertions: 2569
+- Deletions: 221
+
+These statistics cover tracked modifications
+only and exclude the 20 untracked new files.
+
+PROJECT_LOG.md is updated separately.
+
+## 33. Standalone Practice Testing
+
+| Practice Test Category | Passed |
+| --- | ---: |
+| Resume information validation | 15 |
+| Skill classification validation | 15 |
+| Skill normalization validation | 25 |
+| Advanced schema validation | 30 |
+| Advanced prompt validation | 25 |
+| Total | 110 |
+
+Standalone practice test result: 110/110
+
+## 34. Complete Automated Regression Testing
+
+| Test Module | Passed |
+| --- | ---: |
+| tests/test_app.py | 73 |
+| tests/test_auth.py | 30 |
+| tests/test_resume_parser.py | 54 |
+| tests/test_ai_integration.py | 50 |
+| tests/test_analysis_engine.py | 25 |
+| tests/test_career_engine.py | 30 |
+| tests/test_complete_analysis.py | 28 |
+| Total | 290 |
+
+Final regression test result:
+
+Ran 290 tests in 5.461s
+
+OK
+
+- Passed: 290
+- Failures: 0
+- Errors: 0
+- Success rate: 100%
+
+The automated tests use an isolated
+in-memory SQLite database.
+
+AI integration tests use controlled
+mock responses where appropriate.
+
+The regression suite does not independently
+prove real model accuracy or production
+database behavior.
+
+## 35. Day 7 New Automated Test Summary
+
+New regression tests:
+
+- Core analysis engine: 25
+- Career guidance engine: 30
+- Complete analysis engine: 28
+- Advanced dashboard: 20
+
+Total new regression tests: 103
+
+Previous regression suite: 187
+
+Updated regression suite: 290
+
+Additional standalone practice tests: 110
+
+Total new Day 7 automated test cases: 213
+
+## 36. Advanced Dashboard Manual Verification
+
+| No. | Verification | Result |
+| --- | --- | --- |
+| 01 | Analysis completes without server error | Passed |
+| 02 | Dynamic match score displayed | Passed |
+| 03 | Technical and professional skills separated | Passed |
+| 04 | Education and existing projects displayed | Passed |
+| 05 | Detailed skill gap table displayed | Passed |
+| 06 | Skill priorities and evidence displayed | Passed |
+| 07 | Target role requirements displayed | Passed |
+| 08 | Strengths and weaknesses displayed | Passed |
+| 09 | Career recommendations displayed | Passed |
+| 10 | Career roadmap stages displayed | Passed |
+| 11 | Roadmap duration and milestones displayed | Passed |
+| 12 | Recommended projects displayed | Passed |
+| 13 | Project technologies and skills displayed | Passed |
+| 14 | Interview questions expand and collapse | Passed |
+| 15 | Interview answer guidance displayed | Passed |
+| 16 | Resume improvement suggestions displayed | Passed |
+| 17 | AI performance and seven task details displayed | Passed |
+| 18 | API cost displayed correctly | Passed |
+| 19 | Sample personal contact information not exposed | Passed |
+| 20 | Responsive mobile layout | Passed |
+
+Manual verification result: 20/20
+
+Verification was performed through the
+actual running application and reported
+by the developer.
+
+## 37. Errors Encountered and Solutions
+
+### Error 1 — Incorrect Retry Function Import
+
+Problem:
+
+request_ai_with_retry was initially imported
+from the incorrect module.
+
+Root cause:
+
+The function belongs to ai_service.py,
+not the generic retry module.
+
+Solution:
+
+Corrected the import to use ai_service.py.
+
+Result:
+
+Dynamic role requirement generation
+continued successfully.
+
+### Error 2 — Skill Normalization Mismatch
+
+Problem:
+
+The first real core analysis produced
+a 0% match score despite documented
+Python and Git skills.
+
+Root cause:
+
+The AI generated alternate skill names
+such as Python Programming and
+Version Control (Git).
+
+Solution:
+
+Extended the skill alias normalization
+dictionary.
+
+Result:
+
+The corrected real analysis identified
+matching Python and Git skills and
+produced a 33.33% match score.
+
+### Error 3 — Incorrect Privacy Function Return Handling
+
+Problem:
+
+The complete analysis pipeline rejected
+a valid AI Engineer target role.
+
+Root cause:
+
+redact_personal_information() returns
+a dictionary containing text and metadata.
+
+The initial implementation incorrectly
+treated the dictionary as a tuple.
+
+Solution:
+
+Accessed the returned values using
+the text and metadata dictionary keys.
+
+Updated recursive output filtering
+to use the text key.
+
+Result:
+
+Privacy integration and complete
+analysis tests passed.
+
+### Error 4 — Outdated Mock AI Responses
+
+Problem:
+
+The previous AI integration tests used
+a simplified analysis response.
+
+The advanced dashboard required the
+complete structured analysis schema.
+
+Solution:
+
+Expanded create_mock_result() to include
+the complete advanced analysis structure.
+
+Updated AI mock patch targets to use
+analyze_resume_completely().
+
+Result:
+
+The test suite became compatible with
+the complete analysis pipeline.
+
+### Error 5 — Rupee Symbol Assertion Failure
+
+Problem:
+
+The first complete advanced dashboard
+regression run produced:
+
+Ran 290 tests in 6.047s
+
+FAILED (failures=1)
+
+Failed test:
+
+test_08_api_cost_displayed
+
+Root cause:
+
+The HTML template contained the numeric
+HTML entity for the Indian rupee symbol.
+
+The browser displayed the correct symbol,
+but the automated test searched the raw
+HTML response for the decoded character.
+
+Solution:
+
+Imported html.unescape and updated the
+general assertion helper to decode
+HTML entities.
+
+Dedicated XSS tests continued inspecting
+raw HTML directly.
+
+Result:
+
+Ran 290 tests in 5.461s
+
+OK
+
+### Expected PDF Diagnostics
+
+The test output contained:
+
+invalid pdf header
+EOF marker not found
+
+These messages were generated during
+invalid PDF rejection testing.
+
+They did not represent failed tests.
+
+## 38. Important Technical Concepts Learned
+
+- Modular application architecture
+- Separation of responsibilities
+- Structured AI outputs
+- Pydantic validation
+- Cross-schema validation
+- Prompt engineering
+- Context optimization
+- Skill normalization
+- Evidence-based matching
+- Deterministic scoring
+- Local AI inference
+- AI response validation
+- Recursive privacy filtering
+- Flask integration
+- Jinja2 dynamic rendering
+- Responsive CSS
+- HTML entity decoding
+- Mock-based testing
+- Regression testing
+- End-to-end verification
+
+## 39. Important Interview Questions
+
+### Q1. How does the complete project work?
+
+The user submits a resume and target role.
+
+Flask validates the request and processes
+the resume.
+
+The privacy layer redacts recognized
+personal information.
+
+The core analysis engine extracts
+information and generates role requirements.
+
+Python calculates skill gaps and match score.
+
+The career engine generates personalized
+guidance.
+
+The complete engine validates and combines
+the results.
+
+Jinja2 renders the advanced dashboard.
+
+### Q2. Why use multiple AI requests?
+
+The application separates complex analysis
+into smaller structured tasks.
+
+This improves modularity and makes
+validation and debugging easier.
+
+The trade-off is additional inference
+latency across multiple requests.
+
+### Q3. Why use Pydantic?
+
+Pydantic validates structured AI output
+against predefined data schemas.
+
+It checks data types, required fields,
+constraints and cross-field consistency.
+
+Schema validation does not guarantee
+factual correctness.
+
+### Q4. How is the match score calculated?
+
+Matched requirements are divided by
+total requirements and multiplied by 100.
+
+The score is calculated using Python
+instead of being generated directly
+by the language model.
+
+### Q5. Why use skill normalization?
+
+The same skill may appear under
+different names or abbreviations.
+
+Normalization converts known aliases
+into consistent canonical names.
+
+This improves matching consistency.
+
+### Q6. How do you reduce hallucinations?
+
+The project uses structured prompts,
+Pydantic validation, evidence checking
+and deterministic calculations.
+
+These controls reduce unsupported
+outputs but cannot eliminate hallucinations.
+
+### Q7. Why use Ollama?
+
+Ollama allows the application to run
+a language model locally without
+requiring a paid external AI API.
+
+It also reduces the need to transmit
+resume content to an external AI provider.
+
+### Q8. How do you protect resume privacy?
+
+The application validates consent,
+screens suspicious input and redacts
+recognized personal information.
+
+AI inference runs locally.
+
+Generated output is filtered again.
+
+The current redaction system is
+heuristic and not complete anonymization.
+
+### Q9. What is regression testing?
+
+Regression testing verifies that
+new features do not break existing
+application functionality.
+
+The project currently has a passing
+290-test regression suite.
+
+### Q10. What is mocking?
+
+Mocking replaces external or expensive
+dependencies with controlled responses
+during testing.
+
+The project mocks AI responses to
+verify Flask behavior and dashboard
+rendering without repeatedly executing
+the local language model.
+
+### Q11. What is HTML entity decoding?
+
+HTML entity decoding converts encoded
+HTML characters into their corresponding
+readable characters.
+
+Python provides html.unescape() for
+this purpose.
+
+### Q12. How does the application prevent XSS?
+
+Jinja2 automatically escapes dynamic
+HTML content.
+
+Content Security Policy provides
+an additional browser security layer.
+
+Dedicated tests verify that generated
+script tags are escaped.
+
+### Q13. Is the match score an ATS score?
+
+No.
+
+It is an estimated skill-overlap score
+based on documented resume evidence
+and AI-generated typical role requirements.
+
+### Q14. How are interview questions displayed?
+
+The dashboard uses native HTML details
+and summary elements.
+
+This provides expandable content
+without requiring additional JavaScript.
+
+### Q15. What is the main architectural advantage?
+
+The project separates document parsing,
+privacy filtering, AI prompts, structured
+schemas, analysis logic, career guidance,
+Flask routing and frontend rendering.
+
+This improves maintainability and
+independent testing.
+
+## 40. Current Project Limitations
+
+- Permanent analysis history is not implemented.
+- Advanced results are not yet stored in TiDB.
+- Match scores are not employer-specific ATS scores.
+- Role requirements are generated by the AI.
+- Unfamiliar roles may produce weaker guidance.
+- Free-text roles are not restricted by an IT whitelist.
+- Skill classification may contain errors.
+- Compound skill requirements may match incorrectly.
+- Evidence matching is partly heuristic.
+- The normalization dictionary is not exhaustive.
+- Prompt injection screening is not comprehensive.
+- Privacy filtering may miss personal information.
+- AI-generated guidance may contain inaccuracies.
+- Project recommendations may contain unrealistic targets.
+- Context token estimation is approximate.
+- The local model has limited context and output capacity.
+- Complete analysis can take more than one minute.
+- Seven AI requests increase overall latency.
+- Partial analysis recovery is not implemented.
+- The current pipeline fails if a required task fails.
+- Scanned PDF OCR is not implemented.
+- Production deployment is not completed.
+- Automated tests do not prove model factual accuracy.
+- SQLite tests do not replace production TiDB testing.
+
+These limitations will be considered
+during subsequent project development.
+
+## 41. Commands Used
+
+Python syntax verification:
+
+python -m py_compile tests/test_ai_integration.py
+
+Enable isolated testing:
+
+$env:RESUMEAI_TESTING = "1"
+
+Run complete regression suite:
+
+python -m unittest discover -s tests -v
+
+Save test output:
+
+python -m unittest discover -s tests -q 2>&1 | Out-File -FilePath test_results.txt -Encoding utf8
+
+Inspect final test results:
+
+Get-Content test_results.txt -Tail 10
+
+Inspect failure details:
+
+Select-String -Path test_results.txt -Pattern "^FAIL:","^ERROR:","^AssertionError:"
+
+Remove testing environment variable:
+
+Remove-Item Env:RESUMEAI_TESTING
+
+Remove temporary test output:
+
+Remove-Item test_results.txt
+
+Inspect repository changes:
+
+git status
+
+git diff --stat
+
+git ls-files --others --exclude-standard
+
+## 42. Overall Project Testing Progress
+
+| Development Day | Regression Tests |
+| --- | ---: |
+| Day 2 | 20 |
+| Day 3 | 40 |
+| Day 4 | 80 |
+| Day 6 | 187 |
+| Day 7 | 290 |
+
+The current regression suite contains
+290 passing tests.
+
+The counts represent the cumulative
+regression suite at selected milestones
+and must not be added together.
+
+## 43. Day 7 Achievement Summary
+
+- Core analysis engine implemented.
+- Career guidance engine implemented.
+- Complete analysis pipeline implemented.
+- Advanced structured schemas implemented.
+- Seven-task local AI pipeline integrated.
+- Dynamic resume match score implemented.
+- Detailed skill gap analysis implemented.
+- Personalized career guidance implemented.
+- Advanced responsive dashboard implemented.
+- Standalone practice tests: 110/110.
+- Automated regression tests: 290/290.
+- Manual dashboard verification: 20/20.
+- Real local AI execution verified.
+- AI API charges: INR 0.
+- Implementation blockers: None currently reported.
+- GitHub backup: Pending final verification.
+
+## 44. Day 8 Planned Objectives
+
+Day 8 will focus on permanent analysis
+history and dashboard integration.
+
+Planned features:
+
+- Analysis database model
+- SQLAlchemy user-to-analysis relationship
+- Structured analysis storage
+- Privacy-aware data persistence
+- Save analysis functionality
+- User-specific analysis history
+- Analysis detail pages
+- Analysis deletion functionality
+- Record ownership validation
+- Dashboard statistics
+- Integration of sidebar feature pages
+- Database error handling
+- History and ownership tests
+
+Raw resume storage will be avoided
+unless explicitly required and designed
+with appropriate privacy controls.
+
+## 45. Final Day 7 Status
+
+Implementation: Completed
+
+Manual Verification: Passed
+
+Automated Regression Testing: Passed
+
+Revision: Completed
+
+Documentation: Prepared
+
+Git Commit: Pending
+
+GitHub Push: Pending
+
+Final completion will be recorded after
+the repository backup is verified.
+
+---

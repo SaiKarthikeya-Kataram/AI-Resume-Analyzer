@@ -8,18 +8,19 @@ AI Analysis Results | ResumeAI
 {% block content %}
 
 {% set analysis = results.analysis %}
+{% set advanced = results.advanced_analysis %}
 {% set metadata = results.metadata %}
+{% set score = advanced.match_score %}
+{% set profile = advanced.resume_profile %}
+
+<!-- PAGE HEADER -->
 
 <header class="page-header">
 
     <div>
-
         <h1>AI Analysis Results</h1>
 
-        <p>
-            Target role: {{ analysis.target_role }}
-        </p>
-
+        <p>Target role: {{ analysis.target_role }}</p>
     </div>
 
     <span class="local-ai-badge">
@@ -32,9 +33,35 @@ AI Analysis Results | ResumeAI
     AI analysis completed successfully.
 </div>
 
+
 <!-- ANALYSIS STATISTICS -->
 
-<section class="ai-results-grid">
+<section class="advanced-stats-grid">
+
+    <article class="ai-result-card">
+
+        <span class="ai-stat-label">
+            Resume Match Score
+        </span>
+
+        <strong class="ai-stat-value">
+            {{ score.score }}%
+        </strong>
+
+        <progress
+            class="match-progress"
+            value="{{ score.score }}"
+            max="100"
+            aria-label="Resume match score"
+        ></progress>
+
+        <p>
+            {{ score.matched }} of
+            {{ score.total_required }}
+            requirements matched
+        </p>
+
+    </article>
 
     <article class="ai-result-card">
 
@@ -46,21 +73,24 @@ AI Analysis Results | ResumeAI
             {{ analysis.identified_skills | length }}
         </strong>
 
-        <p>Skills mentioned in your resume</p>
+        <p>Skills identified in your resume</p>
 
     </article>
 
     <article class="ai-result-card">
 
         <span class="ai-stat-label">
-            Recommended Skills
+            Skill Gaps
         </span>
 
         <strong class="ai-stat-value">
-            {{ analysis.skill_gaps | length }}
+            {{ score.missing }}
         </strong>
 
-        <p>Suggested learning opportunities</p>
+        <p>
+            {{ score.needs_review }}
+            additional requirements need review
+        </p>
 
     </article>
 
@@ -71,7 +101,7 @@ AI Analysis Results | ResumeAI
         </span>
 
         <strong class="ai-stat-value">
-            ₹{{ metadata.api_cost }}
+            &#8377;{{ metadata.api_cost }}
         </strong>
 
         <p>Local AI inference</p>
@@ -80,80 +110,503 @@ AI Analysis Results | ResumeAI
 
 </section>
 
-<!-- SKILL ANALYSIS -->
+<div class="advanced-notice">
 
-<div class="ai-skills-grid">
+    <strong>Understanding your match score</strong>
 
-    <section class="ai-result-card">
-
-        <h2>Identified Technical Skills</h2>
-
-        <p>
-            Skills with textual evidence
-            in your submitted resume.
-        </p>
-
-        <div class="ai-skill-list">
-
-            {% for skill in analysis.identified_skills %}
-
-                <span class="ai-skill-tag existing">
-                    {{ skill }}
-                </span>
-
-            {% else %}
-
-                <p>No technical skills identified.</p>
-
-            {% endfor %}
-
-        </div>
-
-    </section>
-
-    <section class="ai-result-card">
-
-        <h2>Recommended Skills</h2>
-
-        <p>
-            Relevant skills not evidenced
-            in your resume.
-        </p>
-
-        <div class="ai-skill-list">
-
-            {% for skill in analysis.skill_gaps %}
-
-                <span class="ai-skill-tag recommended">
-                    {{ skill }}
-                </span>
-
-            {% else %}
-
-                <p>No additional skills suggested.</p>
-
-            {% endfor %}
-
-        </div>
-
-        <small>
-            Missing resume evidence does not mean
-            you lack a particular skill.
-        </small>
-
-    </section>
+    <p>
+        This score measures documented skill overlap
+        against AI-generated role requirements.
+        It is not an official ATS score, hiring
+        probability or guarantee of employment.
+    </p>
 
 </div>
 
-<!-- CAREER RECOMMENDATION -->
+
+<!-- QUICK NAVIGATION -->
+
+<nav
+    class="results-section-nav"
+    aria-label="Analysis sections"
+>
+
+    <a href="#resume-profile">Resume Profile</a>
+
+    <a href="#skill-gaps">Skill Gaps</a>
+
+    <a href="#resume-feedback">Feedback</a>
+
+    <a href="#career-guidance">Career Guidance</a>
+
+    <a href="#career-roadmap">Roadmap</a>
+
+    <a href="#recommended-projects">Projects</a>
+
+    <a href="#interview-preparation">Interview</a>
+
+    <a href="#resume-improvements">Improvements</a>
+
+    <a href="#analysis-details">Analysis Details</a>
+
+</nav>
+
+
+<!-- RESUME PROFILE -->
+
+<section
+    id="resume-profile"
+    class="ai-result-card ai-full-card"
+>
+
+    <h2>Extracted Resume Profile</h2>
+
+    <p class="section-description">
+        Information identified from your submitted
+        resume.
+    </p>
+
+    <div class="advanced-two-column">
+
+        <article class="advanced-inner-card">
+
+            <h3>Technical Skills</h3>
+
+            <div class="ai-skill-list">
+
+                {% for skill in profile.technical_skills %}
+
+                    <span class="ai-skill-tag existing">
+                        {{ skill }}
+                    </span>
+
+                {% else %}
+
+                    <p>No technical skills identified.</p>
+
+                {% endfor %}
+
+            </div>
+
+        </article>
+
+        <article class="advanced-inner-card">
+
+            <h3>Professional Skills</h3>
+
+            <div class="ai-skill-list">
+
+                {% for skill in profile.professional_skills %}
+
+                    <span class="ai-skill-tag existing">
+                        {{ skill }}
+                    </span>
+
+                {% else %}
+
+                    <p>No professional skills identified.</p>
+
+                {% endfor %}
+
+            </div>
+
+        </article>
+
+        {% for heading, items in [
+            ("Education", profile.education),
+            ("Work Experience", profile.work_experience),
+            ("Existing Projects", profile.projects),
+            ("Certifications", profile.certifications),
+            ("Achievements", profile.achievements)
+        ] %}
+
+            <article class="advanced-inner-card">
+
+                <h3>{{ heading }}</h3>
+
+                <ul class="advanced-list">
+
+                    {% for item in items %}
+
+                        <li>{{ item }}</li>
+
+                    {% else %}
+
+                        <li class="muted-text">
+                            No information identified.
+                        </li>
+
+                    {% endfor %}
+
+                </ul>
+
+            </article>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+
+<!-- DETAILED SKILL GAP ANALYSIS -->
+
+<section
+    id="skill-gaps"
+    class="ai-result-card ai-full-card"
+>
+
+    <h2>Detailed Skill Gap Analysis</h2>
+
+    <p class="section-description">
+        Compare your documented skills with typical
+        requirements for {{ analysis.target_role }}.
+    </p>
+
+    <div class="skill-summary-grid">
+
+        <div class="skill-summary matched-summary">
+
+            <strong>{{ score.matched }}</strong>
+
+            <span>Matched</span>
+
+        </div>
+
+        <div class="skill-summary missing-summary">
+
+            <strong>{{ score.missing }}</strong>
+
+            <span>Not Evidenced</span>
+
+        </div>
+
+        <div class="skill-summary review-summary">
+
+            <strong>{{ score.needs_review }}</strong>
+
+            <span>Needs Review</span>
+
+        </div>
+
+    </div>
+
+    <div class="advanced-table-wrapper">
+
+        <table class="advanced-table">
+
+            <thead>
+
+                <tr>
+                    <th scope="col">Skill</th>
+                    <th scope="col">Category</th>
+                    <th scope="col">Priority</th>
+                    <th scope="col">Status</th>
+                    <th scope="col">Resume Evidence</th>
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for item in advanced.skill_gap_analysis.assessments %}
+
+                    <tr>
+
+                        <td>
+                            <strong>{{ item.skill }}</strong>
+                        </td>
+
+                        <td>{{ item.category }}</td>
+
+                        <td>
+
+                            <span class="priority-badge priority-{{ item.priority }}">
+
+                                {{ item.priority | capitalize }}
+
+                            </span>
+
+                        </td>
+
+                        <td>
+
+                            {% if item.status == "mentioned" %}
+
+                                <span class="status-badge status-matched">
+                                    Matched
+                                </span>
+
+                            {% elif item.status == "needs_review" %}
+
+                                <span class="status-badge status-review">
+                                    Needs Review
+                                </span>
+
+                            {% else %}
+
+                                <span class="status-badge status-missing">
+                                    Not Evidenced
+                                </span>
+
+                            {% endif %}
+
+                        </td>
+
+                        <td>
+
+                            {% for evidence in item.evidence %}
+
+                                <p class="evidence-text">
+                                    {{ evidence }}
+                                </p>
+
+                            {% else %}
+
+                                <span class="muted-text">
+                                    No evidence found
+                                </span>
+
+                            {% endfor %}
+
+                        </td>
+
+                    </tr>
+
+                {% else %}
+
+                    <tr>
+
+                        <td colspan="5">
+                            No skill assessments available.
+                        </td>
+
+                    </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <small>
+        Missing resume evidence does not mean you
+        lack a particular skill.
+    </small>
+
+</section>
+
+
+<!-- ROLE REQUIREMENTS -->
 
 <section class="ai-result-card ai-full-card">
+
+    <h2>Target Role Requirements</h2>
+
+    <p class="section-description">
+        AI-generated typical role requirements,
+        not requirements from a specific employer.
+    </p>
+
+    <div class="advanced-two-column">
+
+        {% for requirement in advanced.role_requirements.requirements %}
+
+            <article class="advanced-inner-card">
+
+                <div class="advanced-card-heading">
+
+                    <h3>{{ requirement.skill }}</h3>
+
+                    <span class="priority-badge priority-{{ requirement.priority }}">
+
+                        {{ requirement.priority | capitalize }}
+
+                    </span>
+
+                </div>
+
+                <p class="muted-text">
+                    {{ requirement.category }}
+                </p>
+
+                <p>{{ requirement.reason }}</p>
+
+            </article>
+
+        {% else %}
+
+            <p>No role requirements available.</p>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+
+<!-- RECOMMENDED SKILLS -->
+
+<section class="ai-result-card ai-full-card">
+
+    <h2>Recommended Skills</h2>
+
+    <p class="section-description">
+        Suggested learning priorities based on
+        the current analysis.
+    </p>
+
+    <div class="ai-skill-list">
+
+        {% for skill in analysis.skill_gaps %}
+
+            <span class="ai-skill-tag recommended">
+                {{ skill }}
+            </span>
+
+        {% else %}
+
+            <p>No additional skills suggested.</p>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+
+<!-- STRENGTHS AND WEAKNESSES -->
+
+<section
+    id="resume-feedback"
+    class="ai-result-card ai-full-card"
+>
+
+    <h2>Resume Strengths and Weaknesses</h2>
+
+    <div class="advanced-two-column">
+
+        <div>
+
+            <h3 class="feedback-positive">
+                Resume Strengths
+            </h3>
+
+            {% for item in advanced.feedback.strengths %}
+
+                <article class="feedback-card strength-card">
+
+                    <h4>{{ item.title }}</h4>
+
+                    <p>{{ item.explanation }}</p>
+
+                    {% if item.evidence %}
+
+                        <ul class="advanced-list">
+
+                            {% for evidence in item.evidence %}
+
+                                <li>{{ evidence }}</li>
+
+                            {% endfor %}
+
+                        </ul>
+
+                    {% endif %}
+
+                </article>
+
+            {% else %}
+
+                <p>No strengths identified.</p>
+
+            {% endfor %}
+
+        </div>
+
+        <div>
+
+            <h3 class="feedback-improvement">
+                Areas for Improvement
+            </h3>
+
+            {% for item in advanced.feedback.weaknesses %}
+
+                <article class="feedback-card weakness-card">
+
+                    <h4>{{ item.title }}</h4>
+
+                    <p>{{ item.explanation }}</p>
+
+                    {% if item.evidence %}
+
+                        <ul class="advanced-list">
+
+                            {% for evidence in item.evidence %}
+
+                                <li>{{ evidence }}</li>
+
+                            {% endfor %}
+
+                        </ul>
+
+                    {% endif %}
+
+                </article>
+
+            {% else %}
+
+                <p>No weaknesses identified.</p>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- CAREER RECOMMENDATIONS -->
+
+<section
+    id="career-guidance"
+    class="ai-result-card ai-full-card"
+>
 
     <h2>Career Recommendation</h2>
 
     <div class="ai-recommendation">
 
         {{ analysis.career_recommendation }}
+
+    </div>
+
+    <div class="advanced-two-column">
+
+        {% for item in advanced.career_recommendations %}
+
+            <article class="advanced-inner-card">
+
+                <div class="advanced-card-heading">
+
+                    <h3>{{ item.title }}</h3>
+
+                    <span class="priority-badge priority-{{ item.priority }}">
+
+                        {{ item.priority | capitalize }}
+
+                    </span>
+
+                </div>
+
+                <p>{{ item.recommendation }}</p>
+
+            </article>
+
+        {% endfor %}
 
     </div>
 
@@ -164,9 +617,365 @@ AI Analysis Results | ResumeAI
 
 </section>
 
+
+<!-- CAREER ROADMAP -->
+
+<section
+    id="career-roadmap"
+    class="ai-result-card ai-full-card"
+>
+
+    <h2>Personalized Career Roadmap</h2>
+
+    {% set stages = advanced.career_roadmap.stages | default([]) %}
+
+    <div class="roadmap-overview">
+
+        <div>
+
+            <span>Total Stages</span>
+
+            <strong>{{ stages | length }}</strong>
+
+        </div>
+
+        <div>
+
+            <span>Estimated Duration</span>
+
+            <strong>
+
+                {{ stages | sum(attribute="duration_weeks") }}
+
+                weeks
+
+            </strong>
+
+        </div>
+
+    </div>
+
+    <div class="roadmap-timeline">
+
+        {% for stage in stages %}
+
+            <article class="roadmap-stage">
+
+                <div class="roadmap-stage-number">
+
+                    {{ stage.stage_number }}
+
+                </div>
+
+                <div class="roadmap-stage-content">
+
+                    <div class="advanced-card-heading">
+
+                        <h3>{{ stage.title }}</h3>
+
+                        <span class="priority-badge priority-{{ stage.priority }}">
+
+                            {{ stage.priority | capitalize }}
+
+                        </span>
+
+                    </div>
+
+                    <p class="muted-text">
+
+                        Estimated duration:
+                        {{ stage.duration_weeks }} weeks
+
+                    </p>
+
+                    <h4>Topics to Learn</h4>
+
+                    <ul class="advanced-list">
+
+                        {% for topic in stage.topics %}
+
+                            <li>{{ topic }}</li>
+
+                        {% endfor %}
+
+                    </ul>
+
+                    <div class="roadmap-milestone">
+
+                        <strong>Milestone</strong>
+
+                        <p>{{ stage.milestone }}</p>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+        {% else %}
+
+            <p>No roadmap stages available.</p>
+
+        {% endfor %}
+
+    </div>
+
+    <small>
+        Learning durations are estimates and depend
+        on your experience, availability and progress.
+    </small>
+
+</section>
+
+
+<!-- PROJECT RECOMMENDATIONS -->
+
+<section
+    id="recommended-projects"
+    class="ai-result-card ai-full-card"
+>
+
+    <h2>Recommended Projects</h2>
+
+    <p class="section-description">
+        Portfolio project ideas to develop
+        relevant skills.
+    </p>
+
+    <div class="advanced-two-column">
+
+        {% for project in advanced.project_recommendations %}
+
+            <article class="advanced-inner-card project-card">
+
+                <div class="advanced-card-heading">
+
+                    <h3>{{ project.title }}</h3>
+
+                    <span class="difficulty-badge">
+
+                        {{ project.difficulty | capitalize }}
+
+                    </span>
+
+                </div>
+
+                <p>{{ project.description }}</p>
+
+                <p class="muted-text">
+
+                    Estimated duration:
+                    {{ project.estimated_weeks }} weeks
+
+                </p>
+
+                <h4>Technologies</h4>
+
+                <div class="ai-skill-list">
+
+                    {% for technology in project.technologies %}
+
+                        <span class="ai-skill-tag existing">
+
+                            {{ technology }}
+
+                        </span>
+
+                    {% endfor %}
+
+                </div>
+
+                <h4>Skills Developed</h4>
+
+                <ul class="advanced-list">
+
+                    {% for skill in project.skills_developed %}
+
+                        <li>{{ skill }}</li>
+
+                    {% endfor %}
+
+                </ul>
+
+                <h4>Suggested Outcome</h4>
+
+                <p>{{ project.expected_outcome }}</p>
+
+            </article>
+
+        {% else %}
+
+            <p>No projects recommended.</p>
+
+        {% endfor %}
+
+    </div>
+
+    <small>
+        Verify technology availability, costs and
+        suggested performance targets before starting.
+        Project outcomes are not guaranteed.
+    </small>
+
+</section>
+
+
+<!-- INTERVIEW PREPARATION -->
+
+<section
+    id="interview-preparation"
+    class="ai-result-card ai-full-card"
+>
+
+    <h2>Interview Preparation</h2>
+
+    <p class="section-description">
+        Practice questions and guidance relevant
+        to your target role.
+    </p>
+
+    <div class="interview-question-list">
+
+        {% for item in advanced.interview_questions %}
+
+            <details class="interview-question">
+
+                <summary>
+
+                    <span class="question-number">
+
+                        Q{{ loop.index }}
+
+                    </span>
+
+                    <span class="question-title">
+
+                        {{ item.question }}
+
+                    </span>
+
+                </summary>
+
+                <div class="interview-answer">
+
+                    <div class="question-metadata">
+
+                        <span class="difficulty-badge">
+
+                            {{ item.difficulty | capitalize }}
+
+                        </span>
+
+                        <span class="difficulty-badge">
+
+                            {{ item.category | capitalize }}
+
+                        </span>
+
+                        <span class="difficulty-badge">
+
+                            {{ item.related_skill }}
+
+                        </span>
+
+                    </div>
+
+                    <h4>Answer Guidance</h4>
+
+                    <ul class="advanced-list">
+
+                        {% for point in item.answer_guidance %}
+
+                            <li>{{ point }}</li>
+
+                        {% endfor %}
+
+                    </ul>
+
+                </div>
+
+            </details>
+
+        {% else %}
+
+            <p>No interview questions available.</p>
+
+        {% endfor %}
+
+    </div>
+
+    <small>
+        Use these questions for preparation.
+        Answer using your genuine knowledge
+        and experience.
+    </small>
+
+</section>
+
+
+<!-- RESUME IMPROVEMENT SUGGESTIONS -->
+
+<section
+    id="resume-improvements"
+    class="ai-result-card ai-full-card"
+>
+
+    <h2>Resume Improvement Suggestions</h2>
+
+    <div class="advanced-two-column">
+
+        {% for item in advanced.resume_improvements %}
+
+            <article class="advanced-inner-card">
+
+                <div class="advanced-card-heading">
+
+                    <h3>{{ item.section }}</h3>
+
+                    <span class="priority-badge priority-{{ item.priority }}">
+
+                        {{ item.priority | capitalize }}
+
+                    </span>
+
+                </div>
+
+                <h4>Identified Issue</h4>
+
+                <p>{{ item.issue }}</p>
+
+                <h4>Suggested Improvement</h4>
+
+                <p>{{ item.suggestion }}</p>
+
+            </article>
+
+        {% else %}
+
+            <p>No resume improvements suggested.</p>
+
+        {% endfor %}
+
+    </div>
+
+    <div class="advanced-notice">
+
+        Only add skills, qualifications, achievements
+        and project results that you can genuinely
+        demonstrate. Do not invent experience or
+        performance metrics.
+
+    </div>
+
+</section>
+
+
 <!-- AI PERFORMANCE -->
 
-<section class="ai-result-card ai-full-card">
+<section
+    id="analysis-details"
+    class="ai-result-card ai-full-card"
+>
 
     <h2>AI Performance</h2>
 
@@ -188,36 +997,29 @@ AI Analysis Results | ResumeAI
         </div>
 
         <div>
+            <dt>AI Tasks</dt>
+            <dd>{{ metadata.total_ai_tasks }}</dd>
+        </div>
+
+        <div>
             <dt>Input Tokens</dt>
-            <dd>
-                {{ metadata.input_tokens
-                    if metadata.input_tokens is not none
-                    else "Unavailable" }}
-            </dd>
+            <dd>{{ metadata.input_tokens }}</dd>
         </div>
 
         <div>
             <dt>Output Tokens</dt>
-            <dd>
-                {{ metadata.output_tokens
-                    if metadata.output_tokens is not none
-                    else "Unavailable" }}
-            </dd>
+            <dd>{{ metadata.output_tokens }}</dd>
         </div>
 
         <div>
             <dt>Total Tokens</dt>
-            <dd>
-                {{ metadata.total_tokens
-                    if metadata.total_tokens is not none
-                    else "Unavailable" }}
-            </dd>
+            <dd>{{ metadata.total_tokens }}</dd>
         </div>
 
         <div>
             <dt>Effective Output Speed</dt>
             <dd>
-                {{ metadata.effective_output_tokens_per_second }}
+                {{ metadata.output_tokens_per_second }}
                 tokens/sec
             </dd>
         </div>
@@ -234,7 +1036,66 @@ AI Analysis Results | ResumeAI
 
     </dl>
 
+    {% if metadata.ai_tasks %}
+
+        <details class="interview-question">
+
+            <summary>
+                Individual AI Task Performance
+            </summary>
+
+            <div class="advanced-table-wrapper">
+
+                <table class="advanced-table">
+
+                    <thead>
+
+                        <tr>
+                            <th scope="col">Task</th>
+                            <th scope="col">Time</th>
+                            <th scope="col">Input Tokens</th>
+                            <th scope="col">Output Tokens</th>
+                            <th scope="col">Retries</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        {% for task in metadata.ai_tasks %}
+
+                            <tr>
+
+                                <td>
+                                    {{ task.task | replace("_", " ") | title }}
+                                </td>
+
+                                <td>
+                                    {{ task.response_time }}s
+                                </td>
+
+                                <td>{{ task.input_tokens }}</td>
+
+                                <td>{{ task.output_tokens }}</td>
+
+                                <td>{{ task.retries }}</td>
+
+                            </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </details>
+
+    {% endif %}
+
 </section>
+
 
 <!-- DOCUMENT PROCESSING -->
 
@@ -268,6 +1129,7 @@ AI Analysis Results | ResumeAI
 
 </section>
 
+
 <!-- PRIVACY AND SECURITY -->
 
 <section class="ai-result-card ai-full-card">
@@ -278,17 +1140,38 @@ AI Analysis Results | ResumeAI
 
         <div>
             <dt>User Consent</dt>
-            <dd>Provided</dd>
+            <dd>
+                {{ "Provided"
+                    if metadata.privacy.consent_provided
+                    else "Not provided" }}
+            </dd>
         </div>
 
         <div>
             <dt>AI Processing</dt>
-            <dd>Local inference</dd>
+            <dd>
+                {{ "Local inference"
+                    if metadata.local_inference
+                    else "External inference" }}
+            </dd>
         </div>
 
         <div>
             <dt>Privacy Filtering</dt>
-            <dd>Applied</dd>
+            <dd>
+                {{ "Applied"
+                    if metadata.privacy.privacy_filter_applied
+                    else "Not applied" }}
+            </dd>
+        </div>
+
+        <div>
+            <dt>Output Privacy Filtering</dt>
+            <dd>
+                {{ "Applied"
+                    if metadata.privacy.output_privacy_filter_applied
+                    else "Not applied" }}
+            </dd>
         </div>
 
         <div>
@@ -300,12 +1183,38 @@ AI Analysis Results | ResumeAI
 
         <div>
             <dt>Input Pattern Check</dt>
-            <dd>Passed</dd>
+            <dd>
+                {{ "Passed"
+                    if metadata.security.input_pattern_check_passed
+                    else "Not passed" }}
+            </dd>
         </div>
 
         <div>
             <dt>Skill Evidence Check</dt>
-            <dd>Passed</dd>
+            <dd>
+                {{ "Passed"
+                    if metadata.security.skill_evidence_check_passed
+                    else "Not passed" }}
+            </dd>
+        </div>
+
+        <div>
+            <dt>Structured Output Validation</dt>
+            <dd>
+                {{ "Passed"
+                    if metadata.security.complete_schema_validation_passed
+                    else "Not passed" }}
+            </dd>
+        </div>
+
+        <div>
+            <dt>External AI Provider Used</dt>
+            <dd>
+                {{ "Yes"
+                    if metadata.privacy.external_ai_provider_used
+                    else "No" }}
+            </dd>
         </div>
 
         <div>
@@ -323,28 +1232,6 @@ AI Analysis Results | ResumeAI
 
 </section>
 
-<!-- UPCOMING FEATURES -->
-
-<section class="ai-result-card ai-full-card">
-
-    <h2>Upcoming Features</h2>
-
-    <ul class="ai-upcoming-list">
-
-        <li>Resume Match Score</li>
-        <li>Detailed Career Roadmap</li>
-        <li>Recommended Projects</li>
-        <li>Interview Preparation</li>
-        <li>Resume Improvement Suggestions</li>
-
-    </ul>
-
-    <p>
-        Advanced analysis features are currently
-        under development.
-    </p>
-
-</section>
 
 <!-- NAVIGATION -->
 

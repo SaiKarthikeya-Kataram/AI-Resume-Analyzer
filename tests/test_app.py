@@ -40,7 +40,7 @@ class TestResumeAI(unittest.TestCase):
             raise RuntimeError("Tests must use in-memory SQLite.")
 
         self.ai_patcher = patch(
-            "app.analyze_resume_privately",
+            "app.analyze_resume_completely",
             side_effect=lambda **kwargs: create_mock_result()
         )
 
